@@ -1,0 +1,169 @@
+# Guía de instalación de LegajoHYS
+
+> **Borrador (en desarrollo).** Esta guía se terminará de ajustar con los nombres definitivos de las variables cuando salga la primera versión (v1) de LegajoHYS.
+
+No hace falta saber programar para instalar LegajoHYS: solo tenés que crear cuentas en los servicios donde van a vivir tus datos, copiar algunas claves y pegarlas en tu hosting.
+
+### Servicios recomendados (y libertad para elegir otros)
+
+La combinación que ya probamos y usamos en esta guía es:
+
+- **Hosting de la aplicación:** **Netlify**
+- **Base de datos PostgreSQL:** **Neon**
+- **Almacenamiento de archivos (API S3):** **Cloudflare R2**
+- **Correo (SMTP), para avisos, invitaciones y contraseñas:** tu casilla actual o cualquier proveedor compatible con SMTP
+
+**Podés usar cualquier otro proveedor compatible** (u instalarlo en tu propio servidor) sin cambiar el código. Vos elegís tus servicios y sos responsable de sus condiciones de uso, límites y planes.
+
+---
+
+## Paso 1 — Copiar LegajoHYS a tu cuenta de GitHub («Fork»)
+
+1. Si todavía no tenés cuenta, creá una cuenta gratis en [github.com](https://github.com).
+2. Entrá al repositorio oficial de LegajoHYS en GitHub.
+3. Arriba a la derecha, hacé clic en **Fork** → **Create fork**.
+
+> **¿Por qué hacer un «Fork»?** Porque así tu copia queda vinculada al proyecto original. Cuando salga una versión nueva, vas a poder traer las mejoras con un solo botón (**«Sync fork»**).
+
+---
+
+## Paso 2 — Crear la base de datos PostgreSQL (recomendado: Neon)
+
+1. Creá una cuenta en [neon.tech](https://neon.tech) *(o usá cualquier otra base PostgreSQL estándar)*.
+2. Creá un proyecto nuevo (por ejemplo `legajohys`) y elegí la región más cercana a tu país.
+3. Copiá la dirección de conexión (**Connection string**), que empieza con `postgresql://...`.
+   - Guardala aparte: será tu variable **`DATABASE_URL`**.
+   - **Nunca la compartas públicamente.**
+
+> **Importante:** si usás otro proveedor con plan gratis, revisá que no pause ni borre la base por falta de uso.
+
+---
+
+## Paso 3 — Crear el almacenamiento de archivos S3 y configurar CORS (recomendado: Cloudflare R2)
+
+1. Entrá a [dash.cloudflare.com](https://dash.cloudflare.com), creá una cuenta y abrí **R2 Object Storage** *(o usá cualquier otro almacenamiento compatible con la API S3)*.
+   - *Nota: Cloudflare pide cargar un medio de pago para activar el cupo gratuito; revisá los límites vigentes de tu plan antes de cargar muchos archivos.*
+2. Creá un depósito (**Create bucket**), por ejemplo `legajohys`.
+3. Creá una clave de acceso (**R2 → Overview → Manage R2 API Tokens → Create API token**):
+   - Permisos: **Object Read & Write**, restringido al bucket `legajohys` si te da la opción.
+   - Copiá y guardá aparte estos tres datos (algunos se muestran una sola vez):
+     - **Access Key ID** → **`S3_ACCESS_KEY_ID`**
+     - **Secret Access Key** → **`S3_SECRET_ACCESS_KEY`**
+     - **Endpoint URL** (tiene la forma `https://<TU_ID>.r2.cloudflarestorage.com`, **sin** el nombre del bucket al final) → **`S3_ENDPOINT`**
+   - Para Cloudflare R2, la región es **`auto`** → **`S3_REGION`**.
+
+### Regla CORS del depósito (necesaria para subir PDF grandes)
+
+Los archivos PDF se suben **directo desde tu navegador al almacenamiento** (para no chocar con los límites de tamaño del hosting). Para que el navegador tenga permiso de subirlos, tenés que guardar una regla **CORS** en el bucket:
+
+1. Entrá a tu bucket en R2 → **Settings** → **CORS Policy** → **Add CORS policy** (o **Edit**).
+2. Pegá este bloque *(en el Paso 6 vas a reemplazar `https://tu-sitio.netlify.app` por la dirección real de tu sitio, **sin barra `/` al final**)*:
+
+```json
+[
+  {
+    "AllowedOrigins": [
+      "https://tu-sitio.netlify.app"
+    ],
+    "AllowedMethods": [
+      "GET",
+      "PUT",
+      "HEAD"
+    ],
+    "AllowedHeaders": [
+      "content-type",
+      "Content-Type"
+    ],
+    "ExposeHeaders": [
+      "ETag"
+    ],
+    "MaxAgeSeconds": 3600
+  }
+]
+```
+
+3. Guardá los cambios (**Save**).
+
+> **Consejo:** el error más común en este paso es dejar una barra `/` al final de la URL en `AllowedOrigins` o no incluir `content-type` en minúsculas. Si algo queda mal, el botón **«Probar conexión»** del Paso 6 te lo va a avisar y te va a dar el bloque listo para copiar.
+
+---
+
+## Paso 4 — Datos de tu correo (SMTP)
+
+LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equipo y el enlace para recuperar la contraseña. Para eso necesita los datos SMTP de tu casilla (puede ser la tuya o una casilla dedicada de cualquier proveedor):
+
+- **Servidor SMTP** (host, por ejemplo `smtp.tuproveedor.com`)
+- **Puerto** (habitualmente `465` o `587`)
+- **Usuario** (tu dirección de correo)
+- **Contraseña** (en muchos proveedores conviene generar una *contraseña de aplicación*)
+
+*(Los nombres exactos de estas variables se completarán acá al lanzar la v1.)*
+
+---
+
+## Paso 5 — Publicar la aplicación (recomendado: Netlify)
+
+1. Entrá a [netlify.com](https://netlify.com) e iniciá sesión con tu cuenta de GitHub *(o usá otro hosting que soporte Next.js, o tu propio servidor)*.
+2. Hacé clic en **Add new site → Import an existing project → GitHub** y elegí **tu copia (fork)** de `legajohys`.
+3. Configurá las variables de entorno (**Environment variables**) con los datos que guardaste en los pasos anteriores:
+
+| Variable | Qué va | De dónde sale |
+|---|---|---|
+| `DATABASE_URL` | Dirección `postgresql://...` | Paso 2 (Neon u otro PostgreSQL) |
+| `S3_ENDPOINT` | Dirección del servicio S3 | Paso 3 (R2 u otro S3) |
+| `S3_REGION` | `auto` en R2 (o la región de tu proveedor) | Paso 3 |
+| `S3_BUCKET` | Nombre de tu bucket (ej. `legajohys`) | Paso 3 |
+| `S3_ACCESS_KEY_ID` | Tu clave de acceso | Paso 3 |
+| `S3_SECRET_ACCESS_KEY` | Tu clave secreta | Paso 3 |
+| `S3_FORCE_PATH_STYLE` | `false` en R2/S3; `true` en algunos servidores propios (como MinIO) | Paso 3 |
+| Variables de correo (SMTP) y clave de tarea diaria | Se confirmarán en la versión v1 | Paso 4 |
+
+4. Hacé clic en **Deploy site**.
+   - El hosting instala la aplicación y **aplica solo las migraciones de la base de datos** durante la publicación: no tenés que correr comandos a mano.
+5. Cuando termine, Netlify te va a mostrar la dirección de tu sitio (por ejemplo `https://mi-legajohys.netlify.app`).
+6. Volvé a tu bucket S3 → **CORS Policy** (Paso 3) y reemplazá `https://tu-sitio.netlify.app` por **tu dirección real**, **sin barra `/` al final**. Guardá y esperá unos 20 segundos.
+
+---
+
+## Paso 6 — Primer ingreso y prueba de conexión
+
+1. Abrí la dirección de tu sitio recién publicado.
+2. En el primer ingreso vas a ver la pantalla para crear tu usuario **propietario** (administrador). Completala enseguida con tu nombre, tu apellido, tu correo y una contraseña segura, y con el **nombre de tu consultora** (si trabajás solo, poné tu propio nombre: es el que sale en el encabezado de los PDF).
+   - **Aviso de seguridad importante:** por simplicidad, LegajoHYS no usa una clave de instalación aparte. Si al entrar por primera vez **no** te aparece la pantalla para crear el propietario, significa que alguien se adelantó: vaciá la base de datos y volvé a empezar.
+3. Una vez adentro, entrá a **Configuración del sistema** y tocá **«Probar conexión»**:
+   - Verifica en orden: **(1) Base de datos**, **(2) Almacenamiento S3 desde el servidor** y **(3) Subida directa desde el navegador** (sube y borra un archivo diminuto de prueba).
+   - Si los dos primeros dan bien y falla el tercero, te va a mostrar el aviso de CORS junto con el **bloque JSON ya armado con la dirección exacta de tu sitio**, listo para copiar y pegar en tu bucket.
+4. *(Opcional)* Desde **Configuración del sistema** también podés ajustar:
+   - El **logo, el eslogan y los datos de contacto** de tu consultora (salen en los PDF que genera LegajoHYS).
+   - El **sello de tiempo**: viene activado con FreeTSA. Podés elegir otro servicio compatible (RFC 3161) o apagarlo, aunque sin sello las fechas de lo que cargues no prueban nada frente a terceros.
+   - La **zona horaria** (por defecto Argentina, `UTC-3`).
+   - El **tamaño máximo por PDF** (por defecto **50 MB**, configurable hasta **100 MB** con aviso de seguridad sobre tiempos de espera y espacio).
+5. Desde **Mi perfil** cargá tu matrícula **antes de crear la primera empresa**: cada empresa necesita un responsable del servicio de HyS, y tiene que ser un usuario con matrícula. Si tenés más de una, elegí la predeterminada. Ahí también podés apagar tus avisos por correo.
+
+---
+
+## Paso 7 — Activar la tarea diaria (avisos de vencimiento y reintento de sellos)
+
+Una vez por día, algún servicio externo gratuito (o el programador de tu hosting/servidor) tiene que visitar una dirección protegida de tu instalación. Con esa llamada diaria, LegajoHYS:
+
+- Manda los correos de aviso de vencimiento (30 días antes, 7 días antes y el día que vence).
+- Reintenta el sello de tiempo de los documentos que hayan quedado «sin sellar» si el servicio de sellos falló al subirlos.
+
+*(La dirección exacta y cómo programarla paso a paso se completarán acá al lanzar la v1.)*
+
+---
+
+## Cómo actualizar cuando salga una versión nueva
+
+1. Si no lo desactivaste, LegajoHYS te va a avisar en pantalla (solo al propietario) cuando haya una versión nueva o un aviso importante.
+2. Entrá a tu copia (**fork**) de `legajohys` en GitHub.
+3. Si hay novedades, hacé clic en **Sync fork → Update branch**.
+4. Tu hosting detecta el cambio, vuelve a publicar la aplicación y **actualiza sola la base de datos**. Tus documentos y datos no se borran.
+
+---
+
+## Copias de seguridad
+
+Los planes gratuitos no suelen garantizar respaldos automáticos. **Cada tanto descargá la exportación completa en ZIP** desde la pantalla de configuración (solo disponible para el propietario) y guardala en un lugar seguro fuera del hosting: el ZIP no va cifrado y tiene los datos de los trabajadores. Si alguna vez perdés la base o querés mudarte de proveedor, podés volver a cargar ese ZIP en una instalación nueva y seguir donde estabas.
+
+**Si te mudás de proveedor, antes de exportar** pedile a todo tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular. Si la dirección de tu sitio cambia, lo que no se mandó queda en la aplicación de la dirección vieja y ya no se puede enviar.

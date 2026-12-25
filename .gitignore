@@ -1,0 +1,23 @@
+# Documentación interna
+/docs/
+CLAUDE.md
+
+# Configuración personal de las herramientas
+.claude/settings.local.json
+
+# Secretos: solo se publica el archivo de ejemplo
+.env*
+!.env.example
+
+# Dependencias y archivos generados
+node_modules/
+.next/
+out/
+coverage/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

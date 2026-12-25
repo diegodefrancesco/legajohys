@@ -1,0 +1,89 @@
+# LegajoHYS
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="logos/logo-completo-oscuro.svg">
+  <img src="logos/logo-completo-claro.svg" alt="Logo de LegajoHYS: una carpeta abierta en dos verdes, con una hoja amarilla adentro" width="360">
+</picture>
+
+**El legajo de Higiene y Seguridad de tus clientes, ordenado, con su historial y sus vencimientos.**
+
+LegajoHYS es un programa de código abierto y gratuito para profesionales de Higiene y Seguridad. Guarda los PDF de tu gestión, conserva el historial de cada documento, te avisa antes de que algo venza y deja constancia firmada de tus visitas y tus checklists.
+
+Lo instalás donde quieras, con tu propia base de datos y tu propio almacenamiento de archivos. Tus documentos quedan en tus servicios, no en los de quien hizo LegajoHYS.
+
+> **Estado: en desarrollo.** Todavía no hay una versión para instalar. Este README describe lo que va a hacer la primera versión.
+
+## Qué hace
+
+- **Ordena por cliente.** Cada empresa tiene sus establecimientos y sus obras, y cada documento queda donde corresponde. Cuando un cliente se va o termina una obra, la archivás: deja de avisarte y su historial queda para consultar.
+- **Guarda cada documento con su historial.** Los PDF se guardan tal como los subís: LegajoHYS no los modifica. Cuando subís uno nuevo, elegís si es un documento nuevo, si reemplaza a uno anterior (que queda guardado como reemplazado) o si es un anexo de otro, como una prórroga, que puede correr su vencimiento. Si subiste uno por error, lo podés borrar.
+- **Prueba que el archivo no cambió y desde cuándo existe.** Cada documento lleva su huella digital (SHA-256) y un sello de tiempo de un servicio externo (RFC 3161), que viene activado.
+- **Te avisa de los vencimientos.** Si un documento vence, cargás la fecha y entra solo al cronograma. Recibís un correo 30 días antes, 7 días antes y el día que vence (cada usuario puede apagar los suyos). También podés cargar vencimientos sueltos, como la renovación de tu matrícula, y repetirlos cada tantos meses o años.
+- **Plan de acción.** Cada acción lleva el riesgo que la motiva, evaluado con la matriz de la IRAM 3801, y de ahí sale su prioridad. También su responsable, su plazo y su estado, y puede ir vinculada a un documento. El plazo de cada acción entra al cronograma. Podés bajar el plan de cada lugar en PDF, firmado por el responsable del servicio de HyS, que aprueba las acciones que cargan los demás.
+- **Checklists en el lugar.** Los completás desde el celular, también sin señal: se mandan solos cuando vuelve la señal. Un ítem que no cumple genera una acción en el plan de acción. Al terminar, quien lo completó lo firma con la firma que guardó en su perfil, y queda un PDF firmado entre los documentos del lugar. Si hiciste un control en papel, lo subís y también cuenta.
+- **Constancia de visita.** Cada visita a un lugar queda registrada, también sin señal: qué checklists se hicieron, qué informes se cargaron o faltan cargar y qué acciones salieron. Termina en una constancia en PDF, firmada por quien hizo la visita.
+- **Nómina y capacitaciones.** Cargás los trabajadores de cada empresa, a mano o desde una planilla, y marcás quiénes figuran en cada planilla de capacitación, habilitación de autoelevador y constancia de entrega de EPP. Bajás todo en un Excel por empresa, para armar tus informes. También armás el programa anual de capacitación de cada lugar: cada tema entra a la agenda en su mes, y lo bajás en PDF.
+- **Registro de actividad.** Queda anotado quién hizo qué y cuándo, también los ingresos y las descargas.
+- **Exportación completa.** Bajás todo (datos, archivos y registro de actividad) en un ZIP, que te sirve de copia de seguridad. Si perdés la base o cambiás de hosting, lo cargás en una instalación nueva y seguís donde estabas.
+- **Varios usuarios, con permisos.** Sumás a tu equipo como colaboradores, cada uno con los grupos de empresas que le toquen. A quien solo tiene que mirar, por ejemplo un cliente, lo sumás como visor: ve y descarga todo lo de las empresas que le elijas, incluido el plan de acción en PDF, pero no carga ni firma nada. Nadie entra sin tu invitación. Si alguien deja tu equipo, lo desactivás: lo que hizo y firmó sigue con su nombre.
+
+## Qué no hace
+
+LegajoHYS **guarda**. Los únicos PDF que genera son los de lo que registrás en él: el checklist firmado, la constancia de visita, el plan de acción y el programa anual de capacitación.
+
+No arma documentos técnicos ni informes: IPERC, matriz legal, procedimientos, el programa de prevención, mediciones ni el material de las capacitaciones. Si los tenés en PDF, los guardás acá con su vencimiento. El Excel de la nómina trae los datos, no un informe armado.
+
+## Qué vas a necesitar
+
+| Qué | Para qué |
+|---|---|
+| Un lugar donde correr la aplicación | Un hosting que acepte aplicaciones Next.js, o tu propio servidor |
+| Una base de datos PostgreSQL | Guardar los datos |
+| Un almacenamiento de archivos compatible con S3 | Guardar los PDF |
+| Una casilla de correo con SMTP | Mandar los avisos de vencimiento, las invitaciones a tu equipo y la recuperación de la contraseña |
+
+La combinación que ya probamos es **Netlify** (hosting), **Neon** (base de datos PostgreSQL) y **Cloudflare R2** (almacenamiento compatible con S3). También podés usar cualquier otro proveedor compatible o tu propio servidor.
+
+Para los avisos, vas a programar una llamada diaria a tu instalación.
+
+Vos elegís los servicios y sos responsable de sus condiciones de uso. Si usás planes gratis, fijate que permitan el uso profesional y que no pausen la base por falta de uso.
+
+Los planes gratis no suelen garantizar copias de seguridad: **exportá tu legajo cada tanto** y guardá el ZIP en otro lado.
+
+La guía paso a paso para instalarlo y actualizarlo (pensada para personas sin conocimientos técnicos) está en [INSTALL.md](INSTALL.md) (borrador en desarrollo hasta que salga la primera versión).
+
+## Qué prueba y qué no
+
+- La **huella** prueba que el archivo no cambió desde que lo subiste.
+- El **sello de tiempo** prueba que el archivo existía en esa fecha. Lo pone un servicio externo (FreeTSA) porque el servidor y la base son tuyos: la fecha que guarda LegajoHYS, por sí sola, no prueba nada frente a terceros. FreeTSA es gratuito y no garantiza el servicio. Si no responde, el documento se guarda igual y el sello se pide más tarde. Desde la configuración podés elegir otro servicio RFC 3161 o apagar el sello. Si lo apagás, las fechas de lo que cargues mientras tanto no prueban nada frente a terceros, y no se pueden sellar después con su fecha original.
+- La **firma de los checklists y de las constancias de visita** es siempre una firma electrónica, no una firma digital (Ley 25.506), aunque se dibuje y se guarde su imagen. Junto con la imagen, el PDF firmado dice quién firmó, con su matrícula, y a qué hora (la del celular y la del servidor). El sello de tiempo cubre el PDF entero.
+- LegajoHYS no firma ni modifica los PDF que subís.
+
+LegajoHYS no reemplaza el asesoramiento legal sobre el valor de tus documentos.
+
+## Tus datos
+
+- Los datos viven en tu base de datos y los archivos en tu almacenamiento. Lo único que sale de tus servicios son las huellas de los documentos, y de los checklists y las constancias firmados, que van al servicio de sellos (FreeTSA, salvo que elijas otro o lo apagues): los archivos no salen.
+- Si no lo desactivás en la configuración, la aplicación consulta el repositorio público para avisarte si hay una versión nueva o un aviso importante del proyecto. Solo lee información pública, no envía ningún dato de tu instalación y esos avisos los ve únicamente el propietario.
+- LegajoHYS guarda la nómina de cada empresa: apellido, nombre, DNI y puesto de cada trabajador. Nunca datos de salud. Los PDF que subas también pueden tener datos de trabajadores. Una lista con nombres y DNI expone a los trabajadores si se filtra: cuidá quién tiene acceso a tu instalación, porque sos responsable de esos datos.
+- El registro de actividad guarda, de cada acción, el navegador, el sistema y la IP desde los que se hizo. La IP es un dato personal de tus usuarios: también queda bajo tu responsabilidad, y viaja en la exportación.
+
+## Cómo está hecho
+
+Next.js 16, instalable en el celular desde el navegador (PWA), PostgreSQL con Drizzle ORM, Better Auth para el ingreso de usuarios, la API S3 para los archivos y SMTP para el correo. No depende de ningún proveedor en particular.
+
+## Licencia
+
+[AGPL-3.0](LICENSE). En la práctica:
+
+- Podés usarlo, instalarlo y modificarlo gratis, sin pedir permiso.
+- Si lo modificás y lo ofrecés como servicio a otras personas, tenés que publicar tu código con la misma licencia.
+- La licencia es del código, no del nombre ni del logo. Si publicás una versión modificada, o la ofrecés a otras personas, ponele otro nombre y otro logo. Podés decir que está basada en LegajoHYS.
+
+## Soporte y contribuciones
+
+LegajoHYS es un proyecto gratuito y no tiene soporte garantizado. Podés abrir un *issue* para informar un error o proponer una idea. Antes de mandar código, abrí un *issue* para conversarlo.
+
+**Próximamente:** el sitio del proyecto, en `legajohys.ar`, y un foro abierto a cualquier persona, en `foro.legajohys.ar`, para consultar, debatir y presentar propuestas. Todavía no están en línea.
+
+Las funciones que arman documentos técnicos o informes quedan fuera del alcance.
