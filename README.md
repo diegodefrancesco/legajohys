@@ -66,11 +66,11 @@ LegajoHYS no reemplaza el asesoramiento legal sobre el valor de tus documentos.
 
 - Los datos viven en tu base de datos y los archivos en tu almacenamiento. Los correos salen por la casilla que conectes, sin archivos adjuntos. Aparte de eso, lo único que LegajoHYS manda a otro servicio son las huellas de los documentos, y de los checklists y las constancias firmados, que van al servicio de sellos (FreeTSA, salvo que elijas otro o lo apagues): los archivos no salen.
 - Los datos y los archivos quedan donde estén los servicios que elijas, y eso puede ser fuera de tu país. Como hay datos personales de trabajadores, conviene avisárselo a cada cliente y dejarlo por escrito.
-- Si no lo desactivás en la configuración, la aplicación consulta el repositorio público para avisarte si hay una versión nueva o un aviso importante del proyecto. Solo lee información pública, no envía ningún dato de tu instalación y esos avisos los ve únicamente el propietario.
+- Si no lo desactivás en la configuración, la aplicación consulta el repositorio público para avisarte si hay una versión nueva. Solo lee información pública, no envía ningún dato de tu instalación y ese aviso lo ve únicamente el propietario.
 - LegajoHYS guarda la nómina de cada empresa: apellido, nombre, DNI y puesto de cada trabajador. Nunca datos de salud. Los PDF que subas también pueden tener datos de trabajadores. Una lista con nombres y DNI expone a los trabajadores si se filtra: cuidá quién tiene acceso a tu instalación, porque sos responsable de esos datos.
 - También guarda los contactos que cargues de cada empresa y de cada lugar: nombre, cargo, teléfono y correo. Son datos personales, y también quedan bajo tu responsabilidad.
 - Quien tenga el enlace y el código de una página de consulta ve todo lo que muestra, también los nombres y los DNI que haya en los documentos y en el plan de acción. Cuidá a quién se los pasás.
-- El registro de actividad guarda, de cada acción y de cada intento de entrar a una página de consulta, el navegador, el sistema, la IP y, si el hosting la informa, la región. De las páginas de consulta guarda además el código que se escribió, y la página avisa que el acceso queda registrado. La IP es un dato personal: también queda bajo tu responsabilidad, y viaja en la exportación.
+- El registro de actividad guarda, de cada acción y de cada intento de entrar a una página de consulta, el navegador, el sistema, la IP y, si el hosting la informa, la región. De las páginas de consulta guarda además el código que se escribió, y la página avisa que el acceso queda registrado, quién guarda esos datos y para qué. La IP es un dato personal: también queda bajo tu responsabilidad, y viaja en la exportación. A los 12 meses, la IP, el navegador, el sistema y la región se borran solos, salvo los de las firmas, que ayudan a probar quién firmó.
 
 ## Cómo está hecho
 
@@ -83,11 +83,11 @@ Next.js 16, instalable en el celular desde el navegador (PWA), PostgreSQL con Dr
 - Podés usarlo, instalarlo y modificarlo gratis, sin pedir permiso.
 - Si lo instalás sin modificar el código, no tenés que hacer nada más. Cambiar el logo, los colores o tus datos no es modificarlo.
 - Si modificás el código y otras personas usan tu instalación por internet (tu equipo, o un cliente que entra a su página de consulta), tenés que ofrecerles tu código, gratis y con la misma licencia. Alcanza con un enlace visible a tu copia en GitHub, si es pública.
-- La licencia es del código, no del nombre ni del logo. Si publicás una versión modificada, o la ofrecés a otras personas, ponele otro nombre y otro logo. Podés decir que está basada en LegajoHYS.
+- La licencia es del código, no del nombre ni del logo. Si lo modificás para tu propio trabajo, podés dejarlos. Si ofrecés tu versión para que otros la usen o la instalen, ponele otro nombre y otro logo: podés decir que está basada en LegajoHYS. Las condiciones están en [logos/README.md](logos/README.md).
 
 ## Soporte y contribuciones
 
-LegajoHYS es un proyecto gratuito y no tiene soporte garantizado. Podés abrir un *issue* para informar un error o proponer una idea. Antes de mandar código, abrí un *issue* para conversarlo.
+LegajoHYS es un proyecto gratuito y no tiene soporte garantizado. Podés abrir un *issue* para informar un error o proponer una idea. Antes de mandar código, abrí un *issue* para conversarlo: cómo colaborar está en [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Próximamente:** el sitio del proyecto, en `legajohys.ar`, y un foro abierto a cualquier persona, en `foro.legajohys.ar`, para consultar, debatir y presentar propuestas. Todavía no están en línea.
 

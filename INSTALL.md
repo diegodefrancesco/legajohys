@@ -121,7 +121,7 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 | `S3_SECRET_ACCESS_KEY` | Tu clave secreta | Paso 3 |
 | `S3_FORCE_PATH_STYLE` | `false` en R2/S3; `true` en algunos servidores propios (como MinIO) | Paso 3 |
 | `BETTER_AUTH_SECRET` | Una clave de 32 caracteres o más: protege los ingresos y cifra la contraseña de tu correo | La generás vos (abajo) |
-| `CRON_SECRET` | Otra clave de 32 caracteres o más, distinta de la anterior: protege la tarea diaria | La generás vos (abajo) |
+| `CRON_SECRET` | Otra clave de 32 caracteres o más, distinta de la anterior: protege la tarea diaria y la pantalla del primer ingreso | La generás vos (abajo) |
 
    - **Cómo generar las dos claves:** con el generador de contraseñas de tu navegador o de tu gestor de contraseñas, solo con letras y números. No uses palabras ni fechas. Guardalas aparte, como las demás.
    - **No cambies `BETTER_AUTH_SECRET` después.** Si la cambiás, todos tienen que volver a ingresar y vos tenés que escribir de nuevo la contraseña de tu correo.
@@ -139,8 +139,12 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 ## Paso 6 — Primer ingreso y prueba de conexión
 
 1. Abrí la dirección de tu sitio recién publicado.
-2. En el primer ingreso vas a ver la pantalla para crear tu usuario **propietario** (administrador). Completala enseguida con tu nombre, tu apellido, tu correo y una contraseña segura, y con el **nombre de tu consultora** (si trabajás solo, poné tu propio nombre: es el que sale en el encabezado de los PDF).
-   - **Aviso de seguridad importante:** por simplicidad, LegajoHYS no usa una clave de instalación aparte. Si al entrar por primera vez **no** te aparece la pantalla para crear el propietario, significa que alguien se adelantó: vaciá la base de datos y volvé a empezar.
+2. En el primer ingreso vas a ver la pantalla para crear tu usuario **propietario** (administrador). Te pide:
+   - **Tu `CRON_SECRET`,** la clave que creaste en el Paso 5. Así nadie más puede adelantarse a tomar tu instalación.
+   - Tu nombre, tu apellido, tu correo y una contraseña segura.
+   - El **nombre de tu consultora** (si trabajás solo, poné tu propio nombre: es el que sale en el encabezado de los PDF).
+
+   **Si estás instalando por primera vez y esa pantalla no aparece,** la base que conectaste ya tiene un propietario. Creá una base nueva (Paso 2), cambiá `DATABASE_URL` en tu hosting por la dirección nueva y volvé a publicar. No borres las tablas a mano: la aplicación no las vuelve a crear.
 3. Una vez adentro, entrá a **Configuración del sistema** y tocá **«Probar conexión»**:
    - Verifica en orden: **(1) Base de datos**, **(2) Almacenamiento S3 desde el servidor** y **(3) Subida directa desde el navegador** (sube y borra un archivo diminuto de prueba).
    - Si los dos primeros dan bien y falla el tercero, te va a mostrar el aviso de CORS junto con el **bloque JSON ya armado con la dirección exacta de tu sitio**, listo para copiar y pegar en tu bucket.
@@ -150,7 +154,8 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
    - El **sello de tiempo**: viene activado con FreeTSA. Podés elegir otro servicio compatible (RFC 3161) o apagarlo, aunque sin sello las fechas de lo que cargues no prueban nada frente a terceros.
    - La **zona horaria** (por defecto Argentina, `UTC-3`).
    - El **tamaño máximo por PDF** (por defecto **50 MB**, configurable hasta **100 MB** con aviso de seguridad sobre tiempos de espera y espacio).
-6. Desde **Mi perfil** cargá tu matrícula **antes de crear la primera empresa**: cada empresa necesita un responsable del servicio de HyS, y tiene que ser un usuario con matrícula. Si tenés más de una, elegí la predeterminada. Ahí también podés apagar tus avisos por correo.
+6. Desde **Mi perfil** cargá tu matrícula **antes de crear la primera empresa**: cada empresa necesita un responsable del servicio de HyS, y tiene que ser un usuario con matrícula. De cada matrícula van el nombre (el colegio, el consejo o la provincia) y el número. Si tenés más de una, elegí la predeterminada. Ahí también podés apagar tus avisos por correo.
+7. **Si podés, sumá otro propietario de confianza,** como un socio. Si un día no podés entrar, esa persona puede seguir con el legajo. Tené en cuenta que un propietario ve y maneja todo.
 
 ---
 
@@ -184,7 +189,7 @@ Hasta que llegue la primera llamada, y cada vez que pasen más de 48 horas sin n
 
 ## Cómo actualizar cuando salga una versión nueva
 
-1. Si no lo desactivaste, LegajoHYS te va a avisar en pantalla (solo al propietario) cuando haya una versión nueva o un aviso importante.
+1. Si no lo desactivaste, LegajoHYS te va a avisar en pantalla (solo al propietario) cuando haya una versión nueva.
 2. **Antes de actualizar:**
    - Descargá la exportación completa en ZIP (abajo, «Copias de seguridad»).
    - Pedile a tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular.
@@ -199,16 +204,18 @@ Hasta que llegue la primera llamada, y cada vez que pasen más de 48 horas sin n
 Normalmente la contraseña se recupera por correo. Si además el correo dejó de funcionar, el propietario puede volver a entrar desde el hosting:
 
 1. Entrá a tu cuenta del hosting y abrí la lista de variables de entorno (la misma del Paso 5).
-2. Agregá la variable **`CLAVE_DE_EMERGENCIA`** y, como valor, una clave nueva de 20 caracteres o más. Si es más corta, LegajoHYS no la acepta.
+2. Agregá la variable **`CLAVE_DE_EMERGENCIA`** y, como valor, una clave nueva de 20 caracteres o más. Si es más corta, LegajoHYS no la acepta. Cada clave sirve **una sola vez**.
 3. Volvé a publicar el sitio, para que LegajoHYS lea la variable nueva.
 4. En la pantalla de ingreso, poné tu correo y esa clave, y elegí una contraseña nueva.
-5. Ya adentro, arreglá los datos del correo en **Configuración del sistema**.
-6. **Borrá la variable del hosting y volvé a publicar.** Mientras siga ahí, quien conozca tu correo y esa clave puede entrar.
+5. Ya adentro, arreglá los datos del correo en **Configuración del sistema** y volvé a dibujar tu firma en **Mi perfil**: por seguridad, al entrar con esta clave se borra la que tenías guardada.
+6. **Borrá la variable del hosting y volvé a publicar.** Mientras siga ahí, LegajoHYS te lo recuerda en pantalla.
+
+**Si el único propietario ya no está,** quien maneje la cuenta del hosting puede seguir estos mismos pasos con el correo de esa persona. Una vez adentro, invitate con tu propio correo como propietario, entrá con tu usuario y desactivá el anterior. Lo que esa persona hizo y firmó sigue con su nombre. No firmes nada con su usuario.
 
 ---
 
 ## Copias de seguridad
 
-Los planes gratuitos no suelen garantizar respaldos automáticos. **Cada tanto descargá la exportación completa en ZIP** desde la pantalla de configuración (solo disponible para el propietario) y guardala en un lugar seguro fuera del hosting: el ZIP no va cifrado y tiene los datos de los trabajadores. Si alguna vez perdés la base o querés mudarte de proveedor, podés volver a cargar ese ZIP en una instalación nueva y seguir donde estabas.
+Los planes gratuitos no suelen garantizar respaldos automáticos. **Cada tanto descargá la exportación completa en ZIP** desde la pantalla de configuración (solo disponible para el propietario, que tiene que escribir su contraseña) y guardala en un lugar seguro fuera del hosting: el ZIP no va cifrado y tiene los datos de los trabajadores. Si alguna vez perdés la base o querés mudarte de proveedor, podés volver a cargar ese ZIP en una instalación nueva y seguir donde estabas.
 
 **Si te mudás de proveedor, antes de exportar** pedile a todo tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular. Si la dirección de tu sitio cambia, lo que no se mandó queda en la aplicación de la dirección vieja y ya no se puede enviar. Después de cargar el ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. En la instalación nueva, `BETTER_AUTH_URL` y la regla CORS llevan la dirección nueva. La contraseña de tu correo tampoco va en el ZIP: escribila de nuevo en **Configuración del sistema**.
