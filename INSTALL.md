@@ -39,7 +39,7 @@ La combinación que ya probamos y usamos en esta guía es:
 
 > **Importante:** si usás otro proveedor con plan gratis, revisá que no pause ni borre la base por falta de uso.
 
-> **Tus datos pueden quedar fuera de tu país.** La base y los archivos quedan donde estén los servicios que elijas. Como hay datos personales de trabajadores, conviene avisárselo a cada cliente y dejarlo por escrito.
+> **Tus datos pueden quedar fuera de tu país.** La base y los archivos quedan donde estén los servicios que elijas.
 
 ---
 
