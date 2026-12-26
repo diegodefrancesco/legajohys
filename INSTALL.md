@@ -30,12 +30,16 @@ La combinación que ya probamos y usamos en esta guía es:
 ## Paso 2 — Crear la base de datos PostgreSQL (recomendado: Neon)
 
 1. Creá una cuenta en [neon.tech](https://neon.tech) *(o usá cualquier otra base PostgreSQL estándar)*.
-2. Creá un proyecto nuevo (por ejemplo `legajohys`) y elegí la región más cercana a tu país.
+2. Creá un proyecto nuevo (por ejemplo `legajohys`) y elegí **la misma región que tu hosting**, no la más cercana a tu país. Si vas a usar Netlify, como en esta guía, elegí **AWS US East (Ohio)**: es donde corre hoy tu aplicación.
+   - **Por qué:** cada pantalla le pide datos a la base varias veces. Si están lejos, todo anda más lento.
+   - **Elegila bien ahora:** en Neon, la región de un proyecto no se puede cambiar después.
 3. Copiá la dirección de conexión (**Connection string**), que empieza con `postgresql://...`.
    - Guardala aparte: será tu variable **`DATABASE_URL`**.
    - **Nunca la compartas públicamente.**
 
 > **Importante:** si usás otro proveedor con plan gratis, revisá que no pause ni borre la base por falta de uso.
+
+> **Tus datos pueden quedar fuera de tu país.** La base y los archivos quedan donde estén los servicios que elijas. Como hay datos personales de trabajadores, conviene avisárselo a cada cliente y dejarlo por escrito.
 
 ---
 
@@ -124,10 +128,11 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
    - Falta una más, `BETTER_AUTH_URL`: la agregás en el punto 6, cuando ya sepas la dirección de tu sitio.
 
 4. Hacé clic en **Deploy site**.
-   - El hosting instala la aplicación y **aplica solo las migraciones de la base de datos** durante la publicación: no tenés que correr comandos a mano.
+   - El hosting arma la aplicación y después **prepara solo la base de datos**: no tenés que correr comandos a mano.
 5. Cuando termine, Netlify te va a mostrar la dirección de tu sitio (por ejemplo `https://mi-legajohys.netlify.app`).
 6. Volvé a las variables de entorno, agregá **`BETTER_AUTH_URL`** con **tu dirección real**, **sin barra `/` al final**, y volvé a publicar el sitio. LegajoHYS la usa para armar los enlaces que manda por correo.
 7. Volvé a tu bucket S3 → **CORS Policy** (Paso 3) y reemplazá `https://tu-sitio.netlify.app` por **tu dirección real**, **sin barra `/` al final**. Guardá y esperá unos 20 segundos.
+8. Apagá las **versiones de prueba**. Netlify puede publicar una copia de prueba de tu sitio cuando alguien propone un cambio en tu copia de GitHub, y esa copia usaría tu base de datos real. Entrá a **Project configuration → Developer settings → Continuous deployment → Branches and deploy contexts → Configure**, desactivá los **Deploy Previews**, dejá **Branch deploys** en **None** y guardá (**Save**). Si usás otro hosting, fijate si hace lo mismo.
 
 ---
 
@@ -180,9 +185,12 @@ Hasta que llegue la primera llamada, y cada vez que pasen más de 48 horas sin n
 ## Cómo actualizar cuando salga una versión nueva
 
 1. Si no lo desactivaste, LegajoHYS te va a avisar en pantalla (solo al propietario) cuando haya una versión nueva o un aviso importante.
-2. Entrá a tu copia (**fork**) de `legajohys` en GitHub.
-3. Si hay novedades, hacé clic en **Sync fork → Update branch**.
-4. Tu hosting detecta el cambio, vuelve a publicar la aplicación y **actualiza sola la base de datos**. Tus documentos y datos no se borran.
+2. **Antes de actualizar:**
+   - Descargá la exportación completa en ZIP (abajo, «Copias de seguridad»).
+   - Pedile a tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular.
+3. Entrá a tu copia (**fork**) de `legajohys` en GitHub.
+4. Si hay novedades, hacé clic en **Sync fork → Update branch**. Te trae solo versiones terminadas.
+5. Tu hosting detecta el cambio, vuelve a publicar la aplicación y **actualiza sola la base de datos**. Tus documentos y datos no se borran. Si algo falla, sigue andando la versión que tenías.
 
 ---
 
