@@ -23,9 +23,10 @@ Lo instalás donde quieras, con tu propia base de datos y tu propio almacenamien
 - **Checklists en el lugar.** Los completás desde el celular, también sin señal: se mandan solos cuando vuelve la señal. Un ítem que no cumple genera una acción en el plan de acción. Al terminar, quien lo completó lo firma con la firma que guardó en su perfil, y queda un PDF firmado entre los documentos del lugar. Si hiciste un control en papel, lo subís y también cuenta.
 - **Constancia de visita.** Cada visita a un lugar queda registrada, también sin señal: qué checklists se hicieron, qué informes se cargaron o faltan cargar y qué acciones salieron. Termina en una constancia en PDF, firmada por quien hizo la visita.
 - **Nómina y capacitaciones.** Cargás los trabajadores de cada empresa, a mano o desde una planilla, y marcás quiénes figuran en cada planilla de capacitación, habilitación de autoelevador y constancia de entrega de EPP. Bajás todo en un Excel por empresa, para armar tus informes. También armás el programa anual de capacitación de cada lugar: cada tema entra a la agenda en su mes, y lo bajás en PDF.
+- **Página de consulta.** Cada establecimiento y cada obra puede tener una página que se abre sin usuario, con un enlace y un código de 6 dígitos, para tu cliente, la ART o un inspector. Muestra los documentos actuales, tu matrícula, el cronograma, el plan de acción y el programa de capacitación. Desde ahí se descargan los documentos, el plan y el programa. No se puede cargar ni cambiar nada. Si el código circula de más, generás otro.
 - **Registro de actividad.** Queda anotado quién hizo qué y cuándo, también los ingresos y las descargas.
 - **Exportación completa.** Bajás todo (datos, archivos y registro de actividad) en un ZIP, que te sirve de copia de seguridad. Si perdés la base o cambiás de hosting, lo cargás en una instalación nueva y seguís donde estabas.
-- **Varios usuarios, con permisos.** Sumás a tu equipo como colaboradores, cada uno con los grupos de empresas que le toquen. A quien solo tiene que mirar, por ejemplo un cliente, lo sumás como visor: ve y descarga todo lo de las empresas que le elijas, incluido el plan de acción en PDF, pero no carga ni firma nada. Nadie entra sin tu invitación. Si alguien deja tu equipo, lo desactivás: lo que hizo y firmó sigue con su nombre.
+- **Tu equipo, con permisos.** Sumás a tu equipo como colaboradores, cada uno con los grupos de empresas que le toquen. Nadie tiene usuario sin tu invitación. Si alguien deja tu equipo, lo desactivás: lo que hizo y firmó sigue con su nombre.
 
 ## Qué no hace
 
@@ -63,10 +64,11 @@ LegajoHYS no reemplaza el asesoramiento legal sobre el valor de tus documentos.
 
 ## Tus datos
 
-- Los datos viven en tu base de datos y los archivos en tu almacenamiento. Lo único que sale de tus servicios son las huellas de los documentos, y de los checklists y las constancias firmados, que van al servicio de sellos (FreeTSA, salvo que elijas otro o lo apagues): los archivos no salen.
+- Los datos viven en tu base de datos y los archivos en tu almacenamiento. Lo único que LegajoHYS manda a otro servicio son las huellas de los documentos, y de los checklists y las constancias firmados, que van al servicio de sellos (FreeTSA, salvo que elijas otro o lo apagues): los archivos no salen.
 - Si no lo desactivás en la configuración, la aplicación consulta el repositorio público para avisarte si hay una versión nueva o un aviso importante del proyecto. Solo lee información pública, no envía ningún dato de tu instalación y esos avisos los ve únicamente el propietario.
 - LegajoHYS guarda la nómina de cada empresa: apellido, nombre, DNI y puesto de cada trabajador. Nunca datos de salud. Los PDF que subas también pueden tener datos de trabajadores. Una lista con nombres y DNI expone a los trabajadores si se filtra: cuidá quién tiene acceso a tu instalación, porque sos responsable de esos datos.
-- El registro de actividad guarda, de cada acción, el navegador, el sistema y la IP desde los que se hizo. La IP es un dato personal de tus usuarios: también queda bajo tu responsabilidad, y viaja en la exportación.
+- Quien tenga el enlace y el código de una página de consulta ve todo lo que muestra, también los nombres y los DNI que haya en los documentos y en el plan de acción. Cuidá a quién se los pasás.
+- El registro de actividad guarda, de cada acción y de cada intento de entrar a una página de consulta, el navegador, el sistema, la IP y, si el hosting la informa, la región. De las páginas de consulta guarda además el código que se escribió, y la página avisa que el acceso queda registrado. La IP es un dato personal: también queda bajo tu responsabilidad, y viaja en la exportación.
 
 ## Cómo está hecho
 
