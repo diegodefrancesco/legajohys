@@ -94,7 +94,7 @@ Los archivos PDF se suben **directo desde tu navegador al almacenamiento** (para
 
 ## Paso 4 — Datos de tu correo (SMTP)
 
-LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equipo, el enlace para recuperar la contraseña y, cuando vos lo pedís, el aviso a tu cliente de que hay documentación nueva. Para eso necesita los datos SMTP de tu casilla (puede ser la tuya o una casilla dedicada de cualquier proveedor). Tenelos a mano: no van en el hosting, los vas a cargar desde la aplicación en el Paso 6.
+LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equipo, el enlace para recuperar la contraseña y, cuando vos lo pedís, la constancia de una visita a tu cliente. Para eso necesita los datos SMTP de tu casilla (puede ser la tuya o una casilla dedicada de cualquier proveedor). Tenelos a mano: no van en el hosting, los vas a cargar desde la aplicación en el Paso 6.
 
 - **Servidor SMTP** (host, por ejemplo `smtp.tuproveedor.com`)
 - **Puerto** (habitualmente `465` o `587`)
@@ -196,7 +196,7 @@ Cada persona del equipo lo hace en su propio celular, con su propio usuario. Par
    - **iPhone:** en Safari, tocá **Compartir → Agregar a inicio**.
    - **Android:** en Chrome, abrí el menú de los tres puntos y tocá **Instalar aplicación** o **Agregar a la pantalla principal**.
 3. Abrilo desde el ícono nuevo e ingresá con tu correo y tu contraseña, aunque ya hayas entrado desde el navegador.
-4. Ponele bloqueo de pantalla al celular: va a guardar datos de trabajadores.
+4. Ponele bloqueo de pantalla al celular: va a guardar datos de tus clientes y tu firma.
 
 **Antes de ir a un lugar sin señal,** entrá a ese establecimiento u obra y tocá **«Preparar para trabajar sin señal»**. Queda listo por 7 días.
 
@@ -234,5 +234,14 @@ Normalmente la contraseña se recupera por correo. Si además el correo dejó de
 ## Copias de seguridad
 
 Los planes gratuitos no suelen garantizar respaldos automáticos. **Cada tanto descargá la exportación completa en ZIP** desde la pantalla de configuración (solo disponible para el propietario, que tiene que escribir su contraseña) y guardala en un lugar seguro fuera del hosting: el ZIP no va cifrado y tiene los datos de los trabajadores. Si alguna vez perdés la base o querés mudarte de proveedor, podés volver a cargar ese ZIP en una instalación nueva y seguir donde estabas.
+
+Hay dos formas de bajarla, y cada una te dice cuánto pesa:
+
+- **Completa:** todos los datos y todos los archivos. La primera es siempre así.
+- **Solo lo nuevo:** todos los datos y los archivos que se sumaron desde tu última copia. Pesa mucho menos. Para recuperar todo vas a necesitar **la última completa y todas las que bajaste después**: no borres ninguna hasta que bajes otra completa.
+
+Lo que borres en LegajoHYS sigue en los ZIP que ya bajaste. Si tenés que eliminarlo del todo, borrá también esos ZIP.
+
+Si pasan 30 días con cambios y sin una copia nueva, LegajoHYS te lo recuerda en la pantalla. En **Configuración del sistema** podés elegir 15, 30, 60 o 90 días, o 0 para que no avise.
 
 **Si te mudás de proveedor, antes de exportar** pedile a todo tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular. Si la dirección de tu sitio cambia, lo que no se mandó queda en la aplicación de la dirección vieja y ya no se puede enviar. Después de cargar el ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. En la instalación nueva, `BETTER_AUTH_URL` y la regla CORS llevan la dirección nueva. La contraseña de tu correo tampoco va en el ZIP: escribila de nuevo en **Configuración del sistema**.
