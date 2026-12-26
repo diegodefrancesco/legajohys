@@ -187,6 +187,23 @@ Hasta que llegue la primera llamada, y cada vez que pasen más de 48 horas sin n
 
 ---
 
+## Paso 8 — En el celular
+
+Cada persona del equipo lo hace en su propio celular, con su propio usuario. Para trabajar sin señal, LegajoHYS tiene que estar instalado: si lo usás solo desde el navegador, el teléfono puede borrar lo que todavía no mandaste.
+
+1. Con señal, abrí en el celular la dirección de tu sitio.
+2. Instalalo:
+   - **iPhone:** en Safari, tocá **Compartir → Agregar a inicio**.
+   - **Android:** en Chrome, abrí el menú de los tres puntos y tocá **Instalar aplicación** o **Agregar a la pantalla principal**.
+3. Abrilo desde el ícono nuevo e ingresá con tu correo y tu contraseña, aunque ya hayas entrado desde el navegador.
+4. Ponele bloqueo de pantalla al celular: va a guardar datos de trabajadores.
+
+**Antes de ir a un lugar sin señal,** entrá a ese establecimiento u obra y tocá **«Preparar para trabajar sin señal»**. Queda listo por 7 días.
+
+**Al volver la señal, abrí LegajoHYS** y dejalo abierto hasta que no quede nada sin mandar. La pantalla te dice cuánto falta («Tenés 4 sin mandar»). En el iPhone no se manda nada con LegajoHYS cerrado.
+
+---
+
 ## Cómo actualizar cuando salga una versión nueva
 
 1. Si no lo desactivaste, LegajoHYS te va a avisar en pantalla (solo al propietario) cuando haya una versión nueva.
