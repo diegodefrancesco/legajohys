@@ -173,6 +173,8 @@ Después probala con el botón de prueba del servicio, si lo tiene:
 
 **No pongas la clave en la dirección:** las direcciones quedan guardadas en los registros de los servicios por los que pasan. Si se llama más de una vez el mismo día, los avisos no se repiten. Si un día falla, los avisos de ese día salen en la llamada siguiente.
 
+Hasta que llegue la primera llamada, y cada vez que pasen más de 48 horas sin ninguna, el propietario ve un aviso en la pantalla de LegajoHYS. Si no se va, revisá los datos que cargaste en el servicio.
+
 ---
 
 ## Cómo actualizar cuando salga una versión nueva
