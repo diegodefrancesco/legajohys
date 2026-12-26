@@ -90,14 +90,14 @@ Los archivos PDF se suben **directo desde tu navegador al almacenamiento** (para
 
 ## Paso 4 — Datos de tu correo (SMTP)
 
-LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equipo, el enlace para recuperar la contraseña y, cuando vos lo pedís, el aviso a tu cliente de que hay documentación nueva. Para eso necesita los datos SMTP de tu casilla (puede ser la tuya o una casilla dedicada de cualquier proveedor):
+LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equipo, el enlace para recuperar la contraseña y, cuando vos lo pedís, el aviso a tu cliente de que hay documentación nueva. Para eso necesita los datos SMTP de tu casilla (puede ser la tuya o una casilla dedicada de cualquier proveedor). Tenelos a mano: no van en el hosting, los vas a cargar desde la aplicación en el Paso 6.
 
 - **Servidor SMTP** (host, por ejemplo `smtp.tuproveedor.com`)
 - **Puerto** (habitualmente `465` o `587`)
 - **Usuario** (tu dirección de correo)
 - **Contraseña** (en muchos proveedores conviene generar una *contraseña de aplicación*)
 
-*(Los nombres exactos de estas variables se completarán acá al lanzar la v1.)*
+Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pantalla, sin tocar el hosting.
 
 ---
 
@@ -116,7 +116,8 @@ LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equi
 | `S3_ACCESS_KEY_ID` | Tu clave de acceso | Paso 3 |
 | `S3_SECRET_ACCESS_KEY` | Tu clave secreta | Paso 3 |
 | `S3_FORCE_PATH_STYLE` | `false` en R2/S3; `true` en algunos servidores propios (como MinIO) | Paso 3 |
-| Variables de correo (SMTP) y clave de tarea diaria | Se confirmarán en la versión v1 | Paso 4 |
+| Clave de la tarea diaria | Se confirmará en la versión v1 | Paso 7 |
+| Clave para cifrar la contraseña de tu correo | Se confirmará en la versión v1 | La inventás vos |
 
 4. Hacé clic en **Deploy site**.
    - El hosting instala la aplicación y **aplica solo las migraciones de la base de datos** durante la publicación: no tenés que correr comandos a mano.
@@ -133,12 +134,13 @@ LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equi
 3. Una vez adentro, entrá a **Configuración del sistema** y tocá **«Probar conexión»**:
    - Verifica en orden: **(1) Base de datos**, **(2) Almacenamiento S3 desde el servidor** y **(3) Subida directa desde el navegador** (sube y borra un archivo diminuto de prueba).
    - Si los dos primeros dan bien y falla el tercero, te va a mostrar el aviso de CORS junto con el **bloque JSON ya armado con la dirección exacta de tu sitio**, listo para copiar y pegar en tu bucket.
-4. *(Opcional)* Desde **Configuración del sistema** también podés ajustar:
+4. En **Configuración del sistema**, cargá los datos de tu correo (Paso 4). Al guardarlos te llega un correo de prueba; si no sale, la pantalla te dice qué falló. Hasta que lo hagas, LegajoHYS no puede mandar avisos ni invitaciones, ni ayudarte a recuperar la contraseña.
+5. *(Opcional)* Desde **Configuración del sistema** también podés ajustar:
    - El **logo, el eslogan y los datos de contacto** de tu consultora (salen en los PDF que genera LegajoHYS).
    - El **sello de tiempo**: viene activado con FreeTSA. Podés elegir otro servicio compatible (RFC 3161) o apagarlo, aunque sin sello las fechas de lo que cargues no prueban nada frente a terceros.
    - La **zona horaria** (por defecto Argentina, `UTC-3`).
    - El **tamaño máximo por PDF** (por defecto **50 MB**, configurable hasta **100 MB** con aviso de seguridad sobre tiempos de espera y espacio).
-5. Desde **Mi perfil** cargá tu matrícula **antes de crear la primera empresa**: cada empresa necesita un responsable del servicio de HyS, y tiene que ser un usuario con matrícula. Si tenés más de una, elegí la predeterminada. Ahí también podés apagar tus avisos por correo.
+6. Desde **Mi perfil** cargá tu matrícula **antes de crear la primera empresa**: cada empresa necesita un responsable del servicio de HyS, y tiene que ser un usuario con matrícula. Si tenés más de una, elegí la predeterminada. Ahí también podés apagar tus avisos por correo.
 
 ---
 
@@ -162,8 +164,23 @@ Una vez por día, algún servicio externo gratuito (o el programador de tu hosti
 
 ---
 
+## Si olvidaste tu contraseña y el correo no funciona
+
+Normalmente la contraseña se recupera por correo. Si además el correo dejó de funcionar, el propietario puede volver a entrar desde el hosting:
+
+1. Entrá a tu cuenta del hosting y abrí la lista de variables de entorno (la misma del Paso 5).
+2. Agregá la variable de emergencia y, como valor, una clave que inventes en el momento, larga y difícil de adivinar.
+3. Volvé a publicar el sitio, para que LegajoHYS lea la variable nueva.
+4. En la pantalla de ingreso, poné tu correo y esa clave, y elegí una contraseña nueva.
+5. Ya adentro, arreglá los datos del correo en **Configuración del sistema**.
+6. **Borrá la variable del hosting y volvé a publicar.** Mientras siga ahí, quien conozca tu correo y esa clave puede entrar.
+
+*(El nombre exacto de la variable se completará acá al lanzar la v1.)*
+
+---
+
 ## Copias de seguridad
 
 Los planes gratuitos no suelen garantizar respaldos automáticos. **Cada tanto descargá la exportación completa en ZIP** desde la pantalla de configuración (solo disponible para el propietario) y guardala en un lugar seguro fuera del hosting: el ZIP no va cifrado y tiene los datos de los trabajadores. Si alguna vez perdés la base o querés mudarte de proveedor, podés volver a cargar ese ZIP en una instalación nueva y seguir donde estabas.
 
-**Si te mudás de proveedor, antes de exportar** pedile a todo tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular. Si la dirección de tu sitio cambia, lo que no se mandó queda en la aplicación de la dirección vieja y ya no se puede enviar. Después de cargar el ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección.
+**Si te mudás de proveedor, antes de exportar** pedile a todo tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular. Si la dirección de tu sitio cambia, lo que no se mandó queda en la aplicación de la dirección vieja y ya no se puede enviar. Después de cargar el ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. La contraseña de tu correo tampoco va en el ZIP: escribila de nuevo en **Configuración del sistema**.

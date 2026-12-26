@@ -41,7 +41,7 @@ No arma documentos técnicos ni informes: IPERC, matriz legal, procedimientos, e
 | Un lugar donde correr la aplicación | Un hosting que acepte aplicaciones Next.js, o tu propio servidor |
 | Una base de datos PostgreSQL | Guardar los datos |
 | Un almacenamiento de archivos compatible con S3 | Guardar los PDF |
-| Una casilla de correo con SMTP | Mandar los avisos de vencimiento, las invitaciones a tu equipo, la recuperación de la contraseña y los avisos a tus clientes |
+| Una casilla de correo con SMTP | Mandar los avisos de vencimiento, las invitaciones a tu equipo, la recuperación de la contraseña y los avisos a tus clientes. La cargás desde la configuración, y la podés cambiar cuando quieras |
 
 La combinación que ya probamos es **Netlify** (hosting), **Neon** (base de datos PostgreSQL) y **Cloudflare R2** (almacenamiento compatible con S3). También podés usar cualquier otro proveedor compatible o tu propio servidor.
 
