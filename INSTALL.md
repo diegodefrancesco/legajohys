@@ -163,7 +163,7 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 
 Una vez por día, algún servicio externo gratuito (o el programador de tu hosting/servidor) tiene que visitar una dirección protegida de tu instalación. Con esa llamada diaria, LegajoHYS:
 
-- Manda los correos de aviso de vencimiento (30 días antes, 7 días antes y el día que vence).
+- Manda los correos de aviso de vencimiento (10 días antes y el día que vence) y, una vez por mes, la lista de lo que sigue vencido.
 - Reintenta el sello de tiempo de los documentos que hayan quedado «sin sellar» si el servicio de sellos falló al subirlos.
 
 Para programarla necesitás un servicio que llame a una dirección web a una hora fija y que permita agregar un **encabezado** (*header*). Si tu hosting no lo trae, hay servicios gratuitos: buscá «cron job online». Cargá estos datos:
