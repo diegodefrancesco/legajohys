@@ -81,7 +81,8 @@ Next.js 16, instalable en el celular desde el navegador (PWA), PostgreSQL con Dr
 [AGPL-3.0](LICENSE). En la práctica:
 
 - Podés usarlo, instalarlo y modificarlo gratis, sin pedir permiso.
-- Si lo modificás y lo ofrecés como servicio a otras personas, tenés que publicar tu código con la misma licencia.
+- Si lo instalás sin modificar el código, no tenés que hacer nada más. Cambiar el logo, los colores o tus datos no es modificarlo.
+- Si modificás el código y otras personas usan tu instalación por internet (tu equipo, o un cliente que entra a su página de consulta), tenés que ofrecerles tu código, gratis y con la misma licencia. Alcanza con un enlace visible a tu copia en GitHub, si es pública.
 - La licencia es del código, no del nombre ni del logo. Si publicás una versión modificada, o la ofrecés a otras personas, ponele otro nombre y otro logo. Podés decir que está basada en LegajoHYS.
 
 ## Soporte y contribuciones
