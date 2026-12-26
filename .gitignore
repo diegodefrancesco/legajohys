@@ -1,10 +1,3 @@
-# Documentación interna
-/docs/
-CLAUDE.md
-
-# Configuración personal de las herramientas
-.claude/settings.local.json
-
 # Secretos: solo se publica el archivo de ejemplo
 .env*
 !.env.example
