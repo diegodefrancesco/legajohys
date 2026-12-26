@@ -1,6 +1,6 @@
 # Guía de instalación de LegajoHYS
 
-> **Borrador (en desarrollo).** Esta guía se terminará de ajustar con los nombres definitivos de las variables cuando salga la primera versión (v1) de LegajoHYS.
+> **Borrador (en desarrollo).** Todavía no hay una versión para instalar. Estos pasos se van a probar de punta a punta, y a corregir si hace falta, antes de que salga la primera versión (v1) de LegajoHYS.
 
 No hace falta saber programar para instalar LegajoHYS: solo tenés que crear cuentas en los servicios donde van a vivir tus datos, copiar algunas claves y pegarlas en tu hosting.
 
@@ -116,13 +116,18 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 | `S3_ACCESS_KEY_ID` | Tu clave de acceso | Paso 3 |
 | `S3_SECRET_ACCESS_KEY` | Tu clave secreta | Paso 3 |
 | `S3_FORCE_PATH_STYLE` | `false` en R2/S3; `true` en algunos servidores propios (como MinIO) | Paso 3 |
-| Clave de la tarea diaria | Se confirmará en la versión v1 | Paso 7 |
-| Clave para cifrar la contraseña de tu correo | Se confirmará en la versión v1 | La inventás vos |
+| `BETTER_AUTH_SECRET` | Una clave de 32 caracteres o más: protege los ingresos y cifra la contraseña de tu correo | La generás vos (abajo) |
+| `CRON_SECRET` | Otra clave de 32 caracteres o más, distinta de la anterior: protege la tarea diaria | La generás vos (abajo) |
+
+   - **Cómo generar las dos claves:** con el generador de contraseñas de tu navegador o de tu gestor de contraseñas, solo con letras y números. No uses palabras ni fechas. Guardalas aparte, como las demás.
+   - **No cambies `BETTER_AUTH_SECRET` después.** Si la cambiás, todos tienen que volver a ingresar y vos tenés que escribir de nuevo la contraseña de tu correo.
+   - Falta una más, `BETTER_AUTH_URL`: la agregás en el punto 6, cuando ya sepas la dirección de tu sitio.
 
 4. Hacé clic en **Deploy site**.
    - El hosting instala la aplicación y **aplica solo las migraciones de la base de datos** durante la publicación: no tenés que correr comandos a mano.
 5. Cuando termine, Netlify te va a mostrar la dirección de tu sitio (por ejemplo `https://mi-legajohys.netlify.app`).
-6. Volvé a tu bucket S3 → **CORS Policy** (Paso 3) y reemplazá `https://tu-sitio.netlify.app` por **tu dirección real**, **sin barra `/` al final**. Guardá y esperá unos 20 segundos.
+6. Volvé a las variables de entorno, agregá **`BETTER_AUTH_URL`** con **tu dirección real**, **sin barra `/` al final**, y volvé a publicar el sitio. LegajoHYS la usa para armar los enlaces que manda por correo.
+7. Volvé a tu bucket S3 → **CORS Policy** (Paso 3) y reemplazá `https://tu-sitio.netlify.app` por **tu dirección real**, **sin barra `/` al final**. Guardá y esperá unos 20 segundos.
 
 ---
 
@@ -151,7 +156,22 @@ Una vez por día, algún servicio externo gratuito (o el programador de tu hosti
 - Manda los correos de aviso de vencimiento (30 días antes, 7 días antes y el día que vence).
 - Reintenta el sello de tiempo de los documentos que hayan quedado «sin sellar» si el servicio de sellos falló al subirlos.
 
-*(La dirección exacta y cómo programarla paso a paso se completarán acá al lanzar la v1.)*
+Para programarla necesitás un servicio que llame a una dirección web a una hora fija y que permita agregar un **encabezado** (*header*). Si tu hosting no lo trae, hay servicios gratuitos: buscá «cron job online». Cargá estos datos:
+
+| Dato | Qué va |
+|---|---|
+| Dirección (URL) | `https://tu-sitio.netlify.app/api/tarea-diaria`, con la dirección real de tu sitio |
+| Método | `GET` |
+| Nombre del encabezado | `Authorization` |
+| Valor del encabezado | `Bearer ` seguido de tu `CRON_SECRET`, con un espacio en el medio |
+| Frecuencia | Una vez por día, a la mañana (por ejemplo, a las 8). Fijate qué zona horaria usa el servicio: las 8 de Argentina son las 11 en `UTC` |
+
+Después probala con el botón de prueba del servicio, si lo tiene:
+
+- **Responde `200`:** quedó bien.
+- **Responde `401`:** la clave no coincide. Revisá que sea la misma que en el hosting y que esté la palabra `Bearer` con el espacio.
+
+**No pongas la clave en la dirección:** las direcciones quedan guardadas en los registros de los servicios por los que pasan. Si se llama más de una vez el mismo día, los avisos no se repiten. Si un día falla, los avisos de ese día salen en la llamada siguiente.
 
 ---
 
@@ -169,13 +189,11 @@ Una vez por día, algún servicio externo gratuito (o el programador de tu hosti
 Normalmente la contraseña se recupera por correo. Si además el correo dejó de funcionar, el propietario puede volver a entrar desde el hosting:
 
 1. Entrá a tu cuenta del hosting y abrí la lista de variables de entorno (la misma del Paso 5).
-2. Agregá la variable de emergencia y, como valor, una clave que inventes en el momento, larga y difícil de adivinar.
+2. Agregá la variable **`CLAVE_DE_EMERGENCIA`** y, como valor, una clave nueva de 20 caracteres o más. Si es más corta, LegajoHYS no la acepta.
 3. Volvé a publicar el sitio, para que LegajoHYS lea la variable nueva.
 4. En la pantalla de ingreso, poné tu correo y esa clave, y elegí una contraseña nueva.
 5. Ya adentro, arreglá los datos del correo en **Configuración del sistema**.
 6. **Borrá la variable del hosting y volvé a publicar.** Mientras siga ahí, quien conozca tu correo y esa clave puede entrar.
-
-*(El nombre exacto de la variable se completará acá al lanzar la v1.)*
 
 ---
 
@@ -183,4 +201,4 @@ Normalmente la contraseña se recupera por correo. Si además el correo dejó de
 
 Los planes gratuitos no suelen garantizar respaldos automáticos. **Cada tanto descargá la exportación completa en ZIP** desde la pantalla de configuración (solo disponible para el propietario) y guardala en un lugar seguro fuera del hosting: el ZIP no va cifrado y tiene los datos de los trabajadores. Si alguna vez perdés la base o querés mudarte de proveedor, podés volver a cargar ese ZIP en una instalación nueva y seguir donde estabas.
 
-**Si te mudás de proveedor, antes de exportar** pedile a todo tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular. Si la dirección de tu sitio cambia, lo que no se mandó queda en la aplicación de la dirección vieja y ya no se puede enviar. Después de cargar el ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. La contraseña de tu correo tampoco va en el ZIP: escribila de nuevo en **Configuración del sistema**.
+**Si te mudás de proveedor, antes de exportar** pedile a todo tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular. Si la dirección de tu sitio cambia, lo que no se mandó queda en la aplicación de la dirección vieja y ya no se puede enviar. Después de cargar el ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. En la instalación nueva, `BETTER_AUTH_URL` y la regla CORS llevan la dirección nueva. La contraseña de tu correo tampoco va en el ZIP: escribila de nuevo en **Configuración del sistema**.
