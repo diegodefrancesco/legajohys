@@ -90,7 +90,7 @@ Los archivos PDF se suben **directo desde tu navegador al almacenamiento** (para
 
 ## Paso 4 — Datos de tu correo (SMTP)
 
-LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equipo y el enlace para recuperar la contraseña. Para eso necesita los datos SMTP de tu casilla (puede ser la tuya o una casilla dedicada de cualquier proveedor):
+LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equipo, el enlace para recuperar la contraseña y, cuando vos lo pedís, el aviso a tu cliente de que hay documentación nueva. Para eso necesita los datos SMTP de tu casilla (puede ser la tuya o una casilla dedicada de cualquier proveedor):
 
 - **Servidor SMTP** (host, por ejemplo `smtp.tuproveedor.com`)
 - **Puerto** (habitualmente `465` o `587`)
