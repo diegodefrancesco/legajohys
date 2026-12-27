@@ -6,14 +6,15 @@ No hace falta saber programar para instalar LegajoHYS: solo tenés que crear cue
 
 ### Servicios recomendados (y libertad para elegir otros)
 
-La combinación que ya probamos y usamos en esta guía es:
+Esta guía usa una combinación que ya probamos:
 
 - **Hosting de la aplicación:** **Netlify**
 - **Base de datos PostgreSQL:** **Neon**
 - **Almacenamiento de archivos (API S3):** **Cloudflare R2**
-- **Correo (SMTP), para avisos, invitaciones y contraseñas:** tu casilla actual o cualquier proveedor compatible con SMTP
 
-**Podés usar cualquier otro proveedor compatible** (u instalarlo en tu propio servidor) sin cambiar el código. Vos elegís tus servicios y sos responsable de sus condiciones de uso, límites y planes.
+Además vas a necesitar una **casilla de correo (SMTP)** para los avisos, las invitaciones y las contraseñas. Cuáles sirven está en el Paso 4.
+
+**Podés usar cualquier otro proveedor compatible** sin cambiar el código. También podés instalarlo en tu propio servidor, pero esta guía no lo explica: es para quien ya sabe administrar uno. Vos elegís tus servicios y sos responsable de sus condiciones de uso, límites y planes.
 
 ---
 
@@ -25,6 +26,8 @@ La combinación que ya probamos y usamos en esta guía es:
 
 > **¿Por qué hacer un «Fork»?** Porque así tu copia queda vinculada al proyecto original. Cuando salga una versión nueva, vas a poder traer las mejoras con un solo botón (**«Sync fork»**).
 
+> **Tu copia es pública,** y GitHub no deja volverla privada. No subas ahí claves, documentos ni datos de tus clientes: LegajoHYS nunca te lo va a pedir.
+
 ---
 
 ## Paso 2 — Crear la base de datos PostgreSQL (recomendado: Neon)
@@ -34,6 +37,7 @@ La combinación que ya probamos y usamos en esta guía es:
    - **Por qué:** cada pantalla le pide datos a la base varias veces. Si están lejos, todo anda más lento.
    - **Elegila bien ahora:** en Neon, la región de un proyecto no se puede cambiar después.
 3. Copiá la dirección de conexión (**Connection string**), que empieza con `postgresql://...`.
+   - En Neon, dejá prendida la opción **Connection pooling**, que ya viene así: es la que conviene para este tipo de hosting.
    - Guardala aparte: será tu variable **`DATABASE_URL`**.
    - **Nunca la compartas públicamente.**
 
@@ -46,9 +50,9 @@ La combinación que ya probamos y usamos en esta guía es:
 ## Paso 3 — Crear el almacenamiento de archivos S3 y configurar CORS (recomendado: Cloudflare R2)
 
 1. Entrá a [dash.cloudflare.com](https://dash.cloudflare.com), creá una cuenta y abrí **R2 Object Storage** *(o usá cualquier otro almacenamiento compatible con la API S3)*.
-   - *Nota: Cloudflare pide cargar un medio de pago para activar el cupo gratuito; revisá los límites vigentes de tu plan antes de cargar muchos archivos.*
-2. Creá un depósito (**Create bucket**), por ejemplo `legajohys`.
-3. Creá una clave de acceso (**R2 → Overview → Manage R2 API Tokens → Create API token**):
+   - *Nota: Cloudflare pide cargar un medio de pago para activar el cupo gratuito; revisá los límites vigentes de tu plan antes de cargar muchos archivos. Mantené la tarjeta al día: si falla un cobro, podés perder los archivos.*
+2. Creá un depósito (**Create bucket**), por ejemplo `legajohys`. Nace privado, y tiene que seguir así: no actives **Public Development URL** ni **Custom Domains**, porque cualquiera con la dirección podría abrir los archivos.
+3. Creá una clave de acceso: en la página de R2, buscá **Account Details**, tocá **Manage** al lado de **API Tokens** y después **Create Account API token**:
    - Permisos: **Object Read & Write**, restringido al bucket `legajohys` si te da la opción.
    - Copiá y guardá aparte estos tres datos (algunos se muestran una sola vez):
      - **Access Key ID** → **`S3_ACCESS_KEY_ID`**
@@ -96,6 +100,8 @@ Los archivos PDF se suben **directo desde tu navegador al almacenamiento** (para
 
 LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equipo, el enlace para recuperar la contraseña y, cuando vos lo pedís, la constancia de una visita a tu cliente. Para eso necesita los datos SMTP de tu casilla (puede ser la tuya o una casilla dedicada de cualquier proveedor). Tenelos a mano: no van en el hosting, los vas a cargar desde la aplicación en el Paso 6.
 
+**Qué casillas sirven:** las que aceptan usuario y contraseña. Gmail sirve con una *contraseña de aplicación*, que pide tener activada la verificación en dos pasos. **Outlook y Hotmail no sirven,** porque ya no lo aceptan, y Microsoft 365 lo empieza a apagar a fines de enero de 2027.
+
 - **Servidor SMTP** (host, por ejemplo `smtp.tuproveedor.com`)
 - **Puerto** (habitualmente `465` o `587`)
 - **Usuario** (tu dirección de correo)
@@ -123,13 +129,15 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 | `BETTER_AUTH_SECRET` | Una clave de 32 caracteres o más: protege los ingresos y cifra la contraseña de tu correo | La generás vos (abajo) |
 | `CRON_SECRET` | Otra clave de 32 caracteres o más, distinta de la anterior: protege la tarea diaria y la pantalla del primer ingreso | La generás vos (abajo) |
 
-   - **Cómo generar las dos claves:** con el generador de contraseñas de tu navegador o de tu gestor de contraseñas, solo con letras y números. No uses palabras ni fechas. Guardalas aparte, como las demás.
+   - **Cómo generar las dos claves:** con el generador de contraseñas de tu navegador o de tu gestor de contraseñas, solo con letras y números. Si te las da más cortas, pegá dos o tres seguidas hasta llegar a 32 caracteres. No uses palabras ni fechas. Guardalas aparte, como las demás.
+   - **Marcá como secretas** (**Contains secret values**) `DATABASE_URL`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `BETTER_AUTH_SECRET` y `CRON_SECRET`. Después Netlify no te las vuelve a mostrar: por eso hay que tenerlas guardadas aparte.
    - **No cambies `BETTER_AUTH_SECRET` después.** Si la cambiás, todos tienen que volver a ingresar y vos tenés que escribir de nuevo la contraseña de tu correo.
+   - **No cambies el depósito de archivos por uno vacío** cuando ya estés usando LegajoHYS: los documentos van a seguir en la lista, pero ninguno se va a poder abrir.
    - Falta una más, `BETTER_AUTH_URL`: la agregás en el punto 6, cuando ya sepas la dirección de tu sitio.
 
 4. Hacé clic en **Deploy site**.
    - El hosting arma la aplicación y después **prepara solo la base de datos**: no tenés que correr comandos a mano.
-5. Cuando termine, Netlify te va a mostrar la dirección de tu sitio (por ejemplo `https://mi-legajohys.netlify.app`).
+5. Cuando termine, Netlify te va a mostrar la dirección de tu sitio (por ejemplo `https://mi-legajohys.netlify.app`). **Todavía no entres:** primero terminá los puntos que siguen.
 6. Volvé a las variables de entorno, agregá **`BETTER_AUTH_URL`** con **tu dirección real**, **sin barra `/` al final**, y volvé a publicar el sitio. LegajoHYS la usa para armar los enlaces que manda por correo.
 7. Volvé a tu bucket S3 → **CORS Policy** (Paso 3) y reemplazá `https://tu-sitio.netlify.app` por **tu dirección real**, **sin barra `/` al final**. Guardá y esperá unos 20 segundos.
 8. Apagá las **versiones de prueba**. Netlify puede publicar una copia de prueba de tu sitio cuando alguien propone un cambio en tu copia de GitHub, y esa copia usaría tu base de datos real. Entrá a **Project configuration → Developer settings → Continuous deployment → Branches and deploy contexts → Configure**, desactivá los **Deploy Previews**, dejá **Branch deploys** en **None** y guardá (**Save**). Si usás otro hosting, fijate si hace lo mismo.
@@ -138,24 +146,25 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 
 ## Paso 6 — Primer ingreso y prueba de conexión
 
-1. Abrí la dirección de tu sitio recién publicado.
+1. Abrí la dirección de tu sitio recién publicado, en el mismo navegador donde entraste a tu hosting.
 2. En el primer ingreso vas a ver la pantalla para crear tu usuario **propietario** (administrador). Te pide:
    - **Tu `CRON_SECRET`,** la clave que creaste en el Paso 5. Así nadie más puede adelantarse a tomar tu instalación.
    - Tu nombre, tu apellido, tu correo y una contraseña segura.
    - El **nombre de tu consultora** (si trabajás solo, poné tu propio nombre: es el que sale en el encabezado de los PDF).
 
    **Si estás instalando por primera vez y esa pantalla no aparece,** la base que conectaste ya tiene un propietario. Creá una base nueva (Paso 2), cambiá `DATABASE_URL` en tu hosting por la dirección nueva y volvé a publicar. No borres las tablas a mano: la aplicación no las vuelve a crear.
-3. Una vez adentro, entrá a **Configuración del sistema** y tocá **«Probar conexión»**:
+3. **Hacé público el sitio.** En las cuentas nuevas de Netlify, el sitio nace visible solo para vos: tu equipo y tus clientes verían una página de Netlify, y la tarea diaria del Paso 7 no llegaría. En la página de tu proyecto en Netlify, tocá **Make public**. Si no ves el botón, está en **Project configuration → General → Visitor access → Project visibility**. Tus datos siguen protegidos: sin un usuario no se puede entrar. Para comprobarlo, abrí la dirección desde el celular con sus datos: tiene que aparecer el ingreso de LegajoHYS.
+4. Una vez adentro, entrá a **Configuración del sistema** y tocá **«Probar conexión»**:
    - Verifica en orden: **(1) Base de datos**, **(2) Almacenamiento S3 desde el servidor** y **(3) Subida directa desde el navegador** (sube y borra un archivo diminuto de prueba).
    - Si los dos primeros dan bien y falla el tercero, te va a mostrar el aviso de CORS junto con el **bloque JSON ya armado con la dirección exacta de tu sitio**, listo para copiar y pegar en tu bucket.
-4. En **Configuración del sistema**, cargá los datos de tu correo (Paso 4). Al guardarlos te llega un correo de prueba; si no sale, la pantalla te dice qué falló. Hasta que lo hagas, LegajoHYS no puede mandar avisos ni invitaciones, ni ayudarte a recuperar la contraseña.
-5. *(Opcional)* Desde **Configuración del sistema** también podés ajustar:
+5. En **Configuración del sistema**, cargá los datos de tu correo (Paso 4). Al guardarlos te llega un correo de prueba; si no sale, la pantalla te dice qué falló. Hasta que lo hagas, LegajoHYS no puede mandar avisos ni invitaciones, ni ayudarte a recuperar la contraseña.
+6. *(Opcional)* Desde **Configuración del sistema** también podés ajustar:
    - El **logo, el eslogan y los datos de contacto** de tu consultora (salen en los PDF que genera LegajoHYS).
-   - El **sello de tiempo**: viene activado con FreeTSA. Podés elegir otro servicio compatible (RFC 3161) o apagarlo, aunque sin sello las fechas de lo que cargues no prueban nada frente a terceros.
+   - El **sello de tiempo**: viene activado con FreeTSA. Podés elegir otro servicio compatible (RFC 3161) o apagarlo, aunque sin sello lo que cargues no tiene prueba frente a terceros, ni de la fecha ni de que no cambió.
    - La **zona horaria** (por defecto Argentina, `UTC-3`).
    - El **tamaño máximo por PDF** (por defecto **50 MB**, configurable hasta **100 MB** con aviso de seguridad sobre tiempos de espera y espacio).
-6. Desde **Mi perfil** cargá tu matrícula **antes de crear la primera empresa**: cada empresa necesita un responsable del servicio de HyS, y tiene que ser un usuario con matrícula. De cada matrícula van el nombre (el colegio, el consejo o la provincia) y el número. Si tenés más de una, elegí la predeterminada. Ahí también podés apagar tus avisos por correo.
-7. **Si podés, sumá otro propietario de confianza,** como un socio. Si un día no podés entrar, esa persona puede seguir con el legajo. Tené en cuenta que un propietario ve y maneja todo.
+7. Desde **Mi perfil** cargá tu matrícula **antes de crear la primera empresa**: cada empresa necesita un responsable del servicio de HyS, y tiene que ser un usuario con matrícula. De cada matrícula van el nombre (el colegio, el consejo o la provincia) y el número. Si tenés más de una, elegí la predeterminada. Ahí también podés apagar tus avisos por correo.
+8. **Si podés, sumá otro propietario de confianza,** como un socio. Si un día no podés entrar, esa persona puede seguir con el legajo. Tené en cuenta que un propietario ve y maneja todo.
 
 ---
 
@@ -174,16 +183,17 @@ Para programarla necesitás un servicio que llame a una dirección web a una hor
 | Método | `GET` |
 | Nombre del encabezado | `Authorization` |
 | Valor del encabezado | `Bearer ` seguido de tu `CRON_SECRET`, con un espacio en el medio |
-| Frecuencia | Una vez por día, a la mañana (por ejemplo, a las 8). Fijate qué zona horaria usa el servicio: las 8 de Argentina son las 11 en `UTC` |
+| Frecuencia | Una vez por día, a la mañana. Mejor que no sea a la hora en punto, cuando se llaman todas a la vez: por ejemplo, a las 7:40. Fijate qué zona horaria usa el servicio: las 7:40 de Argentina son las 10:40 en `UTC` |
 
 Después probala con el botón de prueba del servicio, si lo tiene:
 
 - **Responde `200`:** quedó bien.
+- **Responde una página de Netlify, o no llega:** el sitio sigue privado. Hacelo público (Paso 6, punto 3).
 - **Responde `401`:** la clave no coincide. Revisá que sea la misma que en el hosting y que esté la palabra `Bearer` con el espacio.
 
 **No pongas la clave en la dirección:** las direcciones quedan guardadas en los registros de los servicios por los que pasan. Si se llama más de una vez el mismo día, los avisos no se repiten. Si un día falla, los avisos de ese día salen en la llamada siguiente.
 
-Hasta que llegue la primera llamada, y cada vez que pasen más de 48 horas sin ninguna, el propietario ve un aviso en la pantalla de LegajoHYS. Si no se va, revisá los datos que cargaste en el servicio.
+Hasta que la tarea corra por primera vez, y cada vez que pasen más de 48 horas sin que termine, el propietario ve un aviso en la pantalla de LegajoHYS. Si no se va, revisá los datos que cargaste en el servicio.
 
 ---
 
@@ -208,7 +218,7 @@ Cada persona del equipo lo hace en su propio celular, con su propio usuario. Par
 
 1. Si no lo desactivaste, LegajoHYS te va a avisar en pantalla (solo al propietario) cuando haya una versión nueva.
 2. **Antes de actualizar:**
-   - Descargá la exportación completa en ZIP (abajo, «Copias de seguridad»).
+   - Bajá la copia de las empresas que la lista marca con cambios (abajo, «Copias de seguridad»).
    - Pedile a tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular.
 3. Entrá a tu copia (**fork**) de `legajohys` en GitHub.
 4. Si hay novedades, hacé clic en **Sync fork → Update branch**. Te trae solo versiones terminadas.
@@ -233,15 +243,21 @@ Normalmente la contraseña se recupera por correo. Si además el correo dejó de
 
 ## Copias de seguridad
 
-Los planes gratuitos no suelen garantizar respaldos automáticos. **Cada tanto descargá la exportación completa en ZIP** desde la pantalla de configuración (solo disponible para el propietario, que tiene que escribir su contraseña) y guardala en un lugar seguro fuera del hosting: el ZIP no va cifrado y tiene los datos de los trabajadores. Si alguna vez perdés la base o querés mudarte de proveedor, podés volver a cargar ese ZIP en una instalación nueva y seguir donde estabas.
+Los planes gratuitos no suelen garantizar respaldos automáticos. **Cada tanto bajá la copia de seguridad** desde **Configuración del sistema → Copias de seguridad** (solo entran los propietarios, y hay que escribir la contraseña) y guardala en un lugar seguro fuera del hosting: los ZIP no van cifrados y tienen los datos de los trabajadores. Si alguna vez perdés la base o querés mudarte de proveedor, los volvés a cargar en una instalación nueva y seguís donde estabas.
 
-Hay dos formas de bajarla, y cada una te dice cuánto pesa:
+Bajan dos clases de ZIP:
 
-- **Completa:** todos los datos y todos los archivos. La primera es siempre así.
-- **Solo lo nuevo:** todos los datos y los archivos que se sumaron desde tu última copia. Pesa mucho menos. Para recuperar todo vas a necesitar **la última completa y todas las que bajaste después**: no borres ninguna hasta que bajes otra completa.
+- **Uno por cada empresa,** con todo lo suyo y un índice que se abre con doble clic. También sirve para entregárselo al cliente.
+- **Uno general,** que baja siempre junto con los otros. Lleva los usuarios, la configuración, las plantillas y el registro de actividad. **Sin él no se puede recuperar nada, y no es para entregar:** nombra a todos tus clientes.
+
+Se baja **de a una empresa por vez**. La lista te muestra la fecha de la última copia de cada una y cuánto pesa, y marca las que cambiaron desde entonces: bajá esas. La primera vez son todas.
+
+**Para recuperar todo** hacen falta el último ZIP de cada empresa y el último general. Elegilos todos juntos: LegajoHYS te dice si falta alguno antes de empezar. Los más viejos los podés borrar.
 
 Lo que borres en LegajoHYS sigue en los ZIP que ya bajaste. Si tenés que eliminarlo del todo, borrá también esos ZIP.
 
-Si pasan 30 días con cambios y sin una copia nueva, LegajoHYS te lo recuerda en la pantalla. En **Configuración del sistema** podés elegir 15, 30, 60 o 90 días, o 0 para que no avise.
+Si una empresa tuvo cambios y pasan 30 días sin una copia nueva, LegajoHYS te lo recuerda en la pantalla. En **Configuración del sistema** podés elegir 15, 30, 60 o 90 días, o 0 para que no avise.
 
-**Si te mudás de proveedor, antes de exportar** pedile a todo tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular. Si la dirección de tu sitio cambia, lo que no se mandó queda en la aplicación de la dirección vieja y ya no se puede enviar. Después de cargar el ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. En la instalación nueva, `BETTER_AUTH_URL` y la regla CORS llevan la dirección nueva. La contraseña de tu correo tampoco va en el ZIP: escribila de nuevo en **Configuración del sistema**.
+**Si te mudás de proveedor, antes de bajar la copia** pedile a todo tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular. Si la dirección de tu sitio cambia, lo que no se mandó queda en la aplicación de la dirección vieja y ya no se puede enviar. Después de cargar los ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. En la instalación nueva, `BETTER_AUTH_URL` y la regla CORS llevan la dirección nueva. La contraseña de tu correo tampoco va en la copia: escribila de nuevo en **Configuración del sistema**.
+
+**Apagá la instalación vieja** recién cuando hayas comprobado que en la nueva está todo y que a nadie le quedó algo sin mandar en el celular. Si quedan las dos andando, alguien puede seguir cargando en la vieja, y los avisos llegan repetidos.
