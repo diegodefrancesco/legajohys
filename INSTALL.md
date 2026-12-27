@@ -252,6 +252,8 @@ Bajan dos clases de ZIP:
 
 Se baja **de a una empresa por vez**. La lista te muestra la fecha de la última copia de cada una y cuánto pesa, y marca las que cambiaron desde entonces: bajá esas. La primera vez son todas.
 
+**Una empresa con un PDF pendiente no se puede bajar, archivar ni eliminar.** Por ejemplo, si una visita espera la firma del responsable. La pantalla te dice qué falta. Si el responsable no puede firmar, podés sacar el PDF con la firma de quien hizo la visita.
+
 **Para recuperar todo** hacen falta el último ZIP de cada empresa y el último general. Elegilos todos juntos: LegajoHYS te dice si falta alguno antes de empezar. Los más viejos los podés borrar.
 
 Lo que borres en LegajoHYS sigue en los ZIP que ya bajaste. Si tenés que eliminarlo del todo, borrá también esos ZIP.
