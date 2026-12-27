@@ -200,27 +200,24 @@ Hasta que la tarea corra por primera vez, y cada vez que pasen más de 48 horas 
 
 ## Paso 8 — En el celular
 
-Cada persona del equipo lo hace en su propio celular, con su propio usuario. Para trabajar sin señal, LegajoHYS tiene que estar instalado: si lo usás solo desde el navegador, el teléfono puede borrar lo que todavía no mandaste.
+No hay que instalar nada: LegajoHYS se usa desde el navegador, con conexión a internet. Cada persona del equipo entra desde su propio celular, con su propio usuario.
 
-1. Con señal, abrí en el celular la dirección de tu sitio.
-2. Instalalo:
+1. Abrí en el celular la dirección de tu sitio e ingresá con tu correo y tu contraseña.
+2. Si querés tenerlo a mano, agregá el ícono a la pantalla de inicio. Al abrirlo desde ahí, puede volver a pedirte que ingreses.
    - **iPhone:** en Safari, tocá **Compartir → Agregar a inicio**.
-   - **Android:** en Chrome, abrí el menú de los tres puntos y tocá **Instalar aplicación** o **Agregar a la pantalla principal**.
-3. Abrilo desde el ícono nuevo e ingresá con tu correo y tu contraseña, aunque ya hayas entrado desde el navegador.
-4. Ponele bloqueo de pantalla al celular: va a guardar datos de tus clientes y tu firma.
+   - **Android:** en Chrome, abrí el menú de los tres puntos y tocá **Agregar a la pantalla principal**.
+3. Ponele bloqueo de pantalla al celular: la sesión queda abierta.
 
-**Antes de ir a un lugar sin señal,** entrá a ese establecimiento u obra y tocá **«Preparar para trabajar sin señal»**. Queda listo por 7 días.
+**Si vas a un lugar sin señal,** bajá antes los checklists y la constancia de visita en blanco, e imprimilos: ya traen los datos de la empresa y del lugar. Al volver, subilos completados en PDF, o cargalos en LegajoHYS con el día en que los hiciste.
 
-**Al volver la señal, abrí LegajoHYS** y dejalo abierto hasta que no quede nada sin mandar. La pantalla te dice cuánto falta («Tenés 4 sin mandar»). En el iPhone no se manda nada con LegajoHYS cerrado.
+**Si se corta la conexión mientras completás un checklist,** no cierres la pantalla: lo último que contestaste se guarda solo cuando vuelve. Para firmar hace falta conexión.
 
 ---
 
 ## Cómo actualizar cuando salga una versión nueva
 
 1. Si no lo desactivaste, LegajoHYS te va a avisar en pantalla (solo al propietario) cuando haya una versión nueva.
-2. **Antes de actualizar:**
-   - Bajá la copia de las empresas que la lista marca con cambios (abajo, «Copias de seguridad»).
-   - Pedile a tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular.
+2. **Antes de actualizar,** bajá la copia de las empresas que la lista marca con cambios (abajo, «Copias de seguridad»).
 3. Entrá a tu copia (**fork**) de `legajohys` en GitHub.
 4. Si hay novedades, hacé clic en **Sync fork → Update branch**. Te trae solo versiones terminadas.
 5. Tu hosting detecta el cambio, vuelve a publicar la aplicación y **actualiza sola la base de datos**. Tus documentos y datos no se borran. Si algo falla, sigue andando la versión que tenías.
@@ -261,6 +258,6 @@ Lo que borres en LegajoHYS sigue en los ZIP que ya bajaste. Si tenés que elimin
 
 Si una empresa tuvo cambios y pasan 30 días sin una copia nueva, LegajoHYS te lo recuerda en la pantalla. En **Configuración del sistema** podés elegir 15, 30, 60 o 90 días, o 0 para que no avise.
 
-**Si te mudás de proveedor, antes de bajar la copia** pedile a todo tu equipo que abra LegajoHYS con señal y mande lo que tenga pendiente en el celular. Si la dirección de tu sitio cambia, lo que no se mandó queda en la aplicación de la dirección vieja y ya no se puede enviar. Después de cargar los ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. En la instalación nueva, `BETTER_AUTH_URL` y la regla CORS llevan la dirección nueva. La contraseña de tu correo tampoco va en la copia: escribila de nuevo en **Configuración del sistema**.
+**Si te mudás de proveedor, antes de bajar la copia** pedile a todo tu equipo que no cargue nada más en la instalación vieja: lo que se cargue después no pasa a la nueva. Después de cargar los ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. En la instalación nueva, `BETTER_AUTH_URL` y la regla CORS llevan la dirección nueva. La contraseña de tu correo tampoco va en la copia: escribila de nuevo en **Configuración del sistema**.
 
-**Apagá la instalación vieja** recién cuando hayas comprobado que en la nueva está todo y que a nadie le quedó algo sin mandar en el celular. Si quedan las dos andando, alguien puede seguir cargando en la vieja, y los avisos llegan repetidos.
+**Apagá la instalación vieja** recién cuando hayas comprobado que en la nueva está todo. Si quedan las dos andando, alguien puede seguir cargando en la vieja, y los avisos llegan repetidos.
