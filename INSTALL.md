@@ -37,7 +37,7 @@ Además vas a necesitar una **casilla de correo (SMTP)** para los avisos, las in
    - **Por qué:** cada pantalla le pide datos a la base varias veces. Si están lejos, todo anda más lento.
    - **Elegila bien ahora:** en Neon, la región de un proyecto no se puede cambiar después.
 3. Copiá la dirección de conexión (**Connection string**), que empieza con `postgresql://...`.
-   - En Neon, dejá prendida la opción **Connection pooling**, que ya viene así: es la que conviene para este tipo de hosting.
+   - En Neon, **apagá la opción Connection pooling** antes de copiarla, porque viene prendida: LegajoHYS necesita la dirección directa para preparar y actualizar la base. Si quedó bien, la dirección no dice `-pooler`.
    - Guardala aparte: será tu variable **`DATABASE_URL`**.
    - **Nunca la compartas públicamente.**
 
@@ -128,6 +128,7 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 | `S3_FORCE_PATH_STYLE` | `false` en R2/S3; `true` en algunos servidores propios (como MinIO) | Paso 3 |
 | `BETTER_AUTH_SECRET` | Una clave de 32 caracteres o más: protege los ingresos y cifra la contraseña de tu correo | La generás vos (abajo) |
 | `CRON_SECRET` | Otra clave de 32 caracteres o más, distinta de la anterior: protege la tarea diaria y la pantalla del primer ingreso | La generás vos (abajo) |
+| `ENCABEZADO_IP` | En Netlify, `x-nf-client-connection-ip`. Le dice a LegajoHYS desde qué conexión entra cada persona, para frenar a quien prueba contraseñas | En otro hosting, buscá en su documentación en qué encabezado informa la IP del visitante |
 
    - **Cómo generar las dos claves:** con el generador de contraseñas de tu navegador o de tu gestor de contraseñas, solo con letras y números. Si te las da más cortas, pegá dos o tres seguidas hasta llegar a 32 caracteres. No uses palabras ni fechas. Guardalas aparte, como las demás.
    - **Marcá como secretas** (**Contains secret values**) `DATABASE_URL`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `BETTER_AUTH_SECRET` y `CRON_SECRET`. Después Netlify no te las vuelve a mostrar: por eso hay que tenerlas guardadas aparte.
