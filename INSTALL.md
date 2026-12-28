@@ -104,8 +104,10 @@ LegajoHYS manda por correo los avisos de vencimiento, las invitaciones a tu equi
 
 - **Servidor SMTP** (host, por ejemplo `smtp.tuproveedor.com`)
 - **Puerto** (habitualmente `465` o `587`)
-- **Usuario** (tu dirección de correo)
+- **Usuario** (tu dirección de correo; si tu proveedor usa otro usuario, la pantalla te pide también la dirección)
 - **Contraseña** (en muchos proveedores conviene generar una *contraseña de aplicación*)
+
+Los correos salen desde esa casilla, con el nombre de tu consultora. Si en los datos de contacto de la consultora cargás otro correo, las respuestas llegan a ese.
 
 Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pantalla, sin tocar el hosting.
 
@@ -164,7 +166,7 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
    - El **sello de tiempo**: viene activado con FreeTSA. Podés elegir otro servicio compatible (RFC 3161) o apagarlo, aunque sin sello lo que cargues no tiene prueba frente a terceros, ni de la fecha ni de que no cambió.
    - La **zona horaria** (por defecto Argentina, `UTC-3`).
    - El **tamaño máximo por PDF** (por defecto **50 MB**, configurable hasta **100 MB** con aviso de seguridad sobre tiempos de espera y espacio).
-7. Desde **Mi perfil** cargá tu matrícula **antes de crear la primera empresa**: cada empresa necesita un responsable del servicio de HyS, y tiene que ser un usuario con matrícula. De cada matrícula van el nombre (el colegio, el consejo o la provincia) y el número. Si tenés más de una, elegí la predeterminada. Ahí también podés apagar tus avisos por correo.
+7. Desde **Mi perfil** cargá tu matrícula **antes de crear la primera empresa**: quien crea una empresa queda como su responsable del servicio de HyS, y tiene que tener una. Después podés pedirle a otro propietario con matrícula que lo sea, y lo tiene que aceptar. De cada matrícula van el nombre (el colegio, el consejo o la provincia) y el número. Si tenés más de una, elegí la predeterminada. Ahí también podés apagar tus avisos por correo.
 8. **Si podés, sumá otro propietario de confianza,** como un socio. Si un día no podés entrar, esa persona puede seguir con el legajo. Tené en cuenta que un propietario ve y maneja todo.
 
 ---
