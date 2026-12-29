@@ -129,7 +129,7 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 | `S3_SECRET_ACCESS_KEY` | Tu clave secreta | Paso 3 |
 | `S3_FORCE_PATH_STYLE` | `false` en R2/S3; `true` en algunos servidores propios (como MinIO) | Paso 3 |
 | `BETTER_AUTH_SECRET` | Una clave de 32 caracteres o más: protege los ingresos y cifra la contraseña de tu correo | La generás vos (abajo) |
-| `CRON_SECRET` | Otra clave de 32 caracteres o más, distinta de la anterior: protege la tarea diaria y la pantalla del primer ingreso | La generás vos (abajo) |
+| `CRON_SECRET` | Otra clave de 32 caracteres o más, distinta de la anterior: protege la tarea diaria y la pantalla del primer ingreso. Si es más corta, LegajoHYS no la acepta | La generás vos (abajo) |
 | `ENCABEZADO_IP` | En Netlify, `x-nf-client-connection-ip`. Le dice a LegajoHYS desde qué conexión entra cada persona, para frenar a quien prueba contraseñas | En otro hosting, buscá en su documentación en qué encabezado informa la IP del visitante |
 
    - **Cómo generar las dos claves:** con el generador de contraseñas de tu navegador o de tu gestor de contraseñas, solo con letras y números. Si te las da más cortas, pegá dos o tres seguidas hasta llegar a 32 caracteres. No uses palabras ni fechas. Guardalas aparte, como las demás.
@@ -152,7 +152,7 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 1. Abrí la dirección de tu sitio recién publicado, en el mismo navegador donde entraste a tu hosting.
 2. En el primer ingreso vas a ver la pantalla para crear tu usuario **propietario** (administrador). Te pide:
    - **Tu `CRON_SECRET`,** la clave que creaste en el Paso 5. Así nadie más puede adelantarse a tomar tu instalación.
-   - Tu nombre, tu apellido, tu correo y una contraseña segura.
+   - Tu nombre, tu apellido, tu correo y una contraseña de 8 caracteres o más. Te conviene una frase de tres o cuatro palabras.
    - El **nombre de tu consultora** (si trabajás solo, poné tu propio nombre: es el que sale en el encabezado de los PDF).
 
    **Si estás instalando por primera vez y esa pantalla no aparece,** la base que conectaste ya tiene un propietario. Creá una base nueva (Paso 2), cambiá `DATABASE_URL` en tu hosting por la dirección nueva y volvé a publicar. No borres las tablas a mano: la aplicación no las vuelve a crear.
@@ -163,7 +163,7 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 5. En **Configuración del sistema**, cargá los datos de tu correo (Paso 4). Al guardarlos te llega un correo de prueba; si no sale, la pantalla te dice qué falló. Hasta que lo hagas, LegajoHYS no puede mandar avisos ni invitaciones, ni ayudarte a recuperar la contraseña.
 6. *(Opcional)* Desde **Configuración del sistema** también podés ajustar:
    - El **logo, el eslogan y los datos de contacto** de tu consultora (salen en los PDF que genera LegajoHYS).
-   - El **sello de tiempo**: viene activado con FreeTSA. Podés elegir otro servicio compatible (RFC 3161) o apagarlo, aunque sin sello lo que cargues no tiene prueba frente a terceros, ni de la fecha ni de que no cambió.
+   - El **sello de tiempo**: viene activado con FreeTSA. Podés elegir otro servicio compatible (RFC 3161), con su dirección y su certificado raíz, que LegajoHYS prueba antes de guardar. También podés apagarlo, aunque sin sello lo que cargues no tiene prueba frente a terceros, ni de la fecha ni de que no cambió.
    - La **zona horaria** (por defecto Argentina, `UTC-3`).
    - El **tamaño máximo por PDF** (por defecto **50 MB**, configurable hasta **100 MB** con aviso de seguridad sobre tiempos de espera y espacio).
 7. Desde **Mi perfil** cargá tu matrícula **antes de crear la primera empresa**: quien crea una empresa queda como su responsable del servicio de HyS, y tiene que tener una. Después podés pedirle a otro propietario con matrícula que lo sea, y lo tiene que aceptar. De cada matrícula van el nombre (el colegio, el consejo o la provincia) y el número. Si tenés más de una, elegí la predeterminada. Ahí también podés apagar tus avisos por correo.
