@@ -1,0 +1,22 @@
+import { defineConfig, devices } from '@playwright/test';
+import { INSTALACIONES } from './pruebas/e2e/instalaciones';
+
+export default defineConfig({
+  testDir: './pruebas/e2e',
+  forbidOnly: !!process.env.CI,
+  // De a una: una de las pruebas cuenta quién se conecta a la base.
+  workers: 1,
+  reporter: 'list',
+  use: { trace: 'retain-on-failure' },
+  projects: [
+    { name: 'telefono', use: { ...devices['Pixel 7'] } },
+    { name: 'escritorio', use: { ...devices['Desktop Chrome'] } },
+  ],
+  // La misma aplicación ya armada, prendida una vez por cada situación.
+  webServer: Object.values(INSTALACIONES).map(({ puerto, entorno }) => ({
+    command: `pnpm exec next start --port ${puerto}`,
+    port: puerto,
+    env: entorno,
+    reuseExistingServer: false,
+  })),
+});

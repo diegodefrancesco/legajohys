@@ -1,0 +1,39 @@
+import { randomBytes } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import type { Client } from 'pg';
+import { onTestFinished } from 'vitest';
+import { DIRECCION_DE_LA_COMPUTADORA } from '@/lib/computadora';
+import { conectar } from '@/lib/db/conexion';
+
+export const SERVIDOR = process.env.SERVIDOR_DE_PRUEBAS ?? DIRECCION_DE_LA_COMPUTADORA;
+
+/** La carpeta de uno de los juegos de cambios que existen solo para las pruebas. */
+export function cambiosDeEjemplo(nombre: string): string {
+  return fileURLToPath(new URL(`./cambios-de-ejemplo/${nombre}`, import.meta.url));
+}
+
+/** Crea una base vacía para una sola prueba, y la borra cuando termina. */
+export async function baseDescartable(): Promise<{ direccion: string; cliente: Client }> {
+  const nombre = `prueba_${randomBytes(6).toString('hex')}`;
+  const servidor = await conectar(SERVIDOR, { esperaMaxima: 10_000 });
+  await servidor.query(`create database ${nombre}`);
+
+  const url = new URL(SERVIDOR);
+  url.pathname = `/${nombre}`;
+  const cliente = await conectar(url.href, { esperaMaxima: 10_000 });
+
+  onTestFinished(async () => {
+    await cliente.end();
+    await servidor.query(`drop database ${nombre} with (force)`);
+    await servidor.end();
+  });
+  return { direccion: url.href, cliente };
+}
+
+export async function existeLaTabla(cliente: Client, tabla: string): Promise<boolean> {
+  const { rows } = await cliente.query<{ existe: boolean }>(
+    'select to_regclass($1) is not null as existe',
+    [tabla],
+  );
+  return rows[0]!.existe;
+}

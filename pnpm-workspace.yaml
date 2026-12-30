@@ -1,0 +1,11 @@
+# Con una conexión lenta, bajar muchos archivos a la vez traba la instalación.
+networkConcurrency: 6
+
+# Las únicas librerías que pueden correr un programa propio al instalarse.
+allowBuilds:
+  esbuild: true
+  sharp: false
+  unrs-resolver: false
+
+minimumReleaseAgeExclude:
+  - tsx@4.23.18

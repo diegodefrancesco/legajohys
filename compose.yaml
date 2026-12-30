@@ -1,0 +1,25 @@
+# La base de datos para programar y probar en la computadora.
+# Para instalar LegajoHYS no hace falta: ahí se usa la base que elija cada uno.
+name: legajohys
+
+services:
+  base:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_USER: legajohys
+      # No es un secreto: esta base solo se abre desde esta misma computadora.
+      POSTGRES_PASSWORD: legajohys
+      POSTGRES_DB: legajohys
+    ports:
+      # Un puerto poco común, para no chocar con otra base de la computadora.
+      - '127.0.0.1:54329:5432'
+    volumes:
+      - base:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U legajohys -d legajohys']
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+volumes:
+  base:
