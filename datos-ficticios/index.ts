@@ -1,0 +1,20 @@
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+
+/**
+ * Un grupo de datos para probar. Son siempre inventados: nunca llevan datos de empresas ni
+ * de trabajadores reales.
+ */
+export type DatosFicticios = {
+  nombre: string;
+  /**
+   * Carga los datos. Los identificadores y las fechas van fijos, escritos en el archivo, para
+   * que reponerlos dos veces deje exactamente lo mismo.
+   */
+  cargar: (base: NodePgDatabase) => Promise<void>;
+};
+
+/**
+ * Lo que se repone al volver al estado inicial, en orden: primero lo que otros necesitan.
+ * Cada grupo va en su propio archivo de esta carpeta, y acá se suma una línea.
+ */
+export const datosFicticios: DatosFicticios[] = [];
