@@ -1,0 +1,10 @@
+name: Prueba de arranque
+on: push
+permissions: {}
+jobs:
+  arranque:
+    name: Arranque
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Arrancó"
