@@ -1,3 +1,5 @@
+import { spawnSync } from 'node:child_process';
+
 /** Una falla conocida que se acepta por un tiempo, porque todavía no tiene corrección. */
 export type Excepcion = { codigo: string; motivo: string; vence: string };
 
@@ -13,6 +15,13 @@ const EN_ESPANOL: Record<string, string> = {
   high: 'alta',
   critical: 'crítica',
 };
+
+/** Pregunta qué fallas conocidas tienen las librerías instaladas. */
+export function consultarFallas(comando = 'pnpm audit --json'): string {
+  // Si no se amplía el límite, Node corta la respuesta al pasar 1 MB, y no se puede leer.
+  const maxBuffer = 64 * 1024 * 1024;
+  return spawnSync(comando, { shell: true, encoding: 'utf8', maxBuffer }).stdout;
+}
 
 /**
  * Lee lo que contestó la búsqueda de fallas y dice qué frena y qué solo se avisa. Si la

@@ -39,22 +39,18 @@ export async function reponerLosDatos({
       if (aplicados === null || cambiosPendientes(cambios, aplicados).length > 0) {
         throw new ErrorDeLaBase('La base no está al día. No se tocó nada: actualizala primero.');
       }
-      await cliente.query('begin');
-      try {
-        const tablas = (await tablasDeLaBase(cliente))
-          // La cuenta de los cambios de la base no son datos: si se borra, no se puede actualizar.
-          .filter(({ esquema }) => esquema !== 'drizzle')
-          .map(({ esquema, nombre }) => `${escapeIdentifier(esquema)}.${escapeIdentifier(nombre)}`);
+      const tablas = (await tablasDeLaBase(cliente))
+        // La cuenta de los cambios de la base no son datos: si se borra, no se puede actualizar.
+        .filter(({ esquema }) => esquema !== 'drizzle')
+        .map(({ esquema, nombre }) => `${escapeIdentifier(esquema)}.${escapeIdentifier(nombre)}`);
+      // La transacción es de Drizzle, y no un «begin» suelto: así, si un grupo abre la suya,
+      // queda adentro de esta en vez de confirmar el vaciado antes de tiempo.
+      await drizzle(cliente).transaction(async (base) => {
         if (tablas.length > 0) {
-          await cliente.query(`truncate table ${tablas.join(', ')} restart identity`);
+          await base.execute(`truncate table ${tablas.join(', ')} restart identity`);
         }
-        const base = drizzle(cliente);
         for (const grupo of datos) await grupo.cargar(base);
-        await cliente.query('commit');
-      } catch (error) {
-        await cliente.query('rollback').catch(() => {});
-        throw error;
-      }
+      });
     });
     return true;
   } finally {

@@ -14,6 +14,16 @@ const empresas: DatosFicticios = {
     await base.execute(sql`insert into ejemplo values (1, 'Empresa Ejemplo SA')`);
   },
 };
+const agrupados: DatosFicticios = {
+  nombre: 'agrupados',
+  async cargar(base) {
+    // Guarda dos cosas juntas, como lo hacen las funciones de la aplicación.
+    await base.transaction(async (grupo) => {
+      await grupo.execute(sql`insert into ejemplo values (1, 'Empresa Ejemplo SA')`);
+      await grupo.execute(sql`insert into hija (ejemplo_id) values (1)`);
+    });
+  },
+};
 const conFalla: DatosFicticios = {
   nombre: 'con falla',
   async cargar(base) {
@@ -83,13 +93,25 @@ describe('volver al estado inicial', () => {
     expect(await foto()).toEqual(antes);
   });
 
-  it('si falla en el medio, queda como estaba', async () => {
+  it.each([empresas, agrupados])(
+    'si falla después de cargar los datos de «$nombre», queda como estaba',
+    async (primero) => {
+      const { foto, entorno } = await instalacionUsada();
+      const antes = await foto();
+      await expect(
+        reponerLosDatos({ entorno, confirmar, cambios, datos: [primero, conFalla] }),
+      ).rejects.toMatchObject({ cause: { code: '23505' } });
+      expect(await foto()).toEqual(antes);
+    },
+  );
+
+  it('carga un grupo que guarda varias cosas juntas', async () => {
     const { foto, entorno } = await instalacionUsada();
-    const antes = await foto();
-    await expect(
-      reponerLosDatos({ entorno, confirmar, cambios, datos: [empresas, conFalla] }),
-    ).rejects.toThrow();
-    expect(await foto()).toEqual(antes);
+    await reponerLosDatos({ entorno, confirmar, cambios, datos: [agrupados] });
+    expect(await foto()).toMatchObject({
+      ejemplo: [{ id: 1, nombre: 'Empresa Ejemplo SA' }],
+      hija: [{ id: 1, ejemplo_id: 1 }],
+    });
   });
 
   it('si la base no está al día, no cambia nada', async () => {

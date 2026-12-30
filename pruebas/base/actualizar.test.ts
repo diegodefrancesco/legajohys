@@ -81,6 +81,45 @@ describe('actualizar la base', () => {
     expect(await existeLaTabla(cliente, 'ejemplo')).toBe(false);
   });
 
+  it('si el cambio que falla repite una instrucción de uno ya aplicado, nombra al nuevo', async () => {
+    const { direccion, cliente } = await instalacionConDatos();
+    await expect(
+      actualizarLaBase({ direccion, carpeta: cambiosDeEjemplo('version-repetida') }),
+    ).rejects.toThrow(/Falló el cambio 0001_repite_el_anterior: .*42P07/);
+    expect(await cuentaDeCambios(cliente)).toBe(1);
+  });
+
+  it('si falta el archivo de un cambio, dice cuál y no toca nada', async () => {
+    const { direccion, cliente } = await instalacionConDatos();
+    const error = await actualizarLaBase({
+      direccion,
+      carpeta: cambiosDeEjemplo('version-incompleta'),
+    }).catch((e: unknown) => e);
+    expect(String(error)).toContain('Falta el archivo 0001_no_esta.sql');
+    expect(String(error)).not.toContain('Se cortó la conexión');
+    expect(await cuentaDeCambios(cliente)).toBe(1);
+  });
+
+  it('si se corta la conexión en el medio, lo dice y no queda nada a medias', async () => {
+    const { direccion, cliente } = await instalacionConDatos();
+    const resultado = actualizarLaBase({ direccion, carpeta: VERSION_2 }).catch((e: unknown) => e);
+    // El cambio espera medio segundo antes de tocar las tablas: ahí se corta.
+    await expect
+      .poll(
+        async () => {
+          const { rows } = await cliente.query(
+            "select pg_terminate_backend(pid) from pg_stat_activity where datname = current_database() and state = 'active' and query like '%pg_sleep%' and pid <> pg_backend_pid()",
+          );
+          return rows.length;
+        },
+        { interval: 20, timeout: 5_000 },
+      )
+      .toBe(1);
+    expect(String(await resultado)).toContain('Se cortó la conexión');
+    expect(await cuentaDeCambios(cliente)).toBe(1);
+    expect(await columnas(cliente)).toEqual(['id', 'nombre']);
+  });
+
   it('el error no muestra los datos guardados', async () => {
     const { direccion } = await instalacionConDatos();
     const carpeta = cambiosDeEjemplo('version-con-datos-que-fallan');

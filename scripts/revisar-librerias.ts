@@ -1,13 +1,11 @@
-import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { revisarLibrerias } from '../lib/librerias';
+import { consultarFallas, revisarLibrerias } from '../lib/librerias';
 
 /** Busca fallas conocidas en las librerías, y termina con error si alguna es grave. */
 const EXCEPCIONES = new URL('../seguridad/excepciones-librerias.json', import.meta.url);
 
-const consulta = spawnSync('pnpm audit --json', { shell: true, encoding: 'utf8' });
 const { frenan, avisos } = revisarLibrerias({
-  respuesta: consulta.stdout,
+  respuesta: consultarFallas(),
   excepciones: JSON.parse(readFileSync(EXCEPCIONES, 'utf8')),
   hoy: new Date().toISOString().slice(0, 10),
 });

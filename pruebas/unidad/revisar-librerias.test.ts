@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { revisarLibrerias } from '@/lib/librerias';
+import { consultarFallas, revisarLibrerias } from '@/lib/librerias';
 
 const HOY = '2030-06-15';
 const CODIGO = 'GHSA-aaaa-bbbb-cccc';
@@ -71,6 +71,11 @@ describe('revisar las librerías', () => {
 
   it('el archivo de excepciones tiene que ser una lista', () => {
     expect(revisar('low', { codigo: CODIGO }).frenan).toHaveLength(1);
+  });
+
+  it('lee entera una respuesta de varios megas', () => {
+    const texto = consultarFallas('node -p "String(7).repeat(3000000)"');
+    expect(texto.trim()).toHaveLength(3_000_000);
   });
 
   it.each(['', 'fetch failed', 'null', '{}', '{"error":{"code":"ECONNREFUSED"}}'])(
