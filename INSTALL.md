@@ -157,11 +157,11 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
 
    **Si estás instalando por primera vez y esa pantalla no aparece,** la base que conectaste ya tiene un propietario. Creá una base nueva (Paso 2), cambiá `DATABASE_URL` en tu hosting por la dirección nueva y volvé a publicar. No borres las tablas a mano: la aplicación no las vuelve a crear.
 3. **Hacé público el sitio.** En las cuentas nuevas de Netlify, el sitio nace visible solo para vos: tu equipo y tus clientes verían una página de Netlify, y la tarea diaria del Paso 7 no llegaría. En la página de tu proyecto en Netlify, tocá **Make public**. Si no ves el botón, está en **Project configuration → General → Visitor access → Project visibility**. Tus datos siguen protegidos: sin un usuario no se puede entrar. Para comprobarlo, abrí la dirección desde el celular con sus datos: tiene que aparecer el ingreso de LegajoHYS.
-4. Una vez adentro, entrá a **Configuración del sistema** y tocá **«Probar conexión»**:
+4. Una vez adentro, entrá a **Configuración** y tocá **«Probar conexión»**:
    - Verifica en orden: **(1) Base de datos**, **(2) Almacenamiento S3 desde el servidor** y **(3) Subida directa desde el navegador** (sube y borra un archivo diminuto de prueba).
    - Si los dos primeros dan bien y falla el tercero, te va a mostrar el aviso de CORS junto con el **bloque JSON ya armado con la dirección exacta de tu sitio**, listo para copiar y pegar en tu bucket.
-5. En **Configuración del sistema**, cargá los datos de tu correo (Paso 4). Al guardarlos te llega un correo de prueba; si no sale, la pantalla te dice qué falló. Hasta que lo hagas, LegajoHYS no puede mandar avisos ni invitaciones, ni ayudarte a recuperar la contraseña.
-6. *(Opcional)* Desde **Configuración del sistema** también podés ajustar:
+5. En **Configuración**, cargá los datos de tu correo (Paso 4). Al guardarlos te llega un correo de prueba; si no sale, la pantalla te dice qué falló. Hasta que lo hagas, LegajoHYS no puede mandar avisos ni invitaciones, ni ayudarte a recuperar la contraseña.
+6. *(Opcional)* Desde **Configuración** también podés ajustar:
    - El **logo, el eslogan y los datos de contacto** de tu consultora (salen en los PDF que genera LegajoHYS).
    - El **sello de tiempo**: viene activado con FreeTSA. Podés elegir otro servicio compatible (RFC 3161), con su dirección y su certificado raíz, que LegajoHYS prueba antes de guardar. También podés apagarlo, aunque sin sello lo que cargues no tiene prueba frente a terceros, ni de la fecha ni de que no cambió.
    - La **zona horaria** (por defecto Argentina, `UTC-3`).
@@ -234,7 +234,7 @@ Normalmente la contraseña se recupera por correo. Si además el correo dejó de
 2. Agregá la variable **`CLAVE_DE_EMERGENCIA`** y, como valor, una clave nueva de 20 caracteres o más. Si es más corta, LegajoHYS no la acepta. Cada clave sirve **una sola vez**.
 3. Volvé a publicar el sitio, para que LegajoHYS lea la variable nueva.
 4. En la pantalla de ingreso, poné tu correo y esa clave, y elegí una contraseña nueva.
-5. Ya adentro, arreglá los datos del correo en **Configuración del sistema** y volvé a dibujar tu firma en **Mi perfil**: por seguridad, al entrar con esta clave se borra la que tenías guardada.
+5. Ya adentro, arreglá los datos del correo en **Configuración** y volvé a dibujar tu firma en **Mi perfil**: por seguridad, al entrar con esta clave se borra la que tenías guardada.
 6. **Borrá la variable del hosting y volvé a publicar.** Mientras siga ahí, LegajoHYS te lo recuerda en pantalla.
 
 **Si el único propietario ya no está,** quien maneje la cuenta del hosting puede seguir estos mismos pasos con el correo de esa persona. Una vez adentro, invitate con tu propio correo como propietario, entrá con tu usuario y desactivá el anterior. Lo que esa persona hizo y firmó sigue con su nombre. No firmes nada con su usuario.
@@ -243,7 +243,7 @@ Normalmente la contraseña se recupera por correo. Si además el correo dejó de
 
 ## Copias de seguridad
 
-Los planes gratuitos no suelen garantizar respaldos automáticos. **Cada tanto bajá la copia de seguridad** desde **Configuración del sistema → Copias de seguridad** (solo entran los propietarios, y hay que escribir la contraseña) y guardala en un lugar seguro fuera del hosting: los ZIP no van cifrados y tienen los datos de los trabajadores. Si alguna vez perdés la base o querés mudarte de proveedor, los volvés a cargar en una instalación nueva y seguís donde estabas.
+Los planes gratuitos no suelen garantizar respaldos automáticos. **Cada tanto bajá la copia de seguridad** desde **Configuración → Copias de seguridad** (solo entran los propietarios, y hay que escribir la contraseña) y guardala en un lugar seguro fuera del hosting: los ZIP no van cifrados y tienen los datos de los trabajadores. Si alguna vez perdés la base o querés mudarte de proveedor, los volvés a cargar en una instalación nueva y seguís donde estabas.
 
 Bajan dos clases de ZIP:
 
@@ -258,8 +258,8 @@ Se baja **de a una empresa por vez**. La lista te muestra la fecha de la última
 
 Lo que borres en LegajoHYS sigue en los ZIP que ya bajaste. Si tenés que eliminarlo del todo, borrá también esos ZIP.
 
-Si una empresa tuvo cambios y pasan 30 días sin una copia nueva, LegajoHYS te lo recuerda en la pantalla. En **Configuración del sistema** podés elegir 15, 30, 60 o 90 días, o 0 para que no avise.
+Si una empresa tuvo cambios y pasan 30 días sin una copia nueva, LegajoHYS te lo recuerda en la pantalla. En **Configuración** podés elegir 15, 30, 60 o 90 días, o 0 para que no avise.
 
-**Si te mudás de proveedor, antes de bajar la copia** pedile a todo tu equipo que no cargue nada más en la instalación vieja: lo que se cargue después no pasa a la nueva. Después de cargar los ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. En la instalación nueva, `BETTER_AUTH_URL` y la regla CORS llevan la dirección nueva. La contraseña de tu correo tampoco va en la copia: escribila de nuevo en **Configuración del sistema**.
+**Si te mudás de proveedor, antes de bajar la copia** pedile a todo tu equipo que no cargue nada más en la instalación vieja: lo que se cargue después no pasa a la nueva. Después de cargar los ZIP, las páginas de consulta quedan apagadas: volvé a activarlas y pasá el código nuevo, y también el enlace si cambió la dirección. En la instalación nueva, `BETTER_AUTH_URL` y la regla CORS llevan la dirección nueva. La contraseña de tu correo tampoco va en la copia: escribila de nuevo en **Configuración**.
 
 **Apagá la instalación vieja** recién cuando hayas comprobado que en la nueva está todo. Si quedan las dos andando, alguien puede seguir cargando en la vieja, y los avisos llegan repetidos.
