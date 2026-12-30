@@ -24,7 +24,18 @@ export function leerDireccion(entorno: Entorno = process.env): string {
       'La variable DATABASE_URL está mal escrita. Tiene que empezar con postgresql:// y estar completa.',
     );
   }
-  return direccion;
+  return conModoClaro(direccion);
+}
+
+/**
+ * Con estos modos, `pg` ya comprueba el certificado, igual que con `verify-full`, pero avisa en
+ * inglés que en otra versión va a dejar de hacerlo. Escribirlo evita las dos cosas.
+ */
+function conModoClaro(direccion: string): string {
+  const opciones = new URL(direccion).searchParams;
+  const equivale = ['prefer', 'require', 'verify-ca'].includes(opciones.get('sslmode') ?? '');
+  if (!equivale || opciones.has('uselibpqcompat')) return direccion;
+  return direccion.replace(/([?&]sslmode=)[^&#]*/, '$1verify-full');
 }
 
 export function codigoDe(error: unknown): string {
