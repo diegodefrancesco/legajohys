@@ -4,8 +4,8 @@ import { INSTALACIONES } from './pruebas/e2e/instalaciones';
 export default defineConfig({
   testDir: './pruebas/e2e',
   forbidOnly: !!process.env.CI,
-  // De a una: una de las pruebas cuenta quién se conecta a la base.
-  workers: 1,
+  // De a tres archivos: de a uno, tardarían demasiado para el control de cada Pull Request.
+  workers: 3,
   reporter: 'list',
   use: { trace: 'retain-on-failure' },
   projects: [

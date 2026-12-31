@@ -1,0 +1,151 @@
+import { expect, type Page, test } from '@playwright/test';
+import { abrir, PARTES, seLeeSinMoverDeCostado } from './ayudas';
+
+const RUTAS = ['/', '/muestra', '/x', ...PARTES.map((parte) => `/muestra/${parte}`)];
+const MARCOS = ['con-barra', 'sin-barra', 'sin-encabezado'];
+
+test('en el teléfono, todo lo que se toca mide 44 píxeles como mínimo', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Es para el dedo.');
+  const chicos = () =>
+    page
+      // De una opción se toca toda la etiqueta, y no solo el redondel.
+      .locator('a:visible, button:visible, input:not([type=radio]):visible, label:has(input)')
+      .evaluateAll((todos) =>
+        todos
+          .filter((uno) => uno.closest('[aria-hidden=true], [inert]') === null)
+          .map((uno) => ({ uno, caja: uno.getBoundingClientRect() }))
+          .filter(({ caja }) => caja.width < 43.9 || caja.height < 43.9)
+          .map(({ uno, caja }) => `${uno.outerHTML.slice(0, 90)}: ${caja.width}x${caja.height}`),
+      );
+  for (const ruta of RUTAS) {
+    await abrir(page, ruta);
+    expect(await chicos(), ruta).toEqual([]);
+  }
+  await page.getByRole('button', { name: 'Mostrar un aviso' }).click();
+  await page.getByRole('button', { name: 'Borrar un documento' }).click();
+  await expect(page.getByRole('alertdialog')).toBeVisible();
+  expect(await chicos()).toEqual([]);
+  await abrir(page, '/muestra/con-barra');
+  await page.getByRole('button', { name: 'Abrir la barra' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(await chicos()).toEqual([]);
+});
+
+test('con el teclado se llega a todo, y siempre se ve en qué lugar se está', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Es para la computadora.');
+  test.setTimeout(60_000);
+  for (const parte of PARTES) {
+    await abrir(page, `/muestra/${parte}`);
+    const cuantos = await page.evaluate(() => {
+      const todos = document.querySelectorAll<HTMLElement>(
+        'a[href], button, input:not([type=radio]), input[type=radio]:checked, [tabindex="0"]',
+      );
+      const visibles = [...todos].filter((uno) => uno.checkVisibility());
+      visibles.forEach((uno, i) => (uno.dataset.orden = String(i)));
+      return visibles.length;
+    });
+    const recorridos = new Set<string>();
+    for (let i = 0; i < cuantos; i += 1) {
+      await page.keyboard.press('Tab');
+      const donde = await page.evaluate(() => {
+        const uno = document.activeElement as HTMLElement;
+        const { outlineStyle, outlineWidth } = getComputedStyle(uno);
+        const techo = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+        const caja = uno.getBoundingClientRect();
+        return {
+          orden: uno.dataset.orden ?? uno.outerHTML.slice(0, 90),
+          seVe: outlineStyle !== 'none' && Number.parseFloat(outlineWidth) >= 2,
+          tapado: !uno.closest('header, nav') && caja.bottom <= techo,
+          afuera: caja.bottom <= 0 || caja.top >= window.innerHeight,
+        };
+      });
+      expect(donde, `${parte}: ${donde.orden}`).toMatchObject({
+        seVe: true,
+        tapado: false,
+        afuera: false,
+      });
+      recorridos.add(donde.orden);
+    }
+    expect(recorridos.size, parte).toBe(cuantos);
+  }
+});
+
+test('a 320 píxeles, y con la letra al doble, no hay que mover la pantalla de costado', async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  const conLaLetraAlDoble = () =>
+    page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+  for (const ruta of [...RUTAS, ...MARCOS.map((marco) => `/muestra/${marco}?con=nombres-largos`)]) {
+    await abrir(page, ruta);
+    await conLaLetraAlDoble();
+    await seLeeSinMoverDeCostado(page);
+
+    const tamano = page.viewportSize()!;
+    await page.setViewportSize({ width: 320, height: 640 });
+    await seLeeSinMoverDeCostado(page);
+    await page.evaluate(() => document.documentElement.removeAttribute('style'));
+    await seLeeSinMoverDeCostado(page);
+    await page.setViewportSize(tamano);
+  }
+});
+
+async function losIconosSeVen(page: Page): Promise<void> {
+  for (const nombre of [/^Buscar/, /^Agenda general/, /^Avisos/, /^Tu usuario/]) {
+    await expect(page.locator('header').getByRole('button', { name: nombre })).toBeInViewport({
+      ratio: 1,
+    });
+  }
+}
+
+test('un nombre muy largo se corta, sin empujar lo demás', async ({ page }) => {
+  await abrir(page, '/muestra/con-barra?con=nombres-largos');
+  await losIconosSeVen(page);
+  const engranaje = page.getByRole('button', { name: 'Configuración del lugar' });
+  await expect(engranaje).toBeInViewport({ ratio: 1 });
+  const cortado = await page
+    .locator('header')
+    .getByText(/^Consultora Ejemplo de/)
+    .evaluate((uno) => [
+      uno.scrollWidth > uno.clientWidth,
+      getComputedStyle(uno).textOverflow,
+      uno.closest('a')!.title,
+    ]);
+  expect(cortado.slice(0, 2)).toEqual([true, 'ellipsis']);
+  expect(cortado[2]).toContain('del Litoral');
+});
+
+for (const [logo, proporcion] of [
+  ['logo-ancho', 12],
+  ['logo-alto', 1 / 6],
+] as const) {
+  test(`el ${logo} entra completo y sin deformarse`, async ({ page }) => {
+    for (const marco of ['con-barra', 'sin-barra']) {
+      await abrir(page, `/muestra/${marco}?con=${logo}`);
+      const imagen = page.locator('header img');
+      await expect(imagen).toBeInViewport({ ratio: 1 });
+      const caja = (await imagen.boundingBox())!;
+      expect(caja.width / caja.height / proporcion).toBeCloseTo(1, 1);
+      const alto = (await page.locator('header').boundingBox())!.height;
+      expect(caja.height).toBeLessThan(alto);
+      await losIconosSeVen(page);
+    }
+  });
+}
+
+test('en oscuro, el logo va sobre un recuadro blanco', async ({ page }) => {
+  await abrir(page, '/muestra/sin-barra?con=logo');
+  const fondo = () =>
+    page.locator('header img').evaluate((uno) => getComputedStyle(uno).backgroundColor);
+  expect(await fondo()).toBe('rgba(0, 0, 0, 0)');
+  await page.getByRole('radio', { name: 'Oscuro' }).check();
+  expect(await fondo()).toBe('rgb(255, 255, 255)');
+});
