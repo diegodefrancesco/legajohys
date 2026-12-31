@@ -15,20 +15,23 @@
     "start": "next start",
     "datos:reponer": "tsx scripts/reponer-datos.ts --computadora",
     "datos:reponer:internet": "tsx scripts/reponer-datos.ts --internet",
+    "colores": "tsx scripts/generar-colores.ts",
     "test": "vitest run",
     "test:e2e": "tsx pruebas/e2e/preparar.ts && playwright test",
     "revisar": "pnpm revisar:tipos && pnpm revisar:codigo && pnpm revisar:formato",
     "revisar:tipos": "next typegen && tsc --noEmit",
-    "revisar:codigo": "eslint --max-warnings 0 app datos-ficticios lib pruebas scripts \"*.ts\" \"*.mjs\"",
-    "revisar:formato": "prettier --check app datos-ficticios lib pruebas scripts seguridad .github \"*.ts\" \"*.mjs\" \"*.json\" \"*.yaml\" .prettierrc.json",
+    "revisar:codigo": "eslint --max-warnings 0 app componentes datos-ficticios lib pruebas scripts \"*.ts\" \"*.mjs\"",
+    "revisar:formato": "prettier --check app componentes datos-ficticios lib pruebas scripts seguridad .github \"*.ts\" \"*.mjs\" \"*.json\" \"*.yaml\" .prettierrc.json",
     "revisar:librerias": "tsx scripts/revisar-librerias.ts"
   },
   "dependencies": {
+    "@base-ui/react": "1.10.0",
     "@types/node": "24.19.5",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "drizzle-orm": "0.45.4",
+    "lucide-react": "1.95.0",
     "next": "16.5.3",
     "pg": "8.23.1",
     "react": "19.3.1",
@@ -37,6 +40,7 @@
     "typescript": "6.0.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
     "drizzle-kit": "0.31.11",
     "eslint": "9.39.5",

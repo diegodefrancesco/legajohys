@@ -1,0 +1,31 @@
+/* Las hace fonts/README.md. Si falta un carácter, se ve con la letra del aparato. */
+@font-face {
+  font-family: Inter;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./letras/inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./letras/inter-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./letras/inter-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: Outfit;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./letras/outfit-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: Outfit;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./letras/outfit-700.woff2') format('woff2');
+}

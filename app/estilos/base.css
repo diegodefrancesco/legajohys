@@ -1,0 +1,119 @@
+/*
+ * Lo que vale para todas las pantallas. La forma del celular empieza por debajo de los 860
+ * píxeles (53.75em). Va en «em» para que quien agranda la letra pase antes a esa forma.
+ */
+:root {
+  --letra-titulo: Outfit, system-ui, 'Segoe UI', sans-serif;
+  --letra: Inter, system-ui, 'Segoe UI', sans-serif;
+  --redondeado: 4px;
+  /* Lo mínimo que mide todo lo que se toca. */
+  --alto-toque: 40px;
+  --alto-encabezado: 3.75rem;
+  --alto-franja: 2.5rem;
+  --ancho-barra: 14.25rem;
+  --ancho-barra-contraida: 3.75rem;
+  --margen: 1.75rem;
+}
+
+@media (width < 53.75em), (pointer: coarse) {
+  :root {
+    --alto-toque: 44px;
+  }
+}
+
+@media (width < 53.75em) {
+  :root {
+    --margen: 1rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Lo que se recorre con el teclado no queda tapado por el encabezado. */
+  scroll-padding-top: 8rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 400 0.9375rem/1.5 var(--letra);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--letra-titulo);
+  font-weight: 700;
+  line-height: 1.2;
+  /* Con la letra muy grande, una palabra larga se parte antes que empujar la pantalla. */
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.3125rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Las cifras, todas del mismo ancho, para que queden alineadas. */
+table,
+time,
+input {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--enlace);
+  outline-offset: 2px;
+}
+
+/* Lo que solo escucha quien usa un lector de pantalla. */
+.solo-para-escuchar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

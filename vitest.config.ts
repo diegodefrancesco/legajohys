@@ -9,7 +9,7 @@ export default defineConfig({
     projects: [
       {
         resolve: { alias },
-        test: { name: 'unidad', include: ['pruebas/unidad/**/*.test.ts'] },
+        test: { name: 'unidad', include: ['pruebas/unidad/**/*.test.{ts,tsx}'] },
       },
       {
         resolve: { alias },
