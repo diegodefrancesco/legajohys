@@ -5,7 +5,24 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Que Next.js no escriba archivos por su cuenta en la carpeta del proyecto.
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  experimental: {
+    agentUpgrade: false,
+    // Se entera de los cortes de conexión, sin consultar al servidor mientras todo anda.
+    useOffline: true,
+  },
+  headers: async () => [
+    {
+      source: '/(.*)',
+      headers: [
+        // Que el navegador no adivine de qué tipo es un archivo.
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        // Que a otro sitio no se le diga de qué pantalla se viene.
+        { key: 'Referrer-Policy', value: 'same-origin' },
+        // Que los buscadores no muestren ninguna página.
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+      ],
+    },
+  ],
 };
 
 export default nextConfig;
