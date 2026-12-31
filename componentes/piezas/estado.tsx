@@ -15,7 +15,7 @@ export function Estado({ color, children }: { color: ColorDeEstado; children: st
   const Icono = ICONOS[color];
   return (
     <span className={`${estilos.estado} ${estilos[color]}`}>
-      <Icono size={15} />
+      <Icono />
       {children}
     </span>
   );

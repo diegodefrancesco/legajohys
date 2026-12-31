@@ -1,44 +1,55 @@
 .campo {
   display: grid;
-  gap: 0.3125rem;
+  gap: var(--espacio-2);
 }
 
 .nombre {
-  font-size: 0.875rem;
   font-weight: 500;
-}
-
-.obligatorio {
-  color: var(--texto-secundario);
-  font-weight: 400;
 }
 
 .caja {
   width: 100%;
   min-width: 0;
   min-height: var(--alto-toque);
-  padding: 0.375rem 0.75rem;
+  padding: var(--espacio-2) var(--espacio-4);
   border: 1px solid var(--borde-campo);
   border-radius: var(--redondeado);
   background: var(--tarjeta);
-  /* Con menos de 16 píxeles, el iPhone agranda la pantalla al escribir. */
-  font-size: 1rem;
+  font-size: var(--letra-mediana);
 }
 
 .caja[aria-invalid='true'] {
   border: 2px solid var(--vencido-texto);
 }
 
+/* La flecha la ponemos nosotros: cada navegador dibuja otra. */
+.desplegable {
+  position: relative;
+}
+
+.desplegable select {
+  padding-right: var(--espacio-7);
+  appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.desplegable svg {
+  position: absolute;
+  top: 0;
+  right: var(--espacio-4);
+  height: 100%;
+  pointer-events: none;
+}
+
 .error {
   display: flex;
-  align-items: flex-start;
-  gap: 0.375rem;
+  align-items: center;
+  gap: var(--espacio-2);
   color: var(--vencido-texto);
-  font-size: 0.875rem;
   font-weight: 500;
 }
 
 .error svg {
-  flex: none;
-  margin-top: 0.125rem;
+  --icono: var(--icono-chico);
 }

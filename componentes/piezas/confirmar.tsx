@@ -5,6 +5,7 @@ import { type ReactElement, type ReactNode, useRef, useState } from 'react';
 import { Boton } from './boton';
 import estilos from './confirmar.module.css';
 import { Mensaje } from './mensaje';
+import { CuadroDeVentana } from './ventana';
 
 type Props = {
   /** El botón que abre la ventana. */
@@ -48,26 +49,20 @@ export function Confirmar({ boton, titulo, children, accion, alConfirmar }: Prop
   return (
     <AlertDialog.Root open={abierta} onOpenChange={cambiar}>
       <AlertDialog.Trigger render={boton} />
-      <AlertDialog.Portal>
-        <AlertDialog.Backdrop className={estilos.velo} />
-        <AlertDialog.Viewport className={estilos.lugar}>
-          <AlertDialog.Popup className={estilos.ventana} initialFocus={cancelar}>
-            <AlertDialog.Title>{titulo}</AlertDialog.Title>
-            <AlertDialog.Description render={<div />} className={estilos.detalle}>
-              {children}
-            </AlertDialog.Description>
-            {fallo && <Mensaje tipo="error">No se pudo completar. Probá de nuevo.</Mensaje>}
-            <div className={estilos.botones}>
-              <Boton ref={cancelar} onClick={() => cambiar(false)}>
-                Cancelar
-              </Boton>
-              <Boton tipo="borrar" trabajando={trabajando} onClick={confirmar}>
-                {accion}
-              </Boton>
-            </div>
-          </AlertDialog.Popup>
-        </AlertDialog.Viewport>
-      </AlertDialog.Portal>
+      <CuadroDeVentana titulo={titulo} focoInicial={cancelar}>
+        <AlertDialog.Description render={<div />} className={estilos.detalle}>
+          {children}
+        </AlertDialog.Description>
+        {fallo && <Mensaje tipo="error">No se pudo completar. Probá de nuevo.</Mensaje>}
+        <div className={estilos.botones}>
+          <Boton ref={cancelar} onClick={() => cambiar(false)}>
+            Cancelar
+          </Boton>
+          <Boton tipo="borrar" trabajando={trabajando} onClick={confirmar}>
+            {accion}
+          </Boton>
+        </div>
+      </CuadroDeVentana>
     </AlertDialog.Root>
   );
 }

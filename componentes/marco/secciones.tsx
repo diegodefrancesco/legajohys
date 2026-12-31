@@ -41,9 +41,9 @@ export function Secciones({ volver, secciones = {}, elegida, soloIconos, alElegi
         elegida={cual !== undefined && cual === elegida}
         alElegir={alElegir}
       >
-        <Icono size={20} />
-        <span className={estilos.nombre}>{nombre}</span>
-        <Contador cuantos={destino.contador} className={estilos.contador} />
+        <Icono />
+        <span className={soloIconos ? 'solo-para-escuchar' : estilos.nombre}>{nombre}</span>
+        <Contador cuantos={destino.contador} encima={soloIconos} />
       </Tocable>
     );
   }

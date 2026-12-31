@@ -10,7 +10,7 @@ import estilos from './franja.module.css';
 export function DibujoDeLaFranja() {
   return (
     <p className={estilos.franja} data-franja>
-      <WifiOff size={18} />
+      <WifiOff />
       Sin conexión
     </p>
   );

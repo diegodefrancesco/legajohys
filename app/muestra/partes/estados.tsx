@@ -3,10 +3,10 @@ import { NoExiste } from '@/componentes/estados/no-existe';
 import { Vacio } from '@/componentes/estados/vacio';
 import { DibujoDeLaFranja } from '@/componentes/marco/franja';
 import { MarcoSinBarra } from '@/componentes/marco/sin-barra';
+import { Fila, Pila, Tarjeta } from '@/componentes/piezas/acomodar';
 import { Boton } from '@/componentes/piezas/boton';
 import { Enlace } from '@/componentes/piezas/enlace';
 import { consultoraDe, ICONOS, type Opciones, varianteDe } from '../ejemplos';
-import estilos from '../muestra.module.css';
 import { ControlesDeUnaParte } from '../selector';
 import {
   EjemploDeAviso,
@@ -24,49 +24,49 @@ export function Estados({ opciones }: { opciones: Opciones }) {
 
   return (
     <MarcoSinBarra consultora={consultoraDe(varianteDe(opciones))} iconos={ICONOS}>
-      <div className={estilos.pila}>
+      <Pila>
         <h1>Estados y avisos</h1>
         <ControlesDeUnaParte />
 
         <h2>Al guardar</h2>
         <FormularioDeEjemplo />
-        <div className={estilos.fila}>
+        <Fila>
           <EjemploDeAviso />
           <EjemploDeVariosAvisos />
           <EjemploDeBorrar />
           <EjemploDeBorrarQueFalla />
-        </div>
+        </Fila>
 
         <h2>Los estados de una pantalla</h2>
-        <div className={estilos.indice}>
-          <div className={estilos.tarjeta}>
+        <Pila>
+          <Tarjeta>
             <Vacio
               titulo="Todavía no hay documentos"
               detalle="Subí el primero, y su vencimiento va a aparecer en la agenda."
               accion={<Boton tipo="principal">Subir documento</Boton>}
             />
-          </div>
-          <div className={estilos.tarjeta}>
+          </Tarjeta>
+          <Tarjeta>
             <Cargando />
-          </div>
-          <div className={estilos.tarjeta}>
+          </Tarjeta>
+          <Tarjeta>
             <EjemploDeError />
-          </div>
-          <div className={estilos.tarjeta}>
+          </Tarjeta>
+          <Tarjeta>
             <NoExiste />
-          </div>
-        </div>
+          </Tarjeta>
+        </Pila>
 
         <h2>Sin conexión</h2>
         <DibujoDeLaFranja />
 
         <h2>Una falla inesperada</h2>
-        <div className={estilos.fila}>
+        <Fila>
           <EjemploDeFalla />
           <Enlace href="/muestra/estados?falla=servidor">Provocar una falla en el servidor</Enlace>
           <Enlace href="/muestra/no-existe">Abrir algo que no existe</Enlace>
-        </div>
-      </div>
+        </Fila>
+      </Pila>
     </MarcoSinBarra>
   );
 }

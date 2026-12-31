@@ -1,0 +1,43 @@
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--tinta);
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.velo[data-starting-style],
+.velo[data-ending-style] {
+  opacity: 0;
+}
+
+.lugar {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: var(--espacio-5);
+  overflow-y: auto;
+}
+
+.ventana {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  width: 100%;
+  max-width: var(--ancho-ventana);
+  padding: var(--espacio-6);
+  border: 1px solid var(--linea);
+  border-radius: var(--redondeado);
+  background: var(--tarjeta);
+  color: var(--texto);
+}
+
+.cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}

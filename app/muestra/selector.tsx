@@ -1,9 +1,10 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { Tarjeta } from '@/componentes/piezas/acomodar';
 import { Enlace } from '@/componentes/piezas/enlace';
+import { Opciones } from '@/componentes/piezas/opciones';
 import { MODO_INICIAL, MODOS, PALETA_INICIAL, PALETAS } from '@/lib/aspecto/paletas';
-import estilos from './muestra.module.css';
 
 const NOMBRES = {
   verde: 'Verde',
@@ -27,10 +28,10 @@ function mirarLaRaiz(alCambiar: () => void): () => void {
  */
 export function Controles() {
   return (
-    <div className={estilos.controles}>
+    <Tarjeta>
       <Grupo titulo="Paleta" dato="paleta" opciones={PALETAS} inicial={PALETA_INICIAL} />
       <Grupo titulo="Modo" dato="modo" opciones={MODOS} inicial={MODO_INICIAL} />
-    </div>
+    </Tarjeta>
   );
 }
 
@@ -63,22 +64,14 @@ function Grupo({
     () => inicial,
   );
   return (
-    <fieldset className={estilos.grupo}>
-      <legend>{titulo}</legend>
-      {opciones.map((opcion) => (
-        <label key={opcion} className={estilos.opcion}>
-          <input
-            type="radio"
-            name={dato}
-            value={opcion}
-            checked={opcion === elegida}
-            onChange={() => {
-              document.documentElement.dataset[dato] = opcion;
-            }}
-          />
-          {NOMBRES[opcion]}
-        </label>
-      ))}
-    </fieldset>
+    <Opciones
+      titulo={titulo}
+      name={dato}
+      opciones={opciones.map((valor) => ({ valor, texto: NOMBRES[valor] }))}
+      elegida={opciones.find((una) => una === elegida)}
+      alElegir={(valor) => {
+        document.documentElement.dataset[dato] = valor;
+      }}
+    />
   );
 }

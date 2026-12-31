@@ -1,10 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { type SubmitEvent, useState } from 'react';
 import { ErrorAlCargar } from '@/componentes/estados/error';
+import { Fila, Pila } from '@/componentes/piezas/acomodar';
 import { avisar } from '@/componentes/piezas/avisos';
 import { Boton } from '@/componentes/piezas/boton';
+import { Campo } from '@/componentes/piezas/campo';
 import { Confirmar } from '@/componentes/piezas/confirmar';
+import { Ventana } from '@/componentes/piezas/ventana';
 
 export function EjemploDeAviso() {
   return <Boton onClick={() => avisar('Se guardó')}>Mostrar un aviso</Boton>;
@@ -19,6 +22,35 @@ export function EjemploDeVariosAvisos() {
     >
       Mostrar varios avisos
     </Boton>
+  );
+}
+
+/** No guarda nada: al guardar, la pantalla cierra la ventana y avisa. */
+export function EjemploDeVentana() {
+  const [abierta, setAbierta] = useState(false);
+  function guardar(evento: SubmitEvent) {
+    evento.preventDefault();
+    setAbierta(false);
+    avisar('Se guardó');
+  }
+  return (
+    <Ventana
+      boton={<Boton>Sumar un sector</Boton>}
+      titulo="Sector nuevo"
+      abierta={abierta}
+      alCambiar={setAbierta}
+    >
+      <form onSubmit={guardar} noValidate>
+        <Pila>
+          <Campo nombre="Nombre del sector" autoComplete="off" />
+          <Fila>
+            <Boton type="submit" tipo="principal">
+              Guardar sector
+            </Boton>
+          </Fila>
+        </Pila>
+      </form>
+    </Ventana>
   );
 }
 

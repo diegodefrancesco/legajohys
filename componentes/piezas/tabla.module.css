@@ -1,0 +1,28 @@
+.marco {
+  overflow-x: auto;
+  border: 1px solid var(--linea);
+  border-radius: var(--redondeado);
+  background: var(--tarjeta);
+}
+
+.marco table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.marco th,
+.marco td {
+  padding: var(--espacio-4) var(--espacio-5);
+  text-align: left;
+}
+
+.marco th {
+  background: var(--fondo);
+  color: var(--texto-secundario);
+  font-size: var(--letra-chica);
+  font-weight: 600;
+}
+
+.marco td {
+  border-top: 1px solid var(--linea);
+}

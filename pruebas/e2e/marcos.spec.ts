@@ -54,7 +54,8 @@ test.describe('el marco con barra', () => {
     await expect(pie).toHaveText(VERSION);
     await expect(pie).not.toBeInViewport();
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await expect(pie).toBeInViewport({ ratio: 1 });
+    // Casi entero: el alto de la página puede terminar en medio píxel.
+    await expect(pie).toBeInViewport({ ratio: 0.99 });
     expect((await page.locator('header').boundingBox())!.y).toBe(0);
     const finDelContenido = await page
       .locator('main')

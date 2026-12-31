@@ -1,16 +1,16 @@
 .estado {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0.1875rem 0.625rem 0.1875rem 0.4375rem;
+  gap: var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-3);
   border-radius: var(--redondeado);
-  font-size: 0.8125rem;
+  font-size: var(--letra-chica);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .estado svg {
-  flex: none;
+  --icono: var(--icono-chico);
 }
 
 .vigente {

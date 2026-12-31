@@ -31,11 +31,11 @@ export function LugarDeLosAvisos() {
     <Toast.Viewport className={estilos.lugar} aria-label="Avisos">
       {toasts.map((aviso) => (
         <Toast.Root key={aviso.id} toast={aviso} className={estilos.aviso} swipeDirection="up">
-          <CircleCheck size={18} />
+          <CircleCheck />
           <Toast.Title render={<p />} className={estilos.texto} />
           {/* La librería lo esconde del lector de pantalla hasta que se entra al aviso. */}
-          <Toast.Close className={estilos.cerrar} aria-label="Cerrar el aviso" aria-hidden={false}>
-            <X size={18} />
+          <Toast.Close className="solo-icono" aria-label="Cerrar el aviso" aria-hidden={false}>
+            <X />
           </Toast.Close>
         </Toast.Root>
       ))}

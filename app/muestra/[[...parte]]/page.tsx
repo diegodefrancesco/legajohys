@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { MarcoSinBarra } from '@/componentes/marco/sin-barra';
+import { Pila, Tarjeta } from '@/componentes/piezas/acomodar';
 import { Enlace } from '@/componentes/piezas/enlace';
 import { esInstalacionDePrueba } from '@/lib/instalacion-de-prueba';
 import { consultoraDe, ICONOS } from '../ejemplos';
-import estilos from '../muestra.module.css';
 import { PARTES } from '../partes';
 import { Controles } from '../selector';
 
@@ -28,21 +28,19 @@ export default async function PaginaDeMuestra({
 function Indice() {
   return (
     <MarcoSinBarra consultora={consultoraDe('sin-logo')} iconos={ICONOS}>
-      <div className={estilos.pila}>
+      <Pila>
         <h1>Página de muestra</h1>
         <p>Todo lo que las pantallas tienen en común, con datos ficticios.</p>
         <Controles />
-        <ul className={estilos.indice}>
-          {PARTES.map(({ direccion, nombre, detalle }) => (
-            <li key={direccion} className={estilos.tarjeta}>
-              <h2>
-                <Enlace href={`/muestra/${direccion}`}>{nombre}</Enlace>
-              </h2>
-              <p>{detalle}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+        {PARTES.map(({ direccion, nombre, detalle }) => (
+          <Tarjeta key={direccion}>
+            <h2>
+              <Enlace href={`/muestra/${direccion}`}>{nombre}</Enlace>
+            </h2>
+            <p>{detalle}</p>
+          </Tarjeta>
+        ))}
+      </Pila>
     </MarcoSinBarra>
   );
 }

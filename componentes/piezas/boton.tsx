@@ -39,7 +39,7 @@ export function Boton({
       aria-disabled={trabajando || undefined}
       onClick={alTocar}
     >
-      {trabajando && <LoaderCircle className={estilos.girando} size={18} />}
+      {trabajando && <LoaderCircle className="girando" />}
       {children}
       {trabajando && <span className="solo-para-escuchar">, trabajando</span>}
     </button>

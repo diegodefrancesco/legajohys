@@ -18,7 +18,7 @@ export function Mensaje({ tipo, children }: { tipo: TipoDeMensaje; children: Rea
       className={`${estilos.mensaje} ${estilos[tipo]}`}
       role={tipo === 'error' ? 'alert' : undefined}
     >
-      <Icono size={18} />
+      <Icono />
       <div>
         <strong>{palabra}:</strong> {children}
       </div>

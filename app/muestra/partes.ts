@@ -22,7 +22,7 @@ export const PARTES: readonly Parte[] = [
   {
     direccion: 'piezas',
     nombre: 'Piezas sueltas',
-    detalle: 'Botones, campos, estados, mensajes y la ventana de borrar.',
+    detalle: 'La lista de medidas, y los botones, campos, tablas, ventanas y demás.',
     Contenido: Piezas,
   },
   {

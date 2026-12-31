@@ -22,7 +22,7 @@ type Props = {
 export function Encabezado({ consultora, lugar, iconos = {}, conBarra = false }: Props) {
   return (
     <header className={`${estilos.encabezado} ${conBarra ? estilos['con-barra'] : ''}`}>
-      {conBarra && <BotonDelPanel className={`${estilos.icono} ${estilos.abrir}`} />}
+      {conBarra && <BotonDelPanel className={`solo-icono ${estilos.abrir}`} />}
       <div className={estilos.marca}>
         <Tocable
           destino={{ href: '/' }}
@@ -38,7 +38,7 @@ export function Encabezado({ consultora, lugar, iconos = {}, conBarra = false }:
             <span className={estilos.nombre}>{consultora.nombre}</span>
           )}
         </Tocable>
-        {conBarra && <BotonParaContraer className={`${estilos.icono} ${estilos.contraer}`} />}
+        {conBarra && <BotonParaContraer className={`solo-icono ${estilos.contraer}`} />}
       </div>
 
       {lugar && (
@@ -80,12 +80,12 @@ function Icono({
   return (
     <Tocable
       destino={destino}
-      className={estilos.icono}
+      className="solo-icono"
       nombre={cuantos ? `${nombre}: ${cuantos}` : nombre}
       title={nombre}
     >
-      <Dibujo size={22} />
-      <Contador cuantos={destino.contador} className={estilos.contador} />
+      <Dibujo />
+      <Contador cuantos={destino.contador} encima />
     </Tocable>
   );
 }

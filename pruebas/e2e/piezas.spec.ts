@@ -106,6 +106,72 @@ test('mientras trabaja, un botón no se puede tocar dos veces', async ({ page })
   await expect(page.getByText('Tocado: 1')).toBeVisible();
 });
 
+test('la lista desplegable y la casilla se usan con el teclado', async ({ page }) => {
+  await abrir(page, '/muestra/piezas');
+  const lista = page.getByRole('combobox', { name: 'Tipo de documento' });
+  await lista.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(lista).toHaveValue('iluminacion');
+  const conError = page.getByRole('combobox', { name: /Sector/ });
+  await expect(conError).toHaveAttribute('aria-invalid', 'true');
+  await expect(conError).toHaveAccessibleDescription(/Falta elegir el sector/);
+
+  const casilla = page.getByRole('checkbox', { name: 'Mostrar los archivados' });
+  await casilla.focus();
+  await page.keyboard.press('Space');
+  await expect(casilla).toBeChecked();
+  // Se toca toda la etiqueta.
+  await page.getByText('Mostrar los archivados').click();
+  await expect(casilla).not.toBeChecked();
+});
+
+test('las pestañas se cambian tocando y con las flechas', async ({ page }) => {
+  await abrir(page, '/muestra/piezas');
+  const [fijos, puntuales] = ['Fijos', 'Puntuales'].map((name) => page.getByRole('tab', { name }));
+  await expect(fijos!).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('region', { name: 'Lugares fijos' })).toBeVisible();
+  await puntuales!.click();
+  await expect(page.getByRole('tabpanel')).toHaveText('Todavía no hay lugares puntuales.');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('region', { name: 'Lugares fijos' })).toBeVisible();
+});
+
+test('la ventana común se cierra con la cruz, con Escape, tocando afuera y al guardar', async ({
+  page,
+}) => {
+  await abrir(page, '/muestra/piezas');
+  const boton = page.getByRole('button', { name: 'Sumar un sector' });
+  const ventana = page.getByRole('dialog', { name: 'Sector nuevo' });
+  for (const cerrar of [
+    () => ventana.getByRole('button', { name: 'Cerrar la ventana' }).click(),
+    () => page.keyboard.press('Escape'),
+    () => page.mouse.click(5, 5),
+    () => ventana.getByRole('button', { name: 'Guardar sector' }).click(),
+  ]) {
+    await boton.click();
+    await expect(ventana).toBeVisible();
+    expect(await problemasDeAccesibilidad(page)).toEqual([]);
+    await cerrar();
+    await expect(ventana).toBeHidden();
+    await expect(boton).toBeFocused();
+  }
+  await expect(page.getByText('Se guardó').first()).toBeVisible();
+});
+
+test('la muestra dice cuánto vale cada medida', async ({ page, isMobile }) => {
+  await abrir(page, '/muestra/piezas');
+  const valor = (medida: string) =>
+    page
+      .getByRole('region', { name: 'Lista de medidas' })
+      .getByRole('row')
+      .filter({ has: page.getByRole('cell', { name: medida, exact: true }) })
+      .getByRole('cell')
+      .nth(1);
+  await expect(valor('Alto toque')).toHaveText(isMobile ? '44 píxeles' : '40 píxeles');
+  await expect(valor('Espacio 1')).toHaveText(/^\d+ píxeles$/);
+});
+
 test('las letras son las propias, y ningún pedido sale a otro sitio', async ({ page }) => {
   const afuera: string[] = [];
   page.on('request', (pedido) => {

@@ -1,14 +1,9 @@
 .mensaje {
   display: flex;
   align-items: flex-start;
-  gap: 0.625rem;
-  padding: 0.75rem 1rem;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4) var(--espacio-5);
   border-radius: var(--redondeado);
-}
-
-.mensaje svg {
-  flex: none;
-  margin-top: 0.125rem;
 }
 
 .error {

@@ -2,14 +2,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--espacio-3);
   min-height: var(--alto-franja);
-  padding: 0.25rem 1rem;
+  padding: var(--espacio-2) var(--espacio-5);
   background: var(--ambar);
   color: var(--tinta);
   font-weight: 500;
-}
-
-.franja svg {
-  flex: none;
 }

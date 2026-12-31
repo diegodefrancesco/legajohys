@@ -3,9 +3,9 @@
   top: 100%;
   left: 50%;
   display: grid;
-  gap: 0.5rem;
-  width: min(26rem, 100% - 2rem);
-  margin-top: 0.75rem;
+  gap: var(--espacio-3);
+  width: min(var(--ancho-ventana), 100% - var(--espacio-7));
+  margin-top: var(--espacio-4);
   translate: -50%;
 }
 
@@ -17,8 +17,8 @@
 .aviso {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-2) var(--espacio-2) var(--espacio-5);
   border: 1px solid var(--vigente-texto);
   border-radius: var(--redondeado);
   background: var(--vigente-fondo);
@@ -31,36 +31,15 @@
 .aviso[data-starting-style],
 .aviso[data-ending-style] {
   opacity: 0;
-  translate: 0 -0.5rem;
+  translate: 0 -25%;
 }
 
 .aviso[data-limited] {
   display: none;
 }
 
-.aviso > svg {
-  flex: none;
-}
-
 .texto {
   flex: 1;
   min-width: 0;
   font-weight: 500;
-}
-
-.cerrar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--alto-toque);
-  height: var(--alto-toque);
-  border: 0;
-  border-radius: var(--redondeado);
-  background: none;
-  cursor: pointer;
-}
-
-.aviso :focus-visible {
-  outline-color: currentColor;
-  outline-offset: -3px;
 }

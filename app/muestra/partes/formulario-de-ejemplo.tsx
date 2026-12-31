@@ -1,10 +1,10 @@
 'use client';
 
 import { type SubmitEvent, useRef, useState } from 'react';
+import { Fila, Tarjeta } from '@/componentes/piezas/acomodar';
 import { avisar } from '@/componentes/piezas/avisos';
 import { Boton } from '@/componentes/piezas/boton';
 import { Campo } from '@/componentes/piezas/campo';
-import estilos from '../muestra.module.css';
 
 /** No guarda ni manda nada: muestra qué pasa al guardar. */
 export function FormularioDeEjemplo() {
@@ -23,25 +23,27 @@ export function FormularioDeEjemplo() {
   }
 
   return (
-    <form className={estilos.tarjeta} onSubmit={guardar} noValidate>
-      <Campo
-        ref={campo}
-        nombre="Nombre de la empresa"
-        obligatorio
-        value={empresa}
-        error={error}
-        autoComplete="off"
-        onChange={(evento) => {
-          setEmpresa(evento.target.value);
-          if (evento.target.value.trim()) setError(undefined);
-        }}
-      />
-      <Campo nombre="Observaciones" name="observaciones" autoComplete="off" />
-      <div className={estilos.fila}>
-        <Boton type="submit" tipo="principal">
-          Guardar
-        </Boton>
-      </div>
+    <form onSubmit={guardar} noValidate>
+      <Tarjeta>
+        <Campo
+          ref={campo}
+          nombre="Nombre de la empresa"
+          obligatorio
+          value={empresa}
+          error={error}
+          autoComplete="off"
+          onChange={(evento) => {
+            setEmpresa(evento.target.value);
+            if (evento.target.value.trim()) setError(undefined);
+          }}
+        />
+        <Campo nombre="Observaciones" name="observaciones" autoComplete="off" />
+        <Fila>
+          <Boton type="submit" tipo="principal">
+            Guardar
+          </Boton>
+        </Fila>
+      </Tarjeta>
     </form>
   );
 }

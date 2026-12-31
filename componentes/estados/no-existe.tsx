@@ -10,11 +10,9 @@ export function NoExiste({ pantallaEntera = false }: { pantallaEntera?: boolean 
   const Titulo = pantallaEntera ? 'h1' : 'h2';
   return (
     <section className={estilos.estado}>
-      <SearchX size={32} />
+      <SearchX />
       <Titulo>Esto no existe, o no tenés acceso</Titulo>
-      <p className={estilos.accion}>
-        <Enlace href="/">Volver al inicio</Enlace>
-      </p>
+      <Enlace href="/">Volver al inicio</Enlace>
     </section>
   );
 }

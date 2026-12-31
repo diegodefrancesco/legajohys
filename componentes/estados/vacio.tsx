@@ -14,10 +14,10 @@ export function Vacio({
 }) {
   return (
     <section className={estilos.estado}>
-      <Inbox size={32} />
+      <Inbox />
       <h2>{titulo}</h2>
-      <p className={estilos.detalle}>{detalle}</p>
-      {accion && <div className={estilos.accion}>{accion}</div>}
+      <p>{detalle}</p>
+      {accion}
     </section>
   );
 }

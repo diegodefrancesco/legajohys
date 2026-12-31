@@ -1,0 +1,60 @@
+/*
+ * Todas las medidas de la aplicación. Cambiar una acá la cambia en todas las pantallas, y una
+ * prueba no deja escribir otra en ningún lado. Van en «rem» para que crezcan con la letra que
+ * eligió cada uno: 1rem son 16 píxeles.
+ */
+:root {
+  /* Los espacios, adentro de cada cosa y entre una y otra. */
+  --espacio-1: 0.125rem;
+  --espacio-2: 0.25rem;
+  --espacio-3: 0.5rem;
+  --espacio-4: 0.75rem;
+  --espacio-5: 1rem;
+  --espacio-6: 1.5rem;
+  --espacio-7: 2.5rem;
+
+  /* La letra. */
+  --letra-minima: 0.75rem;
+  --letra-chica: 0.8125rem;
+  --letra-comun: 0.9375rem;
+  /* También la de los campos: con menos de 16 píxeles, el iPhone agranda la pantalla al escribir. */
+  --letra-mediana: 1rem;
+  --letra-grande: 1.3125rem;
+  --letra-enorme: 1.75rem;
+  --renglon: 1.5;
+  --renglon-junto: 1.2;
+
+  /* Los íconos. */
+  --icono-chico: 1rem;
+  --icono-comun: 1.25rem;
+  --icono-grande: 2rem;
+
+  --redondeado: 4px;
+  /* Lo mínimo que mide todo lo que se toca. */
+  --alto-toque: 40px;
+  --alto-encabezado: 3.75rem;
+  --alto-franja: 2.5rem;
+  --ancho-barra: 14.25rem;
+  --ancho-barra-contraida: 3.75rem;
+  --ancho-contenido: 80rem;
+  --ancho-angosto: 40rem;
+  --ancho-ventana: 28rem;
+  /* Lo que queda libre alrededor del contenido. */
+  --margen: var(--espacio-6);
+}
+
+/*
+ * La forma del celular empieza por debajo de los 860 píxeles. Va en «em» para que quien agranda
+ * la letra pase antes a esa forma. El navegador no deja ponerle nombre: se repite donde se usa.
+ */
+@media (width < 53.75em) {
+  :root {
+    --margen: var(--espacio-5);
+  }
+}
+
+@media (width < 53.75em), (pointer: coarse) {
+  :root {
+    --alto-toque: 44px;
+  }
+}

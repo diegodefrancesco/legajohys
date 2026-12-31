@@ -1,8 +1,8 @@
 import { MarcoConBarra } from '@/componentes/marco/con-barra';
 import type { Seccion } from '@/componentes/marco/tipos';
+import { Pila } from '@/componentes/piezas/acomodar';
 import { Campo } from '@/componentes/piezas/campo';
 import { consultoraDe, ICONOS, lugarDe, type Opciones, varianteDe } from '../ejemplos';
-import estilos from '../muestra.module.css';
 import { ControlesDeUnaParte } from '../selector';
 import { ContenidoLargo } from './contenido-largo';
 import { Variantes } from './variantes';
@@ -36,13 +36,13 @@ export function ConBarra({ opciones }: { opciones: Opciones }) {
         ),
       }}
     >
-      <div className={estilos.pila}>
+      <Pila>
         <h1>Marco con barra</h1>
         <ControlesDeUnaParte />
         <Variantes parte="con-barra" />
         <Campo nombre="Un campo para escribir" name="ejemplo" autoComplete="off" />
         <ContenidoLargo />
-      </div>
+      </Pila>
     </MarcoConBarra>
   );
 }

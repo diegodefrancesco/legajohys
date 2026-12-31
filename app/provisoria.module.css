@@ -1,6 +1,0 @@
-.provisoria {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-  padding: 3rem 0;
-}

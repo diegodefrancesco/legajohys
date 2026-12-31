@@ -11,8 +11,10 @@ test('en el teléfono, todo lo que se toca mide 44 píxeles como mínimo', async
   test.skip(!isMobile, 'Es para el dedo.');
   const chicos = () =>
     page
-      // De una opción se toca toda la etiqueta, y no solo el redondel.
-      .locator('a:visible, button:visible, input:not([type=radio]):visible, label:has(input)')
+      // De una opción o una casilla se toca toda la etiqueta, y no solo el dibujo.
+      .locator(
+        'a:visible, button:visible, select:visible, input:not([type=radio], [type=checkbox]):visible, label:has(input)',
+      )
       .evaluateAll((todos) =>
         todos
           .filter((uno) => uno.closest('[aria-hidden=true], [inert]') === null)
@@ -32,6 +34,10 @@ test('en el teléfono, todo lo que se toca mide 44 píxeles como mínimo', async
   await page.getByRole('button', { name: 'Abrir la barra' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   expect(await chicos()).toEqual([]);
+  await abrir(page, '/muestra/piezas');
+  await page.getByRole('button', { name: 'Sumar un sector' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(await chicos()).toEqual([]);
 });
 
 test('con el teclado se llega a todo, y siempre se ve en qué lugar se está', async ({
@@ -44,14 +50,16 @@ test('con el teclado se llega a todo, y siempre se ve en qué lugar se está', a
     await abrir(page, `/muestra/${parte}`);
     const cuantos = await page.evaluate(() => {
       const todos = document.querySelectorAll<HTMLElement>(
-        'a[href], button, input:not([type=radio]), input[type=radio]:checked, [tabindex="0"]',
+        // Entre las opciones y entre las pestañas se pasa con las flechas.
+        'a[href], button:not([tabindex="-1"]), select, input:not([type=radio]), input[type=radio]:checked, [tabindex="0"]',
       );
       const visibles = [...todos].filter((uno) => uno.checkVisibility());
       visibles.forEach((uno, i) => (uno.dataset.orden = String(i)));
       return visibles.length;
     });
     const recorridos = new Set<string>();
-    for (let i = 0; i < cuantos; i += 1) {
+    // Alguna vez de más: en una fecha se pasa por el día, el mes y el año.
+    for (let i = 0; recorridos.size < cuantos && i < cuantos + 5; i += 1) {
       await page.keyboard.press('Tab');
       const donde = await page.evaluate(() => {
         const uno = document.activeElement as HTMLElement;
@@ -72,7 +80,7 @@ test('con el teclado se llega a todo, y siempre se ve en qué lugar se está', a
       });
       recorridos.add(donde.orden);
     }
-    expect(recorridos.size, parte).toBe(cuantos);
+    expect(recorridos, parte).toEqual(new Set(Array.from({ length: cuantos }, (_, i) => `${i}`)));
   }
 });
 

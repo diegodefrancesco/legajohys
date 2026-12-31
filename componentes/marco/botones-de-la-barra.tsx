@@ -17,7 +17,7 @@ export function BotonParaContraer({ className }: { className: string }) {
       title={nombre}
       onClick={alternar}
     >
-      <Icono size={22} />
+      <Icono />
     </button>
   );
 }
@@ -34,7 +34,7 @@ export function BotonDelPanel({ className }: { className: string }) {
       aria-expanded={panelAbierto}
       onClick={() => abrirPanel(true)}
     >
-      <Menu size={22} />
+      <Menu />
     </button>
   );
 }

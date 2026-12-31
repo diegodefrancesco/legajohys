@@ -26,11 +26,11 @@
 .contenido {
   flex: 1;
   width: 100%;
-  max-width: 80rem;
+  max-width: var(--ancho-contenido);
   margin: 0 auto;
   padding: var(--margen);
 }
 
 .angosto {
-  max-width: 40rem;
+  max-width: var(--ancho-angosto);
 }

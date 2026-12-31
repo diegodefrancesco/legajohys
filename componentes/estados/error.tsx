@@ -16,14 +16,12 @@ export function ErrorAlCargar({
   const Titulo = pantallaEntera ? 'h1' : 'h2';
   return (
     <section className={estilos.estado} role="alert">
-      <TriangleAlert size={32} />
+      <TriangleAlert />
       <Titulo>No se pudo cargar</Titulo>
-      <p className={estilos.detalle}>Puede ser algo pasajero. Probá de nuevo en un momento.</p>
-      <div className={estilos.accion}>
-        <Boton tipo="principal" onClick={alReintentar}>
-          Reintentar
-        </Boton>
-      </div>
+      <p>Puede ser algo pasajero. Probá de nuevo en un momento.</p>
+      <Boton tipo="principal" onClick={alReintentar}>
+        Reintentar
+      </Boton>
     </section>
   );
 }

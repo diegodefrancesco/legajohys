@@ -1,9 +1,9 @@
 import { connection } from 'next/server';
 import { MarcoSinEncabezado } from '@/componentes/marco/sin-encabezado';
+import { Pila } from '@/componentes/piezas/acomodar';
 import { Enlace } from '@/componentes/piezas/enlace';
 import { type EstadoDeLaBase, estadoDeLaBase } from '@/lib/db/estado';
 import { esInstalacionDePrueba } from '@/lib/instalacion-de-prueba';
-import estilos from './provisoria.module.css';
 
 const TEXTOS: Record<EstadoDeLaBase, string> = {
   'al-dia': 'La base responde y está al día.',
@@ -19,7 +19,7 @@ export default async function PaginaProvisoria() {
 
   return (
     <MarcoSinEncabezado>
-      <div className={estilos.provisoria}>
+      <Pila>
         <h1>LegajoHYS está en construcción.</h1>
         {esDePrueba && (
           <>
@@ -29,7 +29,7 @@ export default async function PaginaProvisoria() {
             </p>
           </>
         )}
-      </div>
+      </Pila>
     </MarcoSinEncabezado>
   );
 }
