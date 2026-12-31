@@ -11,6 +11,7 @@ import { ControlesDeUnaParte } from '../selector';
 import {
   EjemploDeAviso,
   EjemploDeBorrar,
+  EjemploDeBorrarQueFalla,
   EjemploDeError,
   EjemploDeFalla,
   EjemploDeVariosAvisos,
@@ -33,6 +34,7 @@ export function Estados({ opciones }: { opciones: Opciones }) {
           <EjemploDeAviso />
           <EjemploDeVariosAvisos />
           <EjemploDeBorrar />
+          <EjemploDeBorrarQueFalla />
         </div>
 
         <h2>Los estados de una pantalla</h2>

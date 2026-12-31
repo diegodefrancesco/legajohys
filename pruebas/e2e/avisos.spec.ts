@@ -112,3 +112,16 @@ test('la ventana de borrar dice qué se borra, y «Cancelar» o Escape no borran
   await expect(ventana).toBeHidden();
   await expect(avisos(page)).toHaveText('Se borró');
 });
+
+test('si el borrado falla, la ventana lo dice y no se cierra', async ({ page }) => {
+  await abrir(page, '/muestra/estados');
+  await page.getByRole('button', { name: 'Borrar uno que falla' }).click();
+  const ventana = page.getByRole('alertdialog');
+  await ventana.getByRole('button', { name: 'Borrar documento' }).click();
+  // Ya se confirmó: mientras trabaja no se puede cancelar.
+  await page.keyboard.press('Escape');
+  await expect(ventana.getByRole('alert')).toContainText('No se pudo completar.');
+  await expect(avisos(page)).toHaveCount(0);
+  await ventana.getByRole('button', { name: 'Cancelar' }).click();
+  await expect(ventana).toBeHidden();
+});

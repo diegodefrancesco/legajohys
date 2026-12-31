@@ -41,6 +41,20 @@ export function EjemploDeBorrar() {
   );
 }
 
+/** Tarda un poco y no lo logra: la ventana espera y lo dice, sin cerrarse. */
+export function EjemploDeBorrarQueFalla() {
+  return (
+    <Confirmar
+      boton={<Boton>Borrar uno que falla</Boton>}
+      titulo="¿Borrar «Medición de iluminación»?"
+      accion="Borrar documento"
+      alConfirmar={() => new Promise((_, fallar) => setTimeout(fallar, 1_000))}
+    >
+      <p>Es de Planta Norte, con fecha 10/12/2026.</p>
+    </Confirmar>
+  );
+}
+
 export function EjemploDeError() {
   return <ErrorAlCargar alReintentar={() => avisar('Se reintentó')} />;
 }
