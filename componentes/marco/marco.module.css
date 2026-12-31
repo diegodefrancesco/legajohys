@@ -1,0 +1,36 @@
+.marco {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* El encabezado, la franja y los avisos: quedan siempre a la vista. */
+.techo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.cuerpo {
+  display: flex;
+  flex: 1;
+}
+
+.columna {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--margen);
+}
+
+.angosto {
+  max-width: 40rem;
+}

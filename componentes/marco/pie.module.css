@@ -1,0 +1,7 @@
+.pie {
+  padding: 1rem var(--margen);
+  border-top: 1px solid var(--linea);
+  color: var(--texto-secundario);
+  font-size: 0.8125rem;
+  text-align: center;
+}

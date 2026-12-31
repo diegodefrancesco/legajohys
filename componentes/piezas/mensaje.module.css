@@ -1,0 +1,27 @@
+.mensaje {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--redondeado);
+}
+
+.mensaje svg {
+  flex: none;
+  margin-top: 0.125rem;
+}
+
+.error {
+  background: var(--vencido-fondo);
+  color: var(--vencido-texto);
+}
+
+.advertencia {
+  background: var(--por-vencer-fondo);
+  color: var(--por-vencer-texto);
+}
+
+.bien {
+  background: var(--vigente-fondo);
+  color: var(--vigente-texto);
+}

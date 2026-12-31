@@ -1,0 +1,15 @@
+.franja {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--alto-franja);
+  padding: 0.25rem 1rem;
+  background: var(--ambar);
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+.franja svg {
+  flex: none;
+}
