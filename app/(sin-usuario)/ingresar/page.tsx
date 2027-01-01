@@ -2,6 +2,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
 import { FaltaVariable } from '@/componentes/estados/falta-variable';
+import { Logo } from '@/componentes/marco/logo';
 import { MarcoSinEncabezado } from '@/componentes/marco/sin-encabezado';
 import { Pila } from '@/componentes/piezas/acomodar';
 import { Enlace } from '@/componentes/piezas/enlace';
@@ -30,6 +31,7 @@ export default async function PaginaDeIngreso({ searchParams }: PageProps<'/ingr
   return (
     <MarcoSinEncabezado consultora={consultora}>
       <Pila>
+        <Logo />
         <h1>Ingresar</h1>
         {contrasena === 'cambiada' && (
           <Mensaje tipo="bien">Tu contraseña quedó cambiada. Ya podés entrar con la nueva.</Mensaje>

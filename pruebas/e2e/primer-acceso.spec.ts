@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { abrir, direccion, problemasDeAccesibilidad, seLeeSinMoverDeCostado } from './ayudas';
+import { abrir, direccion, problemasDeAccesibilidad } from './ayudas';
 import { CLAVE_DIARIA } from './instalaciones';
 import { ADENTRO } from './sesiones';
 
 test.use({ storageState: ADENTRO.nadie });
 
 test('una instalación nueva se empieza a usar, una sola vez', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'La instalación se estrena una vez. Los anchos se miran acá.');
+  test.skip(isMobile, 'La instalación se estrena una vez.');
   const titulo = page.getByRole('heading', { level: 1 });
   for (const ruta of [
     '/',
@@ -20,10 +20,6 @@ test('una instalación nueva se empieza a usar, una sola vez', async ({ page, is
     await expect(titulo, ruta).toHaveText('Empezar a usar LegajoHYS');
   }
   await expect(page.locator('footer')).toHaveText('Hecho con LegajoHYS');
-  for (const width of [320, 768, 1280]) {
-    await page.setViewportSize({ width, height: 800 });
-    await seLeeSinMoverDeCostado(page);
-  }
 
   const campo = (nombre: string) => page.getByLabel(new RegExp(`^${nombre}`));
   const crear = page.getByRole('button', { name: 'Crear y entrar' });

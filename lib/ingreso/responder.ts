@@ -1,11 +1,12 @@
 import { sql } from 'drizzle-orm';
 import { cookies, headers } from 'next/headers';
-import { unstable_rethrow } from 'next/navigation';
+import { redirect, unstable_rethrow } from 'next/navigation';
 import { obtenerBase } from '../db/base';
 import { alDespertar } from '../db/conexion';
 import type { Respuesta } from '../formulario';
 import { nuevoId } from '../id';
 import { origenDelPedido } from '../pedido/origen';
+import { variablesQueFaltan } from '../variables';
 import type { CookieDeSesion } from './herramienta';
 import type { Contexto } from './ingresar';
 import type { ConLimite } from './limite';
@@ -28,12 +29,14 @@ export async function contextoDelEnvio(datos: FormData): Promise<Contexto> {
 }
 
 /**
- * Hace lo que pide un formulario. Si falla, lo dice arriba del botón: con otra pantalla se
+ * Hace lo que pide un formulario que se abre sin usuario. Con una variable que falta o está mal no
+ * hace nada, aunque lo mande un programa sin abrir la pantalla: el ingreso dice cuál es. Si falla, lo dice arriba del botón: con otra pantalla se
  * perdería lo escrito. El motivo queda en el registro del servidor.
  */
 export async function responder<R>(
   hacer: () => Promise<R>,
 ): Promise<R | Extract<Respuesta, { estado: 'mal' }>> {
+  if (variablesQueFaltan().length > 0) redirect('/ingresar');
   try {
     await alDespertar(() => obtenerBase().execute(sql`select 1`));
     return await hacer();

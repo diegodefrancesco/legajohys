@@ -66,8 +66,7 @@ function cortados(page: Page): Promise<string[]> {
 
 for (const [pantalla, instalacion] of [
   ...PANTALLAS.map((una) => [una, 'alDia'] as const),
-  ...SIN_USUARIO.map((una) => [una, 'ingreso'] as const),
-  ['/ingresar', 'malConfigurada'] as const,
+  ...SIN_USUARIO,
 ]) {
   test(`en ningún tamaño se corta nada en ${pantalla}, en ${instalacion}`, async ({ page }) => {
     await abrir(page, pantalla, instalacion);

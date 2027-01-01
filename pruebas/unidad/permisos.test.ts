@@ -25,9 +25,41 @@ const esDeAcciones = (codigo: string) => {
   );
 };
 
+/** Si lo primero que hace es esperar a `pedirUsuario()` o a `pedirPropietario()`. */
+function empiezaPidiendo(que: ts.Node | undefined): boolean {
+  if (!que) return false;
+  if (ts.isExpressionStatement(que)) return empiezaPidiendo(que.expression);
+  if (ts.isVariableStatement(que)) {
+    return empiezaPidiendo(que.declarationList.declarations[0]?.initializer);
+  }
+  if (!ts.isAwaitExpression(que)) return false;
+  const { expression: llamada } = que;
+  if (!ts.isCallExpression(llamada) || !ts.isIdentifier(llamada.expression)) return false;
+  if (/^pedir(Usuario|Propietario)$/.test(llamada.expression.text)) return true;
+  // En `await armar(await pedirUsuario())`, lo de adentro va antes.
+  return empiezaPidiendo(llamada.arguments[0]);
+}
+
+/** Una opción de la pantalla, como su título. Lo demás puede ser una función con otro nombre. */
+function esUnDato(valor: ts.Expression | undefined): boolean {
+  if (!valor) return false;
+  if (ts.isObjectLiteralExpression(valor)) {
+    return valor.properties.every(
+      (una) => ts.isPropertyAssignment(una) && esUnDato(una.initializer),
+    );
+  }
+  return (
+    ts.isStringLiteral(valor) ||
+    ts.isNumericLiteral(valor) ||
+    valor.kind === ts.SyntaxKind.TrueKeyword ||
+    valor.kind === ts.SyntaxKind.FalseKeyword
+  );
+}
+
 /**
  * Lo que se puede llamar desde afuera y no empieza por comprobar quién es. Empezar es la primera
- * instrucción, después de `await connection()`, que no hace nada más que esperar la visita.
+ * instrucción, sin condiciones, después de `await connection()`, que solo espera la visita. Todo
+ * lo que se exporta de otra forma cuenta como que no lo comprueba.
  */
 function sinComprobar(codigo: string): string[] {
   const fuente = arbol(codigo);
@@ -40,15 +72,16 @@ function sinComprobar(codigo: string): string[] {
       sueltas.push(declaracion.getText());
     }
     if (!exporta) continue;
+    if (ts.isInterfaceDeclaration(declaracion) || ts.isTypeAliasDeclaration(declaracion)) continue;
     if (ts.isFunctionDeclaration(declaracion)) {
       const [primera, segunda] = declaracion.body!.statements;
       const empieza = primera?.getText() === 'await connection();' ? segunda : primera;
-      if (!/await pedir(Usuario|Propietario)\(\)/.test(empieza?.getText() ?? '')) {
-        sueltas.push(declaracion.name?.text ?? 'la principal');
-      }
-    } else if (ts.isVariableStatement(declaracion)) {
-      // Una función guardada en una constante se escaparía de lo de arriba.
-      if (/=>|function/.test(declaracion.getText())) sueltas.push(declaracion.getText());
+      if (!empiezaPidiendo(empieza)) sueltas.push(declaracion.name?.text ?? 'la principal');
+    } else if (
+      !ts.isVariableStatement(declaracion) ||
+      !declaracion.declarationList.declarations.every(({ initializer }) => esUnDato(initializer))
+    ) {
+      sueltas.push(declaracion.getText());
     }
   }
   return sueltas;
@@ -89,6 +122,17 @@ describe('quién puede abrir cada cosa', () => {
     }
   });
 
+  it('lo que se manda sin usuario pasa por donde se mira que no falte ninguna variable', () => {
+    const acciones = Object.keys(SIN_USUARIO).filter((archivo) => esDeAcciones(leer(archivo)));
+    expect(acciones.length).toBeGreaterThan(0);
+    for (const archivo of acciones) {
+      const funciones = arbol(leer(archivo)).statements.filter(ts.isFunctionDeclaration);
+      for (const una of funciones) {
+        expect(una.body!.statements.at(-1)!.getText(), archivo).toMatch(/^return responder\(/);
+      }
+    }
+  });
+
   it('las acciones van en su propio archivo, donde esta prueba las ve', () => {
     for (const archivo of todos) {
       const veces = leer(archivo).match(/^\s*['"]use server['"];?\s*$/gm)?.length ?? 0;
@@ -110,6 +154,17 @@ describe('quién puede abrir cada cosa', () => {
     ['async function borrar() {} export { borrar };', 1],
     ["export * from './otra';", 1],
     ['async function ayuda() {} export type A = string;', 0],
+    ['async function manejar() {} export const GET = manejar;', 1],
+    ['export const { GET, POST } = manejadores;', 1],
+    ['export const GET = conAlgo(manejar);', 1],
+    ['export default class P {}', 1],
+    ["export const metadata = { title: 'Uno' }; export const dynamic = 'force-dynamic';", 0],
+    ['export async function borrar() { if (false) await pedirUsuario(); }', 1],
+    ['export async function borrar() { const yo = false && (await pedirUsuario()); }', 1],
+    ['export async function borrar() { await hacer(async () => { await pedirUsuario(); }); }', 1],
+    ['export async function borrar() { const a = await leer(), yo = await pedirUsuario(); }', 1],
+    ['export async function P() { const marco = await armar(await pedirUsuario()); }', 0],
+    ['export async function P() { const { usuario } = await pedirUsuario(); }', 0],
   ])('esta prueba mira bien: %s', (codigo, cuantas) => {
     expect(sinComprobar(codigo)).toHaveLength(cuantas);
   });

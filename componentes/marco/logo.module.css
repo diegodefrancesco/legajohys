@@ -1,0 +1,8 @@
+/* Se achica hasta entrar, sin deformarse. */
+.logo {
+  display: block;
+  width: auto;
+  max-width: min(100%, var(--ancho-logo));
+  height: auto;
+  max-height: var(--alto-logo);
+}

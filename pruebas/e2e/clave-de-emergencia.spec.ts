@@ -17,11 +17,15 @@ test('sin la variable no hay entrada, y su dirección no existe', async ({ page 
   expect(await respuesta!.text()).not.toMatch(/emergencia[^"\\]/i);
 });
 
-test('si es muy corta, lo dice sin mostrarla', async ({ page }) => {
-  const respuesta = await abrir(page, '/clave-de-emergencia', 'malConfigurada');
+test('si es muy corta, lo dice sin mostrarla, y se puede volver', async ({ page }) => {
+  const respuesta = await abrir(page, '/clave-de-emergencia', 'sinActividad');
   await expect(page.locator('main')).toContainText('CLAVE_DE_EMERGENCIA');
   await expect(page.locator('main')).toContainText('20 caracteres o más');
   expect(await respuesta!.text()).not.toContain('corta-y-secreta');
+  await expect(page.locator('footer')).toContainText('Consultora Ejemplo');
+  expect(await problemasDeAccesibilidad(page)).toEqual([]);
+  await page.getByRole('link', { name: 'Volver al ingreso' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ingresar');
 });
 
 test('un propietario entra con ella, una sola vez', async ({ page, isMobile }) => {

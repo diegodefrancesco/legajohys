@@ -7,6 +7,8 @@ export const BASE_AL_DIA = 'e2e_al_dia';
 export const BASE_SIN_ACTIVIDAD = 'e2e_sin_actividad';
 /** Recién publicada, sin ningún usuario. */
 export const BASE_NUEVA = 'e2e_nueva';
+/** Igual, pero nadie la estrena: siempre se puede mirar el primer acceso. */
+export const BASE_SIN_ESTRENAR = 'e2e_sin_estrenar';
 /** Donde las pruebas ingresan de verdad, fallan y cambian contraseñas. */
 export const BASE_DEL_INGRESO = 'e2e_ingreso';
 export const BASE_SIN_PREPARAR = 'e2e_sin_preparar';
@@ -22,6 +24,8 @@ export const CONTRASENA = 'faro tortuga mandarina';
 export const CLAVE_DIARIA = 'clave-de-las-pruebas-para-la-tarea-diaria';
 export const CLAVE_DE_EMERGENCIA = 'emergencia-de-las-pruebas';
 export const SECRETO = 'solo-para-las-pruebas-del-navegador-de-legajohys';
+/** El enlace que Carla recibió por correo y nunca usa, para mirar la pantalla que abre. */
+export const ENLACE_SIN_USAR = 'enlace-de-carla-que-las-pruebas-nunca-usan-';
 /** El encabezado en el que la instalación del ingreso recibe la IP. Cada prueba pone la suya. */
 export const ENCABEZADO_IP = 'x-ip-de-prueba';
 
@@ -48,7 +52,9 @@ export const INSTALACIONES = {
   faltanCambios: instalacion(31002, direccionDe(BASE_SIN_PREPARAR)),
   baseCaida: instalacion(31003, 'postgresql://ana:clave-secreta@127.0.0.1:1/base-secreta'),
   sinMarca: instalacion(31004, direccionDe(BASE_AL_DIA), { INSTALACION_DE_PRUEBA: '' }),
-  sinActividad: instalacion(31005, direccionDe(BASE_SIN_ACTIVIDAD)),
+  sinActividad: instalacion(31005, direccionDe(BASE_SIN_ACTIVIDAD), {
+    CLAVE_DE_EMERGENCIA: 'corta-y-secreta',
+  }),
   nueva: instalacion(31006, direccionDe(BASE_NUEVA)),
   ingreso: instalacion(31007, direccionDe(BASE_DEL_INGRESO), {
     CLAVE_DE_EMERGENCIA,
@@ -57,6 +63,6 @@ export const INSTALACIONES = {
   malConfigurada: instalacion(31008, direccionDe(BASE_AL_DIA), {
     BETTER_AUTH_SECRET: 'corta-y-secreta',
     CRON_SECRET: '',
-    CLAVE_DE_EMERGENCIA: 'corta-y-secreta',
   }),
+  sinEstrenar: instalacion(31009, direccionDe(BASE_SIN_ESTRENAR)),
 };

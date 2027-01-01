@@ -20,6 +20,14 @@ export function FormularioDelPrimerAcceso() {
             error={errores.clave}
           />
           <Campo
+            nombre="Nombre de tu consultora"
+            name="consultora"
+            ayuda="Se ve en todas las pantallas. Si trabajás por tu cuenta, puede ser tu nombre."
+            autoComplete="organization"
+            obligatorio
+            error={errores.consultora}
+          />
+          <Campo
             nombre="Nombre"
             name="nombre"
             autoComplete="given-name"
@@ -32,14 +40,6 @@ export function FormularioDelPrimerAcceso() {
             autoComplete="family-name"
             obligatorio
             error={errores.apellido}
-          />
-          <Campo
-            nombre="Nombre de tu consultora"
-            name="consultora"
-            ayuda="Se ve en todas las pantallas. Si trabajás por tu cuenta, puede ser tu nombre."
-            autoComplete="organization"
-            obligatorio
-            error={errores.consultora}
           />
           <CampoDeCorreo obligatorio error={errores.correo} />
           <CampoDeContrasena

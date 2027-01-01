@@ -12,7 +12,7 @@ import {
 } from 'react';
 import type { Respuesta } from '@/lib/formulario';
 import { nuevoId } from '@/lib/id';
-import { Pila } from './acomodar';
+import { Campos, Pila } from './acomodar';
 import { Boton } from './boton';
 import { Mensaje } from './mensaje';
 
@@ -84,7 +84,7 @@ export function Formulario<Campo extends string, Bien extends { estado: 'bien' }
     // Con «post», si se envía antes de que la pantalla termine de cargar, nada va en la dirección.
     <form ref={formulario} method="post" onSubmit={alEnviar} noValidate>
       <Pila>
-        {children(respuesta?.estado === 'revisar' ? respuesta.errores : {})}
+        <Campos>{children(respuesta?.estado === 'revisar' ? respuesta.errores : {})}</Campos>
         {respuesta?.estado === 'mal' && <Mensaje tipo="error">{respuesta.mensaje}</Mensaje>}
         {respuesta?.estado === 'espera' && <Espera respuesta={respuesta} />}
         <div>

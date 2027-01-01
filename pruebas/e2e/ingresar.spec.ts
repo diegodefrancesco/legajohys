@@ -106,6 +106,10 @@ test('la pantalla va en claro, con su pie, y un gestor la reconoce', async ({ pa
   const fondo = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   await page.emulateMedia({ colorScheme: 'light' });
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(fondo);
+  const logo = page.locator('main').getByRole('img', { name: 'LegajoHYS' });
+  await expect(logo).toBeVisible();
+  // Con menos de 140 píxeles, el nombre no se lee.
+  expect((await logo.boundingBox())!.width).toBeGreaterThanOrEqual(140);
   await expect(page.locator('footer')).toHaveText(/Consultora Ejemplo.*Hecho con LegajoHYS/);
   await expect(page.locator('footer a')).toHaveCount(0);
   await expect(correo(page)).toHaveAttribute('autocomplete', 'username');
@@ -162,6 +166,39 @@ test('si la base no responde, lo dice y lo escrito queda', async ({ page }) => {
 
   await abrir(page, '/ingresar', 'baseCaida');
   await expect(titulo(page)).toHaveText('No se pudo cargar');
+});
+
+test('con una variable mal, lo que manda un programa sin abrir la pantalla tampoco entra', async ({
+  page,
+}) => {
+  // Se copia el envío de una instalación que anda, con la contraseña buena.
+  await abrir(page, '/ingresar', 'ingreso');
+  const copiado = Promise.withResolvers<{ headers: Record<string, string>; data: Buffer }>();
+  await page.route(/ingresar/, async (pedido) => {
+    const envio = pedido.request();
+    if (envio.method() !== 'POST') return pedido.continue();
+    copiado.resolve({ headers: await envio.allHeaders(), data: envio.postDataBuffer()! });
+    return pedido.abort();
+  });
+  await ingresar(page);
+  const { headers, data } = await copiado.promise;
+  const mandarA = async (instalacion: 'ingreso' | 'malConfigurada') => {
+    const sitio = direccion('', instalacion);
+    const respuesta = await page.request.post(`${sitio}/ingresar`, {
+      headers: {
+        ...headers,
+        origin: sitio,
+        host: new URL(sitio).host,
+        referer: `${sitio}/ingresar`,
+      },
+      data,
+      maxRedirects: 0,
+    });
+    return respuesta.headers()['set-cookie'] ?? '';
+  };
+  expect(await mandarA('malConfigurada')).toBe('');
+  // En la que anda entra: la copia es buena.
+  expect(await mandarA('ingreso')).toContain('sesion=');
 });
 
 test('si falta una variable dice cuál, y no muestra lo que tiene puesto', async ({ page }) => {

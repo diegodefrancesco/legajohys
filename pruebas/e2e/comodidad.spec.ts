@@ -31,8 +31,8 @@ test('en el teléfono, todo lo que se toca mide 44 píxeles como mínimo', async
   const conLogoAngosto = ['con-barra', 'sin-barra'].map(
     (marco) => `/muestra/${marco}?con=logo-alto`,
   );
-  for (const ruta of SIN_USUARIO) {
-    await abrir(page, ruta, 'ingreso');
+  for (const [ruta, instalacion] of SIN_USUARIO) {
+    await abrir(page, ruta, instalacion);
     expect(await chicos(), ruta).toEqual([]);
   }
   for (const ruta of [...conLogoAngosto, ...RUTAS]) {

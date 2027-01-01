@@ -13,9 +13,10 @@ export default async function PaginaDeEmergencia() {
   await connection();
   const puesta = claveDeEmergencia();
   if (puesta === 'no-esta') notFound();
+  const consultora = await pedirInstalacionLista();
   if (puesta === 'corta') {
     return (
-      <MarcoSinEncabezado>
+      <MarcoSinEncabezado consultora={consultora}>
         <FaltaVariable
           faltan={[
             {
@@ -24,10 +25,12 @@ export default async function PaginaDeEmergencia() {
             },
           ]}
         />
+        <p>
+          <Enlace href="/ingresar">Volver al ingreso</Enlace>
+        </p>
       </MarcoSinEncabezado>
     );
   }
-  const consultora = await pedirInstalacionLista();
 
   return (
     <MarcoSinEncabezado consultora={consultora}>

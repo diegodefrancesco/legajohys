@@ -1,6 +1,6 @@
 import { execSync } from 'node:child_process';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import { ingresoFicticio, MARTA, PEDRO } from '../../datos-ficticios/ingreso';
+import { CARLA, ingresoFicticio, MARTA, PEDRO } from '../../datos-ficticios/ingreso';
 import { prenderLaBaseLocal } from '../../lib/computadora';
 import { actualizarLaBase } from '../../lib/db/actualizar';
 import type { Base } from '../../lib/db/base';
@@ -8,14 +8,17 @@ import { conectar } from '../../lib/db/conexion';
 import { reponerLosDatos } from '../../lib/db/reponer';
 import { sesiones } from '../../lib/db/tablas';
 import { nuevoId } from '../../lib/id';
+import { herramienta } from '../../lib/ingreso/herramienta';
 import {
   BASE_AL_DIA,
   BASE_DEL_INGRESO,
   BASE_NUEVA,
   BASE_SIN_ACTIVIDAD,
+  BASE_SIN_ESTRENAR,
   BASE_SIN_PREPARAR,
   CONTRASENA,
   direccionDe,
+  ENLACE_SIN_USAR,
   INSTALACIONES,
   SERVIDOR,
 } from './instalaciones';
@@ -29,6 +32,7 @@ for (const base of [
   BASE_AL_DIA,
   BASE_SIN_ACTIVIDAD,
   BASE_NUEVA,
+  BASE_SIN_ESTRENAR,
   BASE_DEL_INGRESO,
   BASE_SIN_PREPARAR,
 ]) {
@@ -43,7 +47,7 @@ execSync('pnpm build', {
 });
 
 await reponerLosDatos({ entorno: INSTALACIONES.alDia.entorno, confirmar: async () => true });
-for (const base of [BASE_SIN_ACTIVIDAD, BASE_NUEVA, BASE_DEL_INGRESO]) {
+for (const base of [BASE_SIN_ACTIVIDAD, BASE_NUEVA, BASE_SIN_ESTRENAR, BASE_DEL_INGRESO]) {
   await actualizarLaBase({ direccion: direccionDe(base), carpeta: 'drizzle' });
 }
 await enLaBase(BASE_SIN_ACTIVIDAD, (base) => ingresoFicticio.cargar(base, CONTRASENA));
@@ -51,6 +55,16 @@ await enLaBase(BASE_DEL_INGRESO, (base) => ingresoFicticio.cargar(base, CONTRASE
 
 // Sesiones ya abiertas, para las pruebas que no son del ingreso: ingresar suma líneas al registro.
 for (const base of [BASE_AL_DIA, BASE_SIN_ACTIVIDAD]) await enLaBase(base, abrirSesiones);
+
+await enLaBase(BASE_SIN_ACTIVIDAD, async (base) => {
+  const { entorno } = INSTALACIONES.sinActividad;
+  const { internalAdapter } = await herramienta(base, { entorno }).$context;
+  await internalAdapter.createVerificationValue({
+    identifier: `reset-password:${ENLACE_SIN_USAR}`,
+    value: CARLA.id,
+    expiresAt: new Date(Date.now() + 24 * 60 * 60_000),
+  });
+});
 
 async function abrirSesiones(base: Base): Promise<void> {
   const ahora = new Date();
