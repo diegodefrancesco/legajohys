@@ -1,8 +1,13 @@
 import { chromium, expect, type Page, test } from '@playwright/test';
 import { abrir, PARTES, problemasDeAccesibilidad, seLeeSinMoverDeCostado } from './ayudas';
 
-// Cada prueba pone sus anchos: con el dedo o con el mouse, da lo mismo.
-test.skip(({ isMobile }) => isMobile, 'Alcanza con una vez.');
+// No dependen una de otra.
+test.describe.configure({ mode: 'parallel' });
+// Cada prueba pone sus anchos, y alcanza con una vez. La que busca cortes corre también con el
+// dedo: ahí lo que se toca es más grande, y ocupa más lugar.
+test.beforeEach(({ isMobile }, { title }) => {
+  test.skip(isMobile && !title.includes('se corta'), 'Alcanza con una vez.');
+});
 
 const ALTO = 800;
 const ANCHOS = [320, 360, 768, 1024, 1920];
@@ -25,15 +30,18 @@ const anchoDe = async (que: ReturnType<Page['locator']>) => (await que.boundingB
 
 /** Lo que queda fuera de la pantalla, y los textos que no entran en su lugar. */
 function cortados(page: Page): Promise<string[]> {
-  return page.evaluate(() => {
-    const ancho = document.documentElement.clientWidth;
+  // El ancho que se pidió: si algo sobresale, un celular agranda la página para que entre.
+  return page.evaluate((ancho) => {
     return [...document.querySelectorAll('body *')].flatMap((uno) => {
       if (!uno.checkVisibility() || uno.closest('.solo-para-escuchar, svg')) return [];
       // El punto de los pendientes sobresale a propósito de las iniciales.
       if (uno.matches('header [aria-label^="Tu usuario"]')) return [];
-      // Una tabla que no entra se desliza en su recuadro. Un nombre largo termina en puntos.
-      const tabla = uno.closest('[role=region]');
-      if (tabla && tabla !== uno) return [];
+      // Una tabla que no entra se desliza en su recuadro. Las tarjetas del celular, no. Un nombre
+      // largo termina en puntos.
+      const recuadro = uno.closest('[role=region]');
+      const tabla =
+        recuadro && getComputedStyle(recuadro).overflowX === 'auto' ? recuadro : undefined;
+      if (tabla && tabla !== uno && tabla.scrollWidth > tabla.clientWidth) return [];
       const { left, right, width } = uno.getBoundingClientRect();
       const estilo = getComputedStyle(uno);
       const afuera = width > 0 && (left < -0.5 || right > ancho + 0.5);
@@ -46,7 +54,7 @@ function cortados(page: Page): Promise<string[]> {
         ? [`${afuera ? 'afuera' : 'no entra'}: ${uno.outerHTML.slice(0, 120)}`]
         : [];
     });
-  });
+  }, page.viewportSize()!.width);
 }
 
 for (const pantalla of PANTALLAS) {
@@ -59,6 +67,23 @@ for (const pantalla of PANTALLAS) {
     }
   });
 }
+
+test('lo que se corta adentro de una tarjeta también se encuentra', async ({ page }) => {
+  await ponerAncho(page, 360);
+  await abrir(page, '/muestra/piezas');
+  expect(await cortados(page)).toEqual([]);
+  // Se pasa de su lugar, pero no del borde de la pantalla.
+  await page
+    .locator('tbody tr:visible td')
+    .first()
+    .evaluate((celda) => {
+      const largo = document.createElement('div');
+      largo.append('Unapalabramuylarga');
+      largo.style.cssText = 'white-space: nowrap; overflow: hidden; width: 50px';
+      celda.append(largo);
+    });
+  expect(await cortados(page)).toEqual([expect.stringContaining('no entra')]);
+});
 
 for (const ancho of [768, 1023]) {
   test(`en la tableta, la barra son los íconos y se abre por encima, a ${ancho}`, async ({
@@ -145,6 +170,34 @@ test('al cambiar el ancho de la ventana, cada tamaño muestra lo suyo', async ({
   await expect.poll(async () => (await panel(page).boundingBox())?.y).toBe(64);
 });
 
+test('al girar el aparato con la barra abierta, el encabezado sigue a la vista', async ({
+  page,
+}) => {
+  await ponerAncho(page, 700);
+  await abrir(page, '/muestra/con-barra');
+  const escondida = page.locator('[data-lugar-escondido]');
+  await page.mouse.move(300, 400);
+  await page.mouse.wheel(0, 500);
+  await expect(escondida).toHaveCount(1);
+  // En su lugar, y no por su nombre: así la página no se mueve al tocarlo.
+  await page.mouse.click(26, 32);
+  await expect(panel(page)).toBeVisible();
+  await expect(escondida).toHaveCount(1);
+  const desde = async () => (await panel(page).boundingBox())?.y;
+
+  await ponerAncho(page, 900);
+  await expect.poll(desde).toBe(64);
+  await page.keyboard.press('Escape');
+  await expect(panel(page)).toBeHidden();
+  await botonDeAbrir(page).click();
+  await expect.poll(desde).toBe(64);
+  await page.keyboard.press('Escape');
+
+  // De vuelta parado, arriba de todo, la línea del lugar se ve.
+  await ponerAncho(page, 700);
+  await expect(escondida).toHaveCount(0);
+});
+
 /** Cuántos campos hay en el primer renglón. */
 function porRenglon(page: Page, campos: string): Promise<number> {
   return page.locator(campos).evaluateAll((todos) => {
@@ -191,6 +244,16 @@ test('un formulario va de a uno en el celular, y de a dos en los otros tamaños'
     await ponerAncho(page, ancho);
     expect(await porRenglon(page, 'form input'), `${ancho}`).toBe(cuantos);
   }
+});
+
+test('adentro de una ventana, los campos van de a uno, también en la computadora', async ({
+  page,
+}) => {
+  await ponerAncho(page, 1920);
+  await abrir(page, '/muestra/piezas');
+  await page.getByRole('button', { name: 'Sumar un sector' }).click();
+  await expect(page.getByRole('dialog').getByRole('textbox')).toHaveCount(2);
+  expect(await porRenglon(page, '[role=dialog] input')).toBe(1);
 });
 
 test('en el celular, cada fila es una tarjeta con el nombre de cada dato', async ({ page }) => {
