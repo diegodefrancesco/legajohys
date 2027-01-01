@@ -60,3 +60,36 @@
 .marco tbody tr:hover {
   background: var(--fila-pasar);
 }
+
+.que-abre {
+  cursor: pointer;
+}
+
+.que-abre time {
+  white-space: nowrap;
+}
+
+.boton-de-fila {
+  width: 100%;
+  min-height: var(--alto-toque);
+  padding: 0;
+  border: 0;
+  border-radius: var(--redondeado);
+  background: none;
+  color: var(--enlace);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.que-abre:hover .boton-de-fila {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* En el celular, la tabla se desliza antes que apretar los textos en columnas muy finas. */
+@media (width < 53.75em) {
+  .que-abre td + td {
+    min-width: 55vw;
+  }
+}

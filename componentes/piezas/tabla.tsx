@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react';
 import estilos from './tabla.module.css';
 
 type Props = {
@@ -62,4 +62,26 @@ export function Tabla({ nombre, columnas, children }: Props) {
       </div>
     </div>
   );
+}
+
+/** Una fila que abre algo al tocarla. Adentro lleva un `BotonDeFila`, que es el que lo abre. */
+export function FilaQueAbre({ children }: { children: ReactNode }) {
+  return (
+    <tr
+      className={estilos['que-abre']}
+      onClick={({ target, currentTarget }) => {
+        const tocado = target as Element;
+        // Lo que se toca en la ventana también llega acá, aunque se dibuje en otro lado.
+        if (!currentTarget.contains(tocado) || tocado.closest('button, a')) return;
+        currentTarget.querySelector('button')?.click();
+      }}
+    >
+      {children}
+    </tr>
+  );
+}
+
+/** Lo que se lee en la fila, y se puede tocar y recorrer con el teclado. */
+export function BotonDeFila(props: Omit<ComponentProps<'button'>, 'className' | 'style'>) {
+  return <button type="button" {...props} className={estilos['boton-de-fila']} />;
 }

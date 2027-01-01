@@ -4,6 +4,7 @@ import { abrir, direccion, PARTES } from './ayudas';
 const PAGINAS = {
   'la provisoria': '/',
   'la de muestra': '/muestra/con-barra',
+  'la del registro': '/registro-de-actividad',
   'la que no existe': '/cualquier-cosa',
   'la que falla': '/muestra/estados?falla=servidor',
 };

@@ -7,9 +7,10 @@ export function Datos({ datos }: { datos: readonly Dato[] }) {
   return (
     <dl className={estilos.datos}>
       {datos.map(
-        ({ nombre, valor }) =>
+        ({ nombre, valor }, lugar) =>
           valor && (
-            <div key={nombre}>
+            // Por su lugar: dos datos pueden llamarse igual.
+            <div key={lugar}>
               <dt>{nombre}</dt>
               <dd>{valor}</dd>
             </div>

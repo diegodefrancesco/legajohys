@@ -27,6 +27,9 @@ export default async function PaginaProvisoria() {
             <p>
               <Enlace href="/muestra">Ver la página de muestra</Enlace>
             </p>
+            <p>
+              <Enlace href="/registro-de-actividad">Ver el registro de actividad</Enlace>
+            </p>
           </>
         )}
       </Pila>

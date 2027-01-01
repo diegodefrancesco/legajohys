@@ -124,10 +124,28 @@ describe('volver al estado inicial', () => {
     expect(await foto()).toEqual(antes);
   });
 
-  it('los datos ficticios de LegajoHYS se cargan sin error en una base recién preparada', async () => {
-    const { direccion } = await baseDescartable();
+  it('vacía también el registro de actividad, y después la base vuelve a negarse', async () => {
+    const { direccion, cliente } = await baseDescartable();
     await actualizarLaBase({ direccion, carpeta: 'drizzle' });
     const entorno = { DATABASE_URL: direccion, INSTALACION_DE_PRUEBA: 'si' };
+    const cuantas = async () =>
+      (await cliente.query('select count(*)::integer as n from actividad')).rows[0].n;
+    await cliente.query(
+      "insert into actividad (id, clase, accion, autor) values (gen_random_uuid(), 'acceso', 'ingresar', 'sistema')",
+    );
+
+    await expect(
+      reponerLosDatos({ entorno: { DATABASE_URL: direccion }, confirmar }),
+    ).rejects.toThrow('no está marcada como de prueba');
+    expect(await cuantas()).toBe(1);
+
+    expect(await reponerLosDatos({ entorno, confirmar, datos: [] })).toBe(true);
+    expect(await cuantas()).toBe(0);
+
     expect(await reponerLosDatos({ entorno, confirmar })).toBe(true);
+    const cargadas = await cuantas();
+    expect(cargadas).toBeGreaterThan(0);
+    await expect(cliente.query('truncate actividad')).rejects.toThrow('no se puede cambiar');
+    expect(await cuantas()).toBe(cargadas);
   });
 });

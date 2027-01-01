@@ -5,6 +5,7 @@ import { INSTALACIONES, PUERTO_ESPIA } from './instalaciones';
 
 const EN_CONSTRUCCION = 'LegajoHYS está en construcción.';
 const ENLACE = 'Ver la página de muestra';
+const REGISTRO = 'Ver el registro de actividad';
 const PIE = 'Hecho con LegajoHYS';
 
 async function abrir(page: Page, instalacion: keyof typeof INSTALACIONES) {
@@ -24,6 +25,7 @@ test('en una instalación de prueba al día, lo dice', async ({ page }) => {
     EN_CONSTRUCCION,
     'Instalación de prueba. La base responde y está al día.',
     ENLACE,
+    REGISTRO,
     PIE,
   ]);
   await seLeeSinMoverDeCostado(page);
@@ -35,6 +37,7 @@ test('si a la base le faltan cambios, lo dice', async ({ page }) => {
     EN_CONSTRUCCION,
     'Instalación de prueba. La base responde, pero no está al día.',
     ENLACE,
+    REGISTRO,
     PIE,
   ]);
   await seLeeSinMoverDeCostado(page);
@@ -46,6 +49,7 @@ test('si la base no responde, lo dice sin ningún detalle', async ({ page }) => 
     EN_CONSTRUCCION,
     'Instalación de prueba. La base no responde.',
     ENLACE,
+    REGISTRO,
     PIE,
   ]);
   expect(html).not.toMatch(/secreta|127\.0\.0\.1|ECONN|postgres/i);
@@ -77,7 +81,7 @@ test.describe('sin la marca', () => {
   test('dice solo que está en construcción, y no consulta la base', async ({ page }) => {
     const html = await abrir(page, 'sinMarca');
     expect(await textos(page)).toEqual([EN_CONSTRUCCION, PIE]);
-    expect(html).not.toMatch(/secreta|instalación de prueba|la base|muestra/i);
+    expect(html).not.toMatch(/secreta|instalación de prueba|la base|muestra|registro/i);
     expect(conexiones).toBe(0);
     await seLeeSinMoverDeCostado(page);
   });
