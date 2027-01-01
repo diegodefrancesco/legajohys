@@ -67,7 +67,7 @@ function datosDe(fila: FilaDeActividad): DatoDeLaEntrada[] {
   const declarados = accionDe(fila.accion)?.datos ?? {};
   const propios = Object.entries(fila.datos ?? {}).map(([dato, valor]) => [
     Object.hasOwn(declarados, dato) ? declarados[dato]!.nombre : 'Otro dato',
-    typeof valor === 'boolean' ? siONo(valor) : valor.join(', '),
+    valorEnPalabras(valor),
   ]);
   return [
     ['Cuándo', mostrarMomento(fila.cuando)],
@@ -90,16 +90,21 @@ function datosDe(fila: FilaDeActividad): DatoDeLaEntrada[] {
 }
 
 function cambioEnPalabras(cambio: CambioGuardado): string {
-  if (cambio.clase === 'texto') return 'Se modificó';
-  const [antes, despues] = [cambio.antes, cambio.despues].map((valor) => {
-    if (valor === null) return 'vacío';
-    if (typeof valor === 'boolean') return siONo(valor);
-    if (typeof valor === 'number') return valor.toLocaleString('es-AR');
-    return cambio.clase === 'fecha' ? mostrarFecha(valor) : valor;
-  });
+  if (!('antes' in cambio && 'despues' in cambio)) return 'Se modificó';
+  const [antes, despues] = [cambio.antes, cambio.despues].map((valor) =>
+    cambio.clase === 'fecha' && typeof valor === 'string'
+      ? mostrarFecha(valor)
+      : valorEnPalabras(valor),
+  );
   return `Antes: ${antes}. Ahora: ${despues}`;
 }
 
-function siONo(valor: boolean): string {
-  return valor ? 'Sí' : 'No';
+/** Acepta cualquier valor: el que guardó una versión más nueva no puede hacer fallar la pantalla. */
+function valorEnPalabras(valor: unknown): string {
+  if (valor === null) return 'vacío';
+  if (typeof valor === 'boolean') return valor ? 'Sí' : 'No';
+  if (typeof valor === 'number') return valor.toLocaleString('es-AR');
+  if (typeof valor === 'string') return valor;
+  if (Array.isArray(valor)) return valor.map(valorEnPalabras).join(', ');
+  return 'algo que esta versión de LegajoHYS no sabe mostrar';
 }

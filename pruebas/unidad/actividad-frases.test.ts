@@ -168,6 +168,27 @@ describe('el detalle de una entrada', () => {
     expect(JSON.stringify(datos)).not.toContain(ID);
   });
 
+  it('lo que guardó una versión más nueva se muestra igual, sea lo que sea', () => {
+    const { datos, cambios } = entrada({ accion: 'ingresar' }, {
+      datos: { a: 1_045, b: 'suelto', c: null, d: { e: 1 }, f: ['x', 2], g: true },
+      cambios: [
+        { dato: 'Lista', clase: 'del-futuro', antes: ['x', 'y'], despues: { e: 1 } },
+        { dato: 'Otra', clase: 'del-futuro' },
+      ],
+    } as unknown as Partial<FilaDeActividad>);
+    const NO_SABE = 'algo que esta versión de LegajoHYS no sabe mostrar';
+    expect(datos.slice(2)).toEqual(
+      ['1.045', 'suelto', 'vacío', NO_SABE, 'x, 2', 'Sí'].map((valor) => ({
+        nombre: 'Otro dato',
+        valor,
+      })),
+    );
+    expect(cambios).toEqual([
+      { nombre: 'Lista', valor: `Antes: x, y. Ahora: ${NO_SABE}` },
+      { nombre: 'Otra', valor: 'Se modificó' },
+    ]);
+  });
+
   it('que los datos de la conexión se borraron lo dice solo la que se limpió, con su día', () => {
     const limpia = entrada(
       { accion: 'ingresar' },
