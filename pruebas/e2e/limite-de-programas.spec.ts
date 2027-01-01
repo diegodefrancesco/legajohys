@@ -69,7 +69,7 @@ for (const [cual, ruta] of Object.entries(PAGINAS)) {
       });
       expect(encabezados['content-security-policy']).not.toMatch(/unsafe|https?:|\*/);
       const permiso = /'nonce-([^']+)'/.exec(encabezados['content-security-policy']!)![1]!;
-      const programas = (await respuesta.text()).match(/<script[^>]*>/g)!;
+      const programas = (await respuesta.text()).match(/<script[^>]*>/gi)!;
       expect(programas.length).toBeGreaterThan(0);
       for (const programa of programas) expect(programa).toContain(`nonce="${permiso}"`);
       permisos.push(permiso);
