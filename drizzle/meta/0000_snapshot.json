@@ -1,0 +1,350 @@
+{
+  "id": "1bef4f30-f026-42c1-b610-63cbb3870090",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.actividad": {
+      "name": "actividad",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "cuando": {
+          "name": "cuando",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "clase": {
+          "name": "clase",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "accion": {
+          "name": "accion",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "autor": {
+          "name": "autor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "usuario_nombre": {
+          "name": "usuario_nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cosa": {
+          "name": "cosa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cosa_id": {
+          "name": "cosa_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cosa_nombre": {
+          "name": "cosa_nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "empresa_id": {
+          "name": "empresa_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "empresa_nombre": {
+          "name": "empresa_nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lugar_id": {
+          "name": "lugar_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lugar_nombre": {
+          "name": "lugar_nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cambios": {
+          "name": "cambios",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motivo": {
+          "name": "motivo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "de_quien_id": {
+          "name": "de_quien_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "de_quien_nombre": {
+          "name": "de_quien_nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "datos": {
+          "name": "datos",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "es_firma": {
+          "name": "es_firma",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "ip": {
+          "name": "ip",
+          "type": "inet",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "navegador": {
+          "name": "navegador",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sistema": {
+          "name": "sistema",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "limpiada_el": {
+          "name": "limpiada_el",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "intentos": {
+          "name": "intentos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ultimo_intento": {
+          "name": "ultimo_intento",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pedido": {
+          "name": "pedido",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "orden": {
+          "name": "orden",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "actividad_por_fecha": {
+          "name": "actividad_por_fecha",
+          "columns": [
+            {
+              "expression": "cuando",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "actividad_por_quien": {
+          "name": "actividad_por_quien",
+          "columns": [
+            {
+              "expression": "autor",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "usuario_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "cuando",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "actividad_por_clase": {
+          "name": "actividad_por_clase",
+          "columns": [
+            {
+              "expression": "clase",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "cuando",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "actividad_pedido_sin_repetir": {
+          "name": "actividad_pedido_sin_repetir",
+          "nullsNotDistinct": false,
+          "columns": [
+            "pedido",
+            "orden"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "actividad_clase": {
+          "name": "actividad_clase",
+          "value": "\"actividad\".\"clase\" in ('acceso', 'descarga', 'cambio', 'borrado')"
+        },
+        "actividad_autor": {
+          "name": "actividad_autor",
+          "value": "\"actividad\".\"autor\" in ('usuario', 'sistema', 'sin-usuario')"
+        },
+        "actividad_usuario": {
+          "name": "actividad_usuario",
+          "value": "(\"actividad\".\"autor\" = 'usuario') = (\"actividad\".\"usuario_id\" is not null) and (\"actividad\".\"usuario_id\" is null) = (\"actividad\".\"usuario_nombre\" is null)"
+        },
+        "actividad_cosa": {
+          "name": "actividad_cosa",
+          "value": "(\"actividad\".\"cosa\" is null) = (\"actividad\".\"cosa_id\" is null) and (\"actividad\".\"cosa\" is not null or \"actividad\".\"cosa_nombre\" is null)"
+        },
+        "actividad_trabajador_sin_nombre": {
+          "name": "actividad_trabajador_sin_nombre",
+          "value": "\"actividad\".\"cosa\" is distinct from 'trabajador' or \"actividad\".\"cosa_nombre\" is null"
+        },
+        "actividad_empresa": {
+          "name": "actividad_empresa",
+          "value": "(\"actividad\".\"empresa_id\" is null) = (\"actividad\".\"empresa_nombre\" is null)"
+        },
+        "actividad_lugar": {
+          "name": "actividad_lugar",
+          "value": "(\"actividad\".\"lugar_id\" is null) = (\"actividad\".\"lugar_nombre\" is null) and (\"actividad\".\"lugar_id\" is null or \"actividad\".\"empresa_id\" is not null)"
+        },
+        "actividad_cambios": {
+          "name": "actividad_cambios",
+          "value": "jsonb_typeof(\"actividad\".\"cambios\") = 'array'"
+        },
+        "actividad_motivo": {
+          "name": "actividad_motivo",
+          "value": "char_length(\"actividad\".\"motivo\") between 1 and 500"
+        },
+        "actividad_de_quien": {
+          "name": "actividad_de_quien",
+          "value": "(\"actividad\".\"de_quien_id\" is null) = (\"actividad\".\"de_quien_nombre\" is null)"
+        },
+        "actividad_datos": {
+          "name": "actividad_datos",
+          "value": "jsonb_typeof(\"actividad\".\"datos\") = 'object'"
+        },
+        "actividad_limpiada": {
+          "name": "actividad_limpiada",
+          "value": "\"actividad\".\"limpiada_el\" is null or (\"actividad\".\"ip\" is null and \"actividad\".\"navegador\" is null and \"actividad\".\"sistema\" is null and not \"actividad\".\"es_firma\")"
+        },
+        "actividad_intentos": {
+          "name": "actividad_intentos",
+          "value": "(\"actividad\".\"intentos\" is null) = (\"actividad\".\"ultimo_intento\" is null) and \"actividad\".\"intentos\" >= 1 and \"actividad\".\"ultimo_intento\" >= \"actividad\".\"cuando\""
+        },
+        "actividad_pedido": {
+          "name": "actividad_pedido",
+          "value": "(\"actividad\".\"pedido\" is null) = (\"actividad\".\"orden\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

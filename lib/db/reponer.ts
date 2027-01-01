@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { escapeIdentifier } from 'pg';
 import { type DatosFicticios, datosFicticios } from '@/datos-ficticios';
@@ -47,6 +48,8 @@ export async function reponerLosDatos({
       // queda adentro de esta en vez de confirmar el vaciado antes de tiempo.
       await drizzle(cliente).transaction(async (base) => {
         if (tablas.length > 0) {
+          // El registro de actividad no se deja vaciar sin este permiso, que se va con la transacción.
+          await base.execute(sql`select set_config('legajohys.vaciar_actividad', 'si', true)`);
           await base.execute(`truncate table ${tablas.join(', ')} restart identity`);
         }
         for (const grupo of datos) await grupo.cargar(base);

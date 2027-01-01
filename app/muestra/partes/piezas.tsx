@@ -5,7 +5,9 @@ import { Boton } from '@/componentes/piezas/boton';
 import { Campo, Desplegable } from '@/componentes/piezas/campo';
 import { Enlace } from '@/componentes/piezas/enlace';
 import { Estado } from '@/componentes/piezas/estado';
+import { Filtros } from '@/componentes/piezas/filtros';
 import { Mensaje } from '@/componentes/piezas/mensaje';
+import { Momento } from '@/componentes/piezas/momento';
 import { Casilla } from '@/componentes/piezas/opciones';
 import { Pestanas } from '@/componentes/piezas/pestanas';
 import { Tabla } from '@/componentes/piezas/tabla';
@@ -18,6 +20,12 @@ import {
   EjemploDeVentana,
 } from './ejemplos-que-andan';
 import { Medidas } from './medidas';
+
+const MOMENTO = new Date('2027-08-15T02:30:00Z');
+
+function textoDe(opcion: string | string[] | undefined): string | undefined {
+  return typeof opcion === 'string' ? opcion : undefined;
+}
 
 export function Piezas({ opciones }: { opciones: Opciones }) {
   return (
@@ -78,6 +86,29 @@ export function Piezas({ opciones }: { opciones: Opciones }) {
         </Tarjeta>
 
         <Tarjeta>
+          <h2>Filtros</h2>
+          <p>Quedan en la dirección de la página. Acá no hay ninguna lista para filtrar.</p>
+          <Filtros
+            nombre="Filtros de ejemplo"
+            direccion="/muestra/piezas"
+            campos={[
+              { tipo: 'fecha', nombre: 'Desde', en: 'desde', valor: textoDe(opciones.desde) },
+              {
+                tipo: 'lista',
+                nombre: 'Tipo',
+                en: 'tipo',
+                valor: textoDe(opciones.tipo),
+                todos: 'Todos',
+                opciones: [
+                  { valor: 'ruido', texto: 'Medición de ruido' },
+                  { valor: 'planilla', texto: 'Planilla de asistencia' },
+                ],
+              },
+            ]}
+          />
+        </Tarjeta>
+
+        <Tarjeta>
           <h2>Estados</h2>
           <Fila>
             <Estado color="vigente">Vigente</Estado>
@@ -132,6 +163,9 @@ export function Piezas({ opciones }: { opciones: Opciones }) {
           <h2>Textos y enlaces</h2>
           <h3>Un título más chico</h3>
           <p>Texto común: CUIT 30-00000000-0, con vencimiento el 14/08/2027.</p>
+          <p>
+            Un momento, en la hora de la instalación: <Momento de={MOMENTO} />
+          </p>
           <p>
             <small>Texto secundario: Calle Falsa 123, Ciudad Ejemplo.</small>
           </p>

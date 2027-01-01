@@ -1,0 +1,17 @@
+/* En el celular, los campos van uno debajo del otro. */
+.filtros,
+.campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+}
+
+.campos {
+  align-items: start;
+}
+
+@media (width >= 53.75em) {
+  .campos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

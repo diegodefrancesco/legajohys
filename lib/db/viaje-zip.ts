@@ -9,6 +9,8 @@ export type Viaje =
 
 /** Toda tabla nueva se anota acá. Si falta, las pruebas fallan. */
 export const viajeEnElZip: Record<string, Viaje> = {
+  // Nombra a todos los clientes y lleva las IP: en el de una empresa no va.
+  actividad: { viaja: 'general' },
   'drizzle.__drizzle_migrations': {
     viaja: 'no-viaja',
     motivo: 'Dice qué cambios de la base ya se aplicaron, y cada instalación arma la suya.',

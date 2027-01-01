@@ -1,7 +1,13 @@
 import { expect, type Page, test } from '@playwright/test';
 import { abrir, PARTES, seLeeSinMoverDeCostado } from './ayudas';
 
-const RUTAS = ['/', '/muestra', '/x', ...PARTES.map((parte) => `/muestra/${parte}`)];
+const RUTAS = [
+  '/',
+  '/muestra',
+  '/x',
+  '/registro-de-actividad',
+  ...PARTES.map((parte) => `/muestra/${parte}`),
+];
 const MARCOS = ['con-barra', 'sin-barra', 'sin-encabezado'];
 
 test('en el teléfono, todo lo que se toca mide 44 píxeles como mínimo', async ({
@@ -62,7 +68,8 @@ test('con el teclado se llega a todo, y siempre se ve en qué lugar se está', a
     });
     const recorridos = new Set<string>();
     // Alguna vez de más: en una fecha se pasa por el día, el mes y el año.
-    for (let i = 0; recorridos.size < cuantos && i < cuantos + 5; i += 1) {
+    const deMas = 5 * Math.max(1, await page.locator('input[type=date]').count());
+    for (let i = 0; recorridos.size < cuantos && i < cuantos + deMas; i += 1) {
       await page.keyboard.press('Tab');
       const donde = await page.evaluate(() => {
         const uno = document.activeElement as HTMLElement;

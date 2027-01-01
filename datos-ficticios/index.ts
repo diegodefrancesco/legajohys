@@ -1,4 +1,5 @@
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { actividadFicticia } from './actividad';
 
 /**
  * Un grupo de datos para probar. Son siempre inventados: nunca llevan datos de empresas ni
@@ -17,4 +18,4 @@ export type DatosFicticios = {
  * Lo que se repone al volver al estado inicial, en orden: primero lo que otros necesitan.
  * Cada grupo va en su propio archivo de esta carpeta, y acá se suma una línea.
  */
-export const datosFicticios: DatosFicticios[] = [];
+export const datosFicticios: DatosFicticios[] = [actividadFicticia];
