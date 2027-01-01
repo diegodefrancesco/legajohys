@@ -1,0 +1,35 @@
+.todo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+}
+
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--linea);
+}
+
+.pestana {
+  min-width: var(--alto-toque);
+  min-height: var(--alto-toque);
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pestana:hover {
+  border-color: var(--linea);
+}
+
+.pestana[aria-selected='true'] {
+  border-color: var(--enlace);
+  color: var(--enlace);
+}
+
+.pestana:focus-visible {
+  outline-offset: -3px;
+}

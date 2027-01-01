@@ -1,0 +1,21 @@
+.pila,
+.tarjeta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-5);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.tarjeta {
+  gap: var(--espacio-4);
+  padding: var(--espacio-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--redondeado);
+  background: var(--tarjeta);
+}

@@ -1,0 +1,16 @@
+.estado {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--espacio-4);
+  max-width: var(--ancho-ventana);
+  margin: 0 auto;
+  padding: var(--espacio-7) var(--espacio-5);
+  text-align: center;
+}
+
+.estado > svg {
+  --icono: var(--icono-grande);
+
+  color: var(--texto-secundario);
+}

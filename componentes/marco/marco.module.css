@@ -1,0 +1,71 @@
+.marco {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* El encabezado, la franja y los avisos: quedan siempre a la vista. */
+.techo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.cuerpo {
+  display: flex;
+  flex: 1;
+}
+
+.columna {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contenido {
+  flex: 1;
+  width: 100%;
+  padding: var(--margen);
+}
+
+/* Al medio, para las pantallas sin encabezado. */
+.angosto {
+  margin: 0 auto;
+  max-width: var(--ancho-angosto);
+}
+
+/* La línea del lugar, al esconderse, deja su hueco para que el contenido no salte. Lo que va
+   debajo sube con ella, y el hueco no frena lo que se toca. */
+@media (width < 53.75em) {
+  .techo {
+    pointer-events: none;
+  }
+
+  .debajo {
+    pointer-events: auto;
+    transition: translate 0.2s;
+  }
+
+  [data-lugar-escondido] .debajo {
+    translate: 0 calc(0% - var(--alto-del-lugar));
+  }
+}
+
+/* En la computadora se mueve solo el contenido. Al imprimir no, para que salga todo. */
+@media screen and (width >= 53.75em) {
+  .con-encabezado {
+    height: 100dvh;
+  }
+
+  .con-encabezado .cuerpo {
+    min-height: 0;
+  }
+
+  /* Con «relative», lo que solo escucha el lector de pantalla no estira la página. */
+  .columna {
+    position: relative;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}

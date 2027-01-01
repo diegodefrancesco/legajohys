@@ -1,4 +1,7 @@
 import { connection } from 'next/server';
+import { MarcoSinEncabezado } from '@/componentes/marco/sin-encabezado';
+import { Pila } from '@/componentes/piezas/acomodar';
+import { Enlace } from '@/componentes/piezas/enlace';
 import { type EstadoDeLaBase, estadoDeLaBase } from '@/lib/db/estado';
 import { esInstalacionDePrueba } from '@/lib/instalacion-de-prueba';
 
@@ -15,9 +18,18 @@ export default async function PaginaProvisoria() {
   const esDePrueba = esInstalacionDePrueba();
 
   return (
-    <main>
-      <h1>LegajoHYS está en construcción.</h1>
-      {esDePrueba && <p>Instalación de prueba. {TEXTOS[await estadoDeLaBase()]}</p>}
-    </main>
+    <MarcoSinEncabezado>
+      <Pila>
+        <h1>LegajoHYS está en construcción.</h1>
+        {esDePrueba && (
+          <>
+            <p>Instalación de prueba. {TEXTOS[await estadoDeLaBase()]}</p>
+            <p>
+              <Enlace href="/muestra">Ver la página de muestra</Enlace>
+            </p>
+          </>
+        )}
+      </Pila>
+    </MarcoSinEncabezado>
   );
 }

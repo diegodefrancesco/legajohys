@@ -1,0 +1,11 @@
+.franja {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-3);
+  min-height: var(--alto-franja);
+  padding: var(--espacio-2) var(--espacio-5);
+  background: var(--ambar);
+  color: var(--tinta);
+  font-weight: 500;
+}

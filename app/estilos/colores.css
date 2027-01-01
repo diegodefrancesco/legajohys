@@ -1,0 +1,147 @@
+/* Este archivo se genera con «pnpm colores». La lista está en lib/aspecto/paletas.ts. */
+:root {
+  color-scheme: light;
+  --blanco: #FFFFFF;
+  --tinta: #222222;
+  --ambar: #FFCC22;
+  --rojo: #CC3333;
+  --rojo-pasar: #AA2222;
+  --fondo: #F8F8F8;
+  --tarjeta: #FFFFFF;
+  --texto: #222222;
+  --texto-secundario: #555555;
+  --borde-campo: #888888;
+  --linea: #DDDDDD;
+  --tabla-encabezado: #E4E4E4;
+  --pasar: #EBEBEB;
+  --fila-pasar: #FBFBFB;
+  --sombra: #BBBBBB;
+  --vigente-fondo: #DDFFEE;
+  --vigente-texto: #005533;
+  --vigente-pasar: #C2EBD8;
+  --por-vencer-fondo: #FFEEBB;
+  --por-vencer-texto: #664400;
+  --vencido-fondo: #FFDDCC;
+  --vencido-texto: #883300;
+  --por-aprobar-fondo: #EEEEEE;
+  --por-aprobar-texto: #444444;
+}
+
+:root[data-modo='oscuro']:not(:has([data-siempre-claro])) {
+  color-scheme: dark;
+  --fondo: #17191A;
+  --tarjeta: #212425;
+  --texto: #ECEEEE;
+  --texto-secundario: #A9B0B2;
+  --borde-campo: #7C8386;
+  --linea: #363B3D;
+  --tabla-encabezado: #33383A;
+  --pasar: #2E3335;
+  --fila-pasar: #262A2B;
+  --sombra: #0B0C0D;
+  --vigente-fondo: #0F3D2A;
+  --vigente-texto: #8FE8BD;
+  --vigente-pasar: #1E523C;
+  --por-vencer-fondo: #4A3608;
+  --por-vencer-texto: #FFD97A;
+  --vencido-fondo: #552310;
+  --vencido-texto: #FFB899;
+  --por-aprobar-fondo: #3A3E40;
+  --por-aprobar-texto: #D5D9DA;
+}
+
+:root[data-paleta='verde'] {
+  --encabezado: #CCE0D8;
+  --encabezado-texto: #114433;
+  --encabezado-pasar: #B9D0C8;
+  --encabezado-linea: #9DB9AF;
+  --encabezado-tarjeta: #DEEBE6;
+  --boton: #007744;
+  --boton-pasar: #006644;
+  --suave: #E6F3ED;
+  --enlace: #007744;
+}
+
+:root[data-paleta='verde'][data-modo='oscuro']:not(:has([data-siempre-claro])) {
+  --encabezado: #114433;
+  --encabezado-texto: #CCE0D8;
+  --encabezado-pasar: #245444;
+  --encabezado-linea: #406B5C;
+  --encabezado-tarjeta: #1F4F3F;
+  --boton: #007744;
+  --boton-pasar: #006644;
+  --suave: #1B332A;
+  --enlace: #5CC79A;
+}
+
+:root[data-paleta='azul'] {
+  --encabezado: #CCDAEB;
+  --encabezado-texto: #112B4D;
+  --encabezado-pasar: #B9C9DB;
+  --encabezado-linea: #9DAEC4;
+  --encabezado-tarjeta: #DEE7F2;
+  --boton: #1155AA;
+  --boton-pasar: #0F4488;
+  --suave: #E6EEF8;
+  --enlace: #1155AA;
+}
+
+:root[data-paleta='azul'][data-modo='oscuro']:not(:has([data-siempre-claro])) {
+  --encabezado: #112B4D;
+  --encabezado-texto: #CCDAEB;
+  --encabezado-pasar: #243D5D;
+  --encabezado-linea: #405775;
+  --encabezado-tarjeta: #1F3858;
+  --boton: #1F63BA;
+  --boton-pasar: #1155AA;
+  --suave: #1C2C42;
+  --enlace: #8AB8F0;
+}
+
+:root[data-paleta='violeta'] {
+  --encabezado: #DCD3EC;
+  --encabezado-texto: #32234F;
+  --encabezado-pasar: #CBC1DC;
+  --encabezado-linea: #B2A7C5;
+  --encabezado-tarjeta: #E8E2F3;
+  --boton: #6644AA;
+  --boton-pasar: #553399;
+  --suave: #EFEAF8;
+  --enlace: #6644AA;
+}
+
+:root[data-paleta='violeta'][data-modo='oscuro']:not(:has([data-siempre-claro])) {
+  --encabezado: #32234F;
+  --encabezado-texto: #DCD3EC;
+  --encabezado-pasar: #43355F;
+  --encabezado-linea: #5D4F76;
+  --encabezado-tarjeta: #3E305A;
+  --boton: #7350BA;
+  --boton-pasar: #6644AA;
+  --suave: #2D2541;
+  --enlace: #BDA5EE;
+}
+
+:root[data-paleta='grafito'] {
+  --encabezado: #D5D8DD;
+  --encabezado-texto: #26292E;
+  --encabezado-pasar: #C4C7CC;
+  --encabezado-linea: #A9ACB1;
+  --encabezado-tarjeta: #E4E6E9;
+  --boton: #3F4B5B;
+  --boton-pasar: #2E3846;
+  --suave: #ECEEF1;
+  --enlace: #3F4B5B;
+}
+
+:root[data-paleta='grafito'][data-modo='oscuro']:not(:has([data-siempre-claro])) {
+  --encabezado: #343A43;
+  --encabezado-texto: #DDE0E5;
+  --encabezado-pasar: #454B53;
+  --encabezado-linea: #5E646C;
+  --encabezado-tarjeta: #40464E;
+  --boton: #586880;
+  --boton-pasar: #4A586D;
+  --suave: #2B3038;
+  --enlace: #AFBDD0;
+}

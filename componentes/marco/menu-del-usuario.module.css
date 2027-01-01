@@ -1,0 +1,61 @@
+/* Avisa que hay pendientes. Solo en el celular: en la computadora se ven los números. */
+.punto {
+  display: none;
+}
+
+@media (width < 53.75em) {
+  .boton {
+    position: relative;
+  }
+
+  .punto {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: block;
+    width: var(--espacio-4);
+    height: var(--espacio-4);
+    border: 1px solid var(--vencido-texto);
+    border-radius: var(--redondeado);
+    background: var(--vencido-fondo);
+    translate: 25% -25%;
+  }
+}
+
+.boton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--lado-boton-icono);
+  height: var(--lado-boton-icono);
+  padding: 0;
+  border: 0;
+  border-radius: var(--redondeado);
+  background: var(--encabezado-texto);
+  color: var(--encabezado);
+  font-size: var(--letra-chica);
+  font-weight: 600;
+  line-height: var(--renglon-junto);
+  cursor: pointer;
+}
+
+.boton:hover,
+.boton[data-popup-open] {
+  box-shadow: 0 0 0 3px var(--encabezado-linea);
+}
+
+/* El botón es del color del texto: el recuadro del teclado va por afuera. */
+.boton.boton:focus-visible {
+  outline: 2px solid var(--encabezado-texto);
+  outline-offset: 2px;
+}
+
+.quien {
+  display: grid;
+  padding: var(--espacio-2) var(--espacio-4);
+  overflow-wrap: anywhere;
+}
+
+.nombre {
+  font-weight: 600;
+}

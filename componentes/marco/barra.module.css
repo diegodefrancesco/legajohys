@@ -1,0 +1,100 @@
+.barra {
+  flex: none;
+  width: var(--ancho-barra);
+  overflow-y: auto;
+  border-right: 1px solid var(--linea);
+  background: var(--tarjeta);
+}
+
+.contraida {
+  width: var(--ancho-barra-contraida);
+}
+
+.lista {
+  display: grid;
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: var(--espacio-3);
+  list-style: none;
+}
+
+.vuelta {
+  padding-bottom: var(--espacio-3);
+  border-bottom: 1px solid var(--linea);
+}
+
+/* La cruz queda a la derecha, también si no hay «Volver». */
+.con-cruz {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+.seccion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+  min-height: var(--alto-toque);
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 0;
+  border-radius: var(--redondeado);
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Quedan solo los íconos. */
+.contraida .seccion {
+  justify-content: center;
+  padding: 0;
+}
+
+.seccion:hover {
+  background: var(--pasar);
+}
+
+.seccion[aria-current] {
+  background: var(--suave);
+  color: var(--enlace);
+  font-weight: 600;
+}
+
+.seccion:focus-visible {
+  outline-offset: -3px;
+}
+
+.nombre {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel {
+  position: fixed;
+  inset: var(--fin-del-encabezado) auto 0 0;
+  z-index: 20;
+  width: min(var(--ancho-ventana), 100vw - var(--ancho-barra-contraida));
+  overflow-y: auto;
+  border-right: 1px solid var(--borde-de-ventana);
+  background: var(--tarjeta);
+  box-shadow: var(--sombra-de-ventana);
+  /* La sombra va solo hacia el costado, y no sobre el encabezado. */
+  clip-path: inset(0 calc(0% - var(--espacio-7)) 0 0);
+  color: var(--texto);
+  transition: translate 0.2s;
+}
+
+.panel[data-starting-style],
+.panel[data-ending-style] {
+  translate: -100%;
+}
+
+@media (width < 53.75em) {
+  .barra {
+    display: none;
+  }
+}

@@ -1,0 +1,13 @@
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--alto-toque);
+  min-height: var(--alto-toque);
+  color: var(--enlace);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.enlace:hover {
+  text-decoration-thickness: 2px;
+}

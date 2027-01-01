@@ -1,0 +1,57 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-3);
+  min-height: var(--alto-toque);
+  padding: var(--espacio-2) var(--espacio-5);
+  border: 1px solid transparent;
+  border-radius: var(--redondeado);
+  font-weight: 600;
+  line-height: var(--renglon-junto);
+  /* Con la letra muy grande, una palabra larga se parte antes que empujar la pantalla. */
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton svg {
+  --icono: var(--icono-chico);
+}
+
+.principal {
+  background: var(--boton);
+  color: var(--blanco);
+}
+
+.principal:hover {
+  background: var(--boton-pasar);
+}
+
+.comun {
+  background: var(--tarjeta);
+  border-color: var(--borde-campo);
+  color: var(--texto);
+}
+
+.comun:hover {
+  background: var(--pasar);
+}
+
+.borrar {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.borrar:hover {
+  background: var(--rojo-pasar);
+}
+
+.boton[aria-disabled='true'] {
+  cursor: progress;
+}
+
+/* Mientras trabaja, el que gira ocupa el lugar de su ícono. */
+.boton[aria-disabled='true'] svg:not(:global(.girando)) {
+  display: none;
+}

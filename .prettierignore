@@ -11,3 +11,6 @@ pnpm-lock.yaml
 *.md
 logos/
 fonts/
+
+# Se escribe solo, a partir de la lista de colores
+app/estilos/colores.css

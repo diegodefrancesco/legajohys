@@ -1,0 +1,34 @@
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-3);
+  border-radius: var(--redondeado);
+  font-size: var(--letra-chica);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.estado svg {
+  --icono: var(--icono-chico);
+}
+
+.vigente {
+  background: var(--vigente-fondo);
+  color: var(--vigente-texto);
+}
+
+.por-vencer {
+  background: var(--por-vencer-fondo);
+  color: var(--por-vencer-texto);
+}
+
+.vencido {
+  background: var(--vencido-fondo);
+  color: var(--vencido-texto);
+}
+
+.por-aprobar {
+  background: var(--por-aprobar-fondo);
+  color: var(--por-aprobar-texto);
+}

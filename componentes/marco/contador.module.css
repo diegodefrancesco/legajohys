@@ -1,0 +1,19 @@
+.contador {
+  min-width: var(--espacio-5);
+  padding: 0 var(--espacio-2);
+  border-radius: var(--redondeado);
+  background: var(--vencido-fondo);
+  color: var(--vencido-texto);
+  font-size: var(--letra-minima);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Cuando no hay lugar al lado, va sobre la esquina del ícono. */
+.encima {
+  position: absolute;
+  top: 0;
+  right: 0;
+  line-height: var(--renglon-junto);
+}

@@ -1,0 +1,62 @@
+.tabla {
+  position: relative;
+  min-width: 0;
+}
+
+/* La sombra del lado en el que la tabla sigue. No frena lo que se toca. */
+.tabla::before,
+.tabla::after {
+  content: '';
+  position: absolute;
+  inset: 1px auto 1px 1px;
+  width: var(--espacio-5);
+  border-radius: var(--redondeado) 0 0 var(--redondeado);
+  background: linear-gradient(to right, var(--sombra), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.tabla::after {
+  inset: 1px 1px 1px auto;
+  border-radius: 0 var(--redondeado) var(--redondeado) 0;
+  background: linear-gradient(to left, var(--sombra), transparent);
+}
+
+.tabla[data-sigue-antes]::before,
+.tabla[data-sigue-despues]::after {
+  opacity: 1;
+}
+
+.marco {
+  overflow-x: auto;
+  border: 1px solid var(--linea);
+  border-radius: var(--redondeado);
+  background: var(--tarjeta);
+}
+
+.marco table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.marco th,
+.marco td {
+  padding: var(--espacio-4) var(--espacio-5);
+  text-align: left;
+}
+
+.marco th {
+  background: var(--tabla-encabezado);
+  color: var(--texto-secundario);
+  font-size: var(--letra-chica);
+  font-weight: 600;
+}
+
+.marco td {
+  border-top: 1px solid var(--linea);
+}
+
+.marco tbody tr:hover {
+  background: var(--fila-pasar);
+}

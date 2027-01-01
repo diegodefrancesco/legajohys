@@ -1,0 +1,22 @@
+.mensaje {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4) var(--espacio-5);
+  border-radius: var(--redondeado);
+}
+
+.error {
+  background: var(--vencido-fondo);
+  color: var(--vencido-texto);
+}
+
+.advertencia {
+  background: var(--por-vencer-fondo);
+  color: var(--por-vencer-texto);
+}
+
+.bien {
+  background: var(--vigente-fondo);
+  color: var(--vigente-texto);
+}

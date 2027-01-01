@@ -1,0 +1,44 @@
+.grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo legend {
+  margin-bottom: var(--espacio-2);
+  padding: 0;
+  font-weight: 500;
+}
+
+/* Se toca toda la etiqueta, y no solo el redondel o el cuadradito. */
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: var(--alto-toque);
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 1px solid var(--borde-campo);
+  border-radius: var(--redondeado);
+  background: var(--tarjeta);
+  /* Con la letra muy grande, una palabra larga se parte antes que empujar la pantalla. */
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.opcion:has(:checked) {
+  border-color: var(--enlace);
+  background: var(--suave);
+  color: var(--enlace);
+}
+
+.opcion input {
+  flex: none;
+  width: var(--icono-chico);
+  height: var(--icono-chico);
+  margin: 0;
+  accent-color: var(--enlace);
+}

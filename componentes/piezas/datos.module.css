@@ -1,0 +1,15 @@
+.datos {
+  display: grid;
+  gap: var(--espacio-3);
+  margin: 0;
+}
+
+.datos dt {
+  color: var(--texto-secundario);
+  font-size: var(--letra-chica);
+}
+
+.datos dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
