@@ -13,8 +13,18 @@ const COLOR =
 const MEDIDA = /(?<![\w-])-?[\d.]+(px|r?em|ex|ch|ic|r?lh|cm|mm|in|pt|pc|q)\b/gi;
 /** Las propiedades que dibujan una línea. Solo ahí va un grosor de 2 o 3 píxeles. */
 const LINEA = /^(border|outline|text-(decoration|underline)|box-shadow)/;
-/** El ancho en el que empieza la forma del celular. */
-const CORTE = /\(width\s*[<>]=?\s*([\d.]+\w+)\)/g;
+/** Un ancho en el que cambia la forma de la pantalla. */
+const CORTE = /\([^()]*\bwidth\b[^()]*\)/g;
+/** Los dos que hay, y el lugar que tienen que tener cuatro campos para ir en un renglón. */
+const CORTES = [
+  '(width < 48em)',
+  '(width >= 48em)',
+  '(width < 64em)',
+  '(width >= 64em)',
+  '(width >= 48rem)',
+];
+/** Dónde se escriben: las reglas de los estilos y lo que pregunta un programa. */
+const DONDE = /@(?:media|container)[^{]+|matchMedia\([^;]+|'\(width[^']+'/g;
 
 function archivos(terminaciones: RegExp, carpetas = ['app', 'componentes']): string[] {
   return carpetas.flatMap((carpeta) =>
@@ -101,12 +111,26 @@ describe('los estilos', () => {
     expect(buscar(archivos(/\.tsx$/), /\bstyle\s*=/g)).toEqual([]);
   });
 
-  it('la forma del celular empieza en todos lados en el mismo ancho', () => {
-    const cortes = archivos(/\.(css|tsx?)$/).flatMap((archivo) =>
-      [...leer(archivo).matchAll(CORTE)].map(([, ancho]) => ancho),
+  it('hay tres tamaños de pantalla, y ningún archivo cambia la forma en otro ancho', () => {
+    const cortes = (texto: string) =>
+      [...texto.matchAll(DONDE)].flatMap(([uno]) => [...uno.matchAll(CORTE)].map(([cual]) => cual));
+    const todos = archivos(/\.(css|tsx?)$/).flatMap((archivo) =>
+      cortes(leer(archivo)).map((corte) => ({ archivo, corte })),
     );
-    expect(cortes.length).toBeGreaterThan(3);
-    expect(new Set(cortes).size).toBe(1);
+    expect(todos.filter(({ corte }) => !CORTES.includes(corte))).toEqual([]);
+    expect(new Set(todos.map(({ corte }) => corte))).toEqual(new Set(CORTES));
+    // Y encuentra otro, lo escriba como lo escriba.
+    for (const malo of [
+      '@media (max-width: 600px) {',
+      '@media (30em < width < 48em) {',
+      '@container (width >= 20rem) {',
+      "window.matchMedia('(min-width: 900px)');",
+      "const ANCHA = '(width >= 90em)';",
+    ]) {
+      expect(cortes(malo).filter((corte) => !CORTES.includes(corte)).length, malo).toBeGreaterThan(
+        0,
+      );
+    }
   });
 
   it('todo lo que se pide por su nombre está en una lista, y no sobra ninguna medida', () => {

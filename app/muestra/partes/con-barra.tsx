@@ -5,6 +5,7 @@ import { Campo } from '@/componentes/piezas/campo';
 import { consultoraDe, ICONOS, lugarDe, type Opciones, varianteDe } from '../ejemplos';
 import { ControlesDeUnaParte } from '../selector';
 import { ContenidoLargo } from './contenido-largo';
+import { FiltrosDeEjemplo } from './filtros-de-ejemplo';
 import { Variantes } from './variantes';
 
 const SECCIONES: Seccion[] = [
@@ -41,6 +42,7 @@ export function ConBarra({ opciones }: { opciones: Opciones }) {
         <ControlesDeUnaParte />
         <Variantes parte="con-barra" />
         <Campo nombre="Un campo para escribir" name="ejemplo" autoComplete="off" />
+        <FiltrosDeEjemplo opciones={opciones} direccion="/muestra/con-barra" />
         <ContenidoLargo
           opciones={opciones}
           direccion={`/muestra/con-barra?con=${variante}&seccion=${elegida}`}

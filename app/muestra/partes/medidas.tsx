@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { Tabla } from '@/componentes/piezas/tabla';
+import { FilaDeTabla, Tabla } from '@/componentes/piezas/tabla';
 
 /** Cada medida, con su nombre y para qué es. Los valores se leen de la lista de verdad. */
 const MEDIDAS: Record<string, string> = {
@@ -34,6 +34,7 @@ const MEDIDAS: Record<string, string> = {
   'Ancho barra contraída': 'La barra lateral, contraída',
   'Ancho angosto': 'Lo máximo, en las pantallas sin encabezado',
   'Ancho ventana': 'Lo máximo, en una ventana o un aviso',
+  'Ancho texto': 'Lo máximo de un renglón de texto: cuántas veces su letra',
   Margen: 'Lo que queda libre alrededor del contenido',
 };
 
@@ -54,20 +55,22 @@ function Medida({ medida, uso }: { medida: string; uso: string }) {
     () => '',
   );
   return (
-    <tr>
-      <td>{medida}</td>
-      <td>{enPixeles(valor)}</td>
-      <td>
-        {medida.startsWith('Espacio') && valor && (
-          <>
-            <svg width={valor} height="0.75rem" aria-hidden="true">
-              <rect width="100%" height="100%" fill="currentColor" />
-            </svg>{' '}
-          </>
-        )}
-        {uso}
-      </td>
-    </tr>
+    <FilaDeTabla
+      celdas={[
+        medida,
+        enPixeles(valor),
+        <span key="uso">
+          {medida.startsWith('Espacio') && valor && (
+            <>
+              <svg width={valor} height="0.75rem" aria-hidden="true">
+                <rect width="100%" height="100%" fill="currentColor" />
+              </svg>{' '}
+            </>
+          )}
+          {uso}
+        </span>,
+      ]}
+    />
   );
 }
 
@@ -86,5 +89,5 @@ function alCambiarElTamano(avisar: () => void): () => void {
 function enPixeles(valor: string): string {
   const numero = Number.parseFloat(valor);
   if (valor.endsWith('rem')) return `${numero * 16} píxeles`;
-  return valor.endsWith('px') ? `${numero} píxeles` : valor.replace('.', ',');
+  return valor.endsWith('px') ? `${numero} píxeles` : valor.replace('em', '').replace('.', ',');
 }

@@ -67,6 +67,13 @@ p {
   margin: 0;
 }
 
+/* Un renglón muy largo cuesta leerlo. */
+p,
+small,
+dd {
+  max-width: var(--ancho-texto);
+}
+
 /* El texto secundario. */
 small {
   color: var(--texto-secundario);

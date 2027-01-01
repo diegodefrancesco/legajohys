@@ -93,8 +93,27 @@
   translate: -100%;
 }
 
-@media (width < 53.75em) {
+@media (width >= 48em) {
+  .panel {
+    width: var(--ancho-barra);
+  }
+}
+
+@media (width < 48em) {
   .barra {
+    display: none;
+  }
+}
+
+/* En la tableta, la columna lleva siempre solo los íconos. */
+@media (width < 64em) {
+  .de-la-computadora {
+    display: none;
+  }
+}
+
+@media (width >= 64em) {
+  .de-la-tableta {
     display: none;
   }
 }

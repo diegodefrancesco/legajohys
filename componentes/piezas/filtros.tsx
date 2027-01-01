@@ -1,7 +1,7 @@
 'use client';
 
 import { type SubmitEvent, useState, useTransition } from 'react';
-import { Fila } from './acomodar';
+import { Campos, Fila } from './acomodar';
 import { Boton } from './boton';
 import { Campo, Desplegable } from './campo';
 import { useIrA } from './enlace';
@@ -77,7 +77,7 @@ export function Filtros({ nombre, direccion, campos }: Props) {
 
   return (
     <form className={estilos.filtros} aria-label={nombre} onSubmit={filtrar} noValidate>
-      <div className={estilos.campos}>
+      <Campos hasta={4}>
         {campos.map((campo) => {
           const comunes = {
             nombre: campo.nombre,
@@ -100,7 +100,7 @@ export function Filtros({ nombre, direccion, campos }: Props) {
             </Desplegable>
           );
         })}
-      </div>
+      </Campos>
       <Fila>
         <Boton type="submit" tipo="principal" trabajando={filtrando}>
           Filtrar

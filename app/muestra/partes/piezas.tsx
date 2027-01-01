@@ -1,16 +1,15 @@
 import { Ban, Download, Upload } from 'lucide-react';
 import { MarcoSinBarra } from '@/componentes/marco/sin-barra';
-import { Fila, Pila, Tarjeta } from '@/componentes/piezas/acomodar';
+import { Campos, Fila, Pila, Tarjeta } from '@/componentes/piezas/acomodar';
 import { Boton } from '@/componentes/piezas/boton';
 import { Campo, Desplegable } from '@/componentes/piezas/campo';
 import { Enlace } from '@/componentes/piezas/enlace';
 import { Estado } from '@/componentes/piezas/estado';
-import { Filtros } from '@/componentes/piezas/filtros';
 import { Mensaje } from '@/componentes/piezas/mensaje';
 import { Momento } from '@/componentes/piezas/momento';
 import { Casilla } from '@/componentes/piezas/opciones';
 import { Pestanas } from '@/componentes/piezas/pestanas';
-import { Tabla } from '@/componentes/piezas/tabla';
+import { FilaDeTabla, Tabla } from '@/componentes/piezas/tabla';
 import { consultoraDe, ICONOS, type Opciones, varianteDe } from '../ejemplos';
 import { ControlesDeUnaParte } from '../selector';
 import {
@@ -19,13 +18,22 @@ import {
   EjemploDeTrabajando,
   EjemploDeVentana,
 } from './ejemplos-que-andan';
+import { FiltrosDeEjemplo } from './filtros-de-ejemplo';
 import { Medidas } from './medidas';
 
-const MOMENTO = new Date('2027-08-15T02:30:00Z');
+const COLUMNAS = [
+  'Documento',
+  'Empresa',
+  'Lugar',
+  'Sector',
+  'Fecha',
+  'Vence',
+  'Responsable',
+  'Detalle',
+  'Estado',
+];
 
-function textoDe(opcion: string | string[] | undefined): string | undefined {
-  return typeof opcion === 'string' ? opcion : undefined;
-}
+const MOMENTO = new Date('2027-08-15T02:30:00Z');
 
 export function Piezas({ opciones }: { opciones: Opciones }) {
   return (
@@ -63,22 +71,32 @@ export function Piezas({ opciones }: { opciones: Opciones }) {
 
         <Tarjeta>
           <h2>Campos</h2>
-          <Campo nombre="Nombre del lugar" defaultValue="Planta Norte" autoComplete="off" />
-          <Campo nombre="CUIT" obligatorio error="Falta el CUIT." autoComplete="off" />
-          <Campo nombre="Fecha" type="date" defaultValue="2027-08-14" />
-          <Desplegable nombre="Tipo de documento" defaultValue="ruido">
-            <optgroup label="Mediciones">
-              <option value="ruido">Medición de ruido</option>
-              <option value="iluminacion">Medición de iluminación</option>
-            </optgroup>
-            <optgroup label="Capacitación">
-              <option value="planilla">Planilla de asistencia</option>
-            </optgroup>
-          </Desplegable>
-          <Desplegable nombre="Sector" obligatorio error="Falta elegir el sector.">
-            <option value="">Elegir…</option>
-            <option value="deposito">Depósito</option>
-          </Desplegable>
+          <Campos>
+            <Campo nombre="Nombre del lugar" defaultValue="Planta Norte" autoComplete="off" />
+            <Campo
+              nombre="CUIT"
+              obligatorio
+              error="Falta el CUIT."
+              inputMode="numeric"
+              autoComplete="off"
+            />
+            <Campo nombre="Correo" type="email" autoComplete="off" />
+            <Campo nombre="Teléfono" type="tel" autoComplete="off" />
+            <Campo nombre="Fecha" type="date" defaultValue="2027-08-14" />
+            <Desplegable nombre="Tipo de documento" defaultValue="ruido">
+              <optgroup label="Mediciones">
+                <option value="ruido">Medición de ruido</option>
+                <option value="iluminacion">Medición de iluminación</option>
+              </optgroup>
+              <optgroup label="Capacitación">
+                <option value="planilla">Planilla de asistencia</option>
+              </optgroup>
+            </Desplegable>
+            <Desplegable nombre="Sector" obligatorio error="Falta elegir el sector.">
+              <option value="">Elegir…</option>
+              <option value="deposito">Depósito</option>
+            </Desplegable>
+          </Campos>
           <Fila>
             <Casilla defaultChecked>Tiene vencimiento</Casilla>
             <Casilla>Mostrar los archivados</Casilla>
@@ -88,24 +106,7 @@ export function Piezas({ opciones }: { opciones: Opciones }) {
         <Tarjeta>
           <h2>Filtros</h2>
           <p>Quedan en la dirección de la página. Acá no hay ninguna lista para filtrar.</p>
-          <Filtros
-            nombre="Filtros de ejemplo"
-            direccion="/muestra/piezas"
-            campos={[
-              { tipo: 'fecha', nombre: 'Desde', en: 'desde', valor: textoDe(opciones.desde) },
-              {
-                tipo: 'lista',
-                nombre: 'Tipo',
-                en: 'tipo',
-                valor: textoDe(opciones.tipo),
-                todos: 'Todos',
-                opciones: [
-                  { valor: 'ruido', texto: 'Medición de ruido' },
-                  { valor: 'planilla', texto: 'Planilla de asistencia' },
-                ],
-              },
-            ]}
-          />
+          <FiltrosDeEjemplo opciones={opciones} direccion="/muestra/piezas" />
         </Tarjeta>
 
         <Tarjeta>
@@ -143,14 +144,8 @@ export function Piezas({ opciones }: { opciones: Opciones }) {
                 titulo: 'Fijos',
                 contenido: (
                   <Tabla nombre="Lugares fijos" columnas={['Lugar', 'Dirección']}>
-                    <tr>
-                      <td>Planta Norte</td>
-                      <td>Calle Falsa 123, Ciudad Ejemplo</td>
-                    </tr>
-                    <tr>
-                      <td>Depósito Sur</td>
-                      <td>Avenida Ejemplo 456, Ciudad Ejemplo</td>
-                    </tr>
+                    <FilaDeTabla celdas={['Planta Norte', 'Calle Falsa 123, Ciudad Ejemplo']} />
+                    <FilaDeTabla celdas={['Depósito Sur', 'Avenida Ejemplo 456, Ciudad Ejemplo']} />
                   </Tabla>
                 ),
               },
@@ -160,9 +155,43 @@ export function Piezas({ opciones }: { opciones: Opciones }) {
         </Tarjeta>
 
         <Tarjeta>
+          <h2>Una tabla con muchas columnas</h2>
+          <p>
+            En la tableta y en la computadora se desliza si no entra. En el celular, cada fila es
+            una tarjeta.
+          </p>
+          <Tabla nombre="Mediciones de ejemplo" columnas={COLUMNAS}>
+            {['Ruido', 'Iluminación', 'Puesta a tierra'].map((medicion, i) => (
+              <FilaDeTabla
+                key={medicion}
+                celdas={[
+                  `Medición de ${medicion.toLowerCase()}`,
+                  'Empresa Ejemplo SA',
+                  'Planta Norte',
+                  'Depósito de materias primas',
+                  `${10 + i}/08/2026`,
+                  `${10 + i}/08/2027`,
+                  'Marta Ejemplo',
+                  // Un dato que falta: en el celular no se dibuja.
+                  i === 1 ? undefined : 'Con una observación',
+                  <Estado key="estado" color="vigente">
+                    Vigente
+                  </Estado>,
+                ]}
+              />
+            ))}
+          </Tabla>
+        </Tarjeta>
+
+        <Tarjeta>
           <h2>Textos y enlaces</h2>
           <h3>Un título más chico</h3>
           <p>Texto común: CUIT 30-00000000-0, con vencimiento el 14/08/2027.</p>
+          <p>
+            Un texto largo no ocupa todo el ancho de la pantalla: sigue en otro renglón cerca de las
+            75 letras, porque si el renglón es muy largo, al volver es fácil perderse y leer dos
+            veces el mismo.
+          </p>
           <p>
             Un momento, en la hora de la instalación: <Momento de={MOMENTO} />
           </p>

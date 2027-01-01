@@ -1,19 +1,30 @@
 'use client';
 
-import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react';
+import {
+  type ComponentProps,
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import estilos from './tabla.module.css';
 
 type Props = {
   /** Qué lista. Lo dice el lector de pantalla. */
   nombre: string;
   columnas: readonly string[];
-  /** Las filas: cada una, un `<tr>` con sus `<td>`. */
+  /** Las filas: cada una, una `FilaDeTabla` o una `FilaQueAbre`. */
   children: ReactNode;
 };
 
+const Columnas = createContext<readonly string[]>([]);
+
 /**
  * Si no entra a lo ancho, se desliza adentro de su recuadro, también con el teclado. Una sombra
- * avisa de qué lado sigue.
+ * avisa de qué lado sigue. En el celular no es una tabla: cada fila es una tarjeta, con el nombre
+ * de cada columna al lado de su dato.
  */
 export function Tabla({ nombre, columnas, children }: Props) {
   const recuadro = useRef<HTMLDivElement>(null);
@@ -47,7 +58,8 @@ export function Tabla({ nombre, columnas, children }: Props) {
       data-sigue-despues={sigue.despues || undefined}
     >
       <div ref={recuadro} className={estilos.marco} tabIndex={0} role="region" aria-label={nombre}>
-        <table>
+        {/* Con su papel escrito: sin eso, al dibujarla como tarjetas algún lector lo pierde. */}
+        <table role="table">
           <thead>
             <tr>
               {columnas.map((columna) => (
@@ -57,17 +69,33 @@ export function Tabla({ nombre, columnas, children }: Props) {
               ))}
             </tr>
           </thead>
-          <tbody>{children}</tbody>
+          <tbody role="rowgroup">
+            <Columnas value={columnas}>{children}</Columnas>
+          </tbody>
         </table>
       </div>
     </div>
   );
 }
 
-/** Una fila que abre algo al tocarla. Adentro lleva un `BotonDeFila`, que es el que lo abre. */
-export function FilaQueAbre({ children }: { children: ReactNode }) {
+type PropsDeFila = {
+  /** Una por columna, en el mismo orden. */
+  celdas: readonly ReactNode[];
+};
+
+export function FilaDeTabla({ celdas }: PropsDeFila) {
+  return (
+    <tr role="row">
+      <Celdas celdas={celdas} />
+    </tr>
+  );
+}
+
+/** Una fila que abre algo al tocarla. En una celda va un `BotonDeFila`, que es el que lo abre. */
+export function FilaQueAbre({ celdas }: PropsDeFila) {
   return (
     <tr
+      role="row"
       className={estilos['que-abre']}
       onClick={({ target, currentTarget }) => {
         const tocado = target as Element;
@@ -76,9 +104,23 @@ export function FilaQueAbre({ children }: { children: ReactNode }) {
         currentTarget.querySelector('button')?.click();
       }}
     >
-      {children}
+      <Celdas celdas={celdas} />
     </tr>
   );
+}
+
+function Celdas({ celdas }: PropsDeFila) {
+  const columnas = useContext(Columnas);
+  return columnas.map((columna, i) => {
+    const celda = celdas[i];
+    const vacia = celda === undefined || celda === null || celda === '';
+    return (
+      <td key={columna} role="cell" data-vacia={vacia || undefined}>
+        <span className={estilos.columna}>{columna}</span>
+        <div className={estilos.dato}>{celda}</div>
+      </td>
+    );
+  });
 }
 
 /** Lo que se lee en la fila, y se puede tocar y recorrer con el teclado. */

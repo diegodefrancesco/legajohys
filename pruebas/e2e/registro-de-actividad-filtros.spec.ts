@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { abrir, franja, MODOS, problemasDeAccesibilidad, seLeeSinMoverDeCostado } from './ayudas';
+import { abrir, franja, MODOS, problemasDeAccesibilidad } from './ayudas';
 
 const RUTA = '/registro-de-actividad';
 const lineas = (page: Page) => page.locator('tbody tr');
@@ -144,18 +144,6 @@ for (const [caso, cortar, volver] of [
     );
   });
 }
-
-test('en el celular van uno debajo del otro; en la computadora, en una fila', async ({
-  page,
-  isMobile,
-}) => {
-  await abrir(page, RUTA);
-  const alturas = await page
-    .locator('form input, form select')
-    .evaluateAll((todos) => todos.map((uno) => Math.round(uno.getBoundingClientRect().top)));
-  expect(new Set(alturas).size).toBe(isMobile ? 4 : 1);
-  await seLeeSinMoverDeCostado(page);
-});
 
 test('los filtros son accesibles, también con un error', async ({ page }) => {
   await abrir(page, `${RUTA}?desde=2026-12-13&hasta=2026-12-07`);

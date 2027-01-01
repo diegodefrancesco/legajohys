@@ -52,7 +52,7 @@
 }
 
 /* En el celular no entran los números. */
-@media (width < 53.75em) {
+@media (width < 48em) {
   .numeros {
     display: none;
   }

@@ -110,15 +110,14 @@ async function Registro({ searchParams }: { searchParams: Direccion }) {
             {filas.map((fila) => {
               const entrada = mostrarEntrada(fila);
               return (
-                <FilaQueAbre key={fila.id}>
-                  <td>
-                    <Momento de={fila.cuando} />
-                  </td>
-                  <td>
-                    <Detalle entrada={entrada} />
-                  </td>
-                  <td>{entrada.donde}</td>
-                </FilaQueAbre>
+                <FilaQueAbre
+                  key={fila.id}
+                  celdas={[
+                    <Momento key="cuando" de={fila.cuando} />,
+                    <Detalle key="que" entrada={entrada} />,
+                    entrada.donde,
+                  ]}
+                />
               );
             })}
           </Tabla>

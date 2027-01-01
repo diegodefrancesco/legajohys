@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 
-const CELULAR = '(width < 53.75em)';
+const CELULAR = '(width < 48em)';
 
 function avisarSiCambia(avisar: () => void): () => void {
   const consulta = window.matchMedia(CELULAR);
@@ -10,7 +10,7 @@ function avisarSiCambia(avisar: () => void): () => void {
   return () => consulta.removeEventListener('change', avisar);
 }
 
-/** Si la pantalla está en la forma del celular. El servidor no lo sabe: ahí dice que no. */
+/** Si la pantalla tiene el tamaño de un celular. El servidor no lo sabe: ahí dice que no. */
 export function useEsCelular(): boolean {
   return useSyncExternalStore(
     avisarSiCambia,
