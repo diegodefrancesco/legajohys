@@ -9,7 +9,7 @@ import { entrar } from './acciones';
 
 export function FormularioDeIngreso({ volver }: { volver: string }) {
   return (
-    <Formulario enviar={entrar} boton="Ingresar" deAUno>
+    <Formulario enviar={entrar} boton="Ingresar">
       {(errores) => (
         <>
           <input type="hidden" name="volver" value={volver} />

@@ -29,10 +29,31 @@
   padding: var(--margen);
 }
 
-/* Al medio, para las pantallas sin encabezado. */
-.angosto {
-  margin: 0 auto;
-  max-width: var(--ancho-angosto);
+/* Las pantallas sin encabezado: en el celular, a todo el ancho. */
+.recuadro {
+  width: 100%;
+}
+
+/* En los otros tamaños, en un recuadro al medio. Si no entra a lo alto, empieza arriba. */
+@media (width >= 48em) {
+  .centrado {
+    display: grid;
+    align-content: safe center;
+    justify-items: center;
+  }
+
+  .recuadro {
+    max-width: var(--ancho-ventana);
+    padding: var(--espacio-6);
+    border: 1px solid var(--linea);
+    border-radius: var(--redondeado);
+    background: var(--tarjeta);
+    box-shadow: 0 var(--espacio-1) var(--espacio-4) var(--sombra);
+  }
+
+  .recuadro.ancho {
+    max-width: var(--ancho-angosto);
+  }
 }
 
 /* La línea del lugar, al esconderse, deja su hueco para que el contenido no salte. Lo que va

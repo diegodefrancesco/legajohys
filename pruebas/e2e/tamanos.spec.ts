@@ -78,6 +78,35 @@ for (const [pantalla, instalacion] of [
   });
 }
 
+test('sin encabezado, el contenido va en un recuadro al medio, y en el celular a todo el ancho', async ({
+  page,
+}) => {
+  for (const [pantalla, instalacion] of [...SIN_USUARIO, ['/x', 'alDia'] as const]) {
+    await abrir(page, pantalla, instalacion);
+    for (const ancho of ANCHOS) {
+      await ponerAncho(page, ancho);
+      const cual = `${pantalla} en ${ancho}`;
+      const afuera = (await page.locator('main').boundingBox())!;
+      const recuadro = (await page.locator('main > div').boundingBox())!;
+      const borde = await page
+        .locator('main > div')
+        .evaluate((uno) => getComputedStyle(uno).borderTopWidth);
+      const izquierda = recuadro.x - afuera.x;
+      const arriba = recuadro.y - afuera.y;
+      if (ancho < 768) {
+        expect(borde, cual).toBe('0px');
+        expect([izquierda, arriba], cual).toEqual([16, 16]);
+      } else {
+        expect(borde, cual).toBe('1px');
+        const derecha = afuera.width - recuadro.width - izquierda;
+        const abajo = afuera.height - recuadro.height - arriba;
+        expect(Math.abs(izquierda - derecha), cual).toBeLessThanOrEqual(1);
+        expect(Math.abs(arriba - abajo), cual).toBeLessThanOrEqual(1);
+      }
+    }
+  }
+});
+
 test('lo que se corta adentro de una tarjeta también se encuentra', async ({ page }) => {
   await ponerAncho(page, 360);
   await abrir(page, '/muestra/piezas');

@@ -35,7 +35,9 @@
   color: var(--enlace);
 }
 
+/* Se toca igual de grande, pero a la vista queda tan cerca de lo demás como un renglón. */
 .opcion.suelta {
+  margin-block: calc(0% - var(--espacio-4));
   padding: 0;
   border: 0;
   background: none;

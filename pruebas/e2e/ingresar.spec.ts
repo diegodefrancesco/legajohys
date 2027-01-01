@@ -113,6 +113,12 @@ test('la pantalla va en claro, con su pie, y un gestor la reconoce', async ({ pa
   const abajo = (await contrasena(page).boundingBox())!;
   expect(abajo.x).toBe(arriba.x);
   expect(abajo.y).toBeGreaterThan(arriba.y + arriba.height);
+  // Cerca de los dos, sin dejar de poder tocarse.
+  const casilla = (await page.locator('label:has([name=queda])').boundingBox())!;
+  const entrar = (await boton(page).boundingBox())!;
+  expect(casilla.y).toBeGreaterThanOrEqual(abajo.y + abajo.height);
+  expect(casilla.y + casilla.height).toBeLessThanOrEqual(entrar.y);
+  expect(entrar.y - abajo.y - abajo.height).toBeLessThan(50);
   const logo = page.locator('main').getByRole('img', { name: 'LegajoHYS' });
   await expect(logo).toBeVisible();
   // Con menos de 140 píxeles, el nombre no se lee.

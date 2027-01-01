@@ -15,7 +15,7 @@ export default async function PaginaDelPrimerAcceso() {
   if (await alDespertar(() => hayUsuarios(obtenerBase()))) redirect('/ingresar');
 
   return (
-    <MarcoSinEncabezado>
+    <MarcoSinEncabezado ancho>
       <Pila>
         <h1>Empezar a usar LegajoHYS</h1>
         <p>

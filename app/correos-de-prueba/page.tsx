@@ -14,7 +14,7 @@ export default async function PaginaDeCorreosDePrueba() {
   if (variablesQueFaltan().length > 0) redirect('/ingresar');
 
   return (
-    <MarcoSinEncabezado>
+    <MarcoSinEncabezado ancho>
       <Pila>
         <h1>Correos de prueba</h1>
         <p>

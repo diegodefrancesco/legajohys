@@ -23,8 +23,6 @@ type Props<Campo extends string, Bien> = {
   enviar: (datos: FormData) => Promise<Respuesta<Campo> | Bien>;
   /** Lo que dice el botón. */
   boton: string;
-  /** Los campos, siempre uno debajo del otro. */
-  deAUno?: boolean;
   /** Si no va a otra pantalla, qué hacer con lo que contestó. */
   alTerminar?: (respuesta: Bien) => void;
   /** Los campos, con lo que haya que corregir en cada uno. */
@@ -38,7 +36,6 @@ type Props<Campo extends string, Bien> = {
 export function Formulario<Campo extends string, Bien extends { estado: 'bien' }>({
   enviar,
   boton,
-  deAUno = false,
   alTerminar,
   children,
 }: Props<Campo, Bien>) {
@@ -87,9 +84,7 @@ export function Formulario<Campo extends string, Bien extends { estado: 'bien' }
     // Con «post», si se envía antes de que la pantalla termine de cargar, nada va en la dirección.
     <form ref={formulario} method="post" onSubmit={alEnviar} noValidate>
       <Pila>
-        <Campos hasta={deAUno ? 1 : 2}>
-          {children(respuesta?.estado === 'revisar' ? respuesta.errores : {})}
-        </Campos>
+        <Campos>{children(respuesta?.estado === 'revisar' ? respuesta.errores : {})}</Campos>
         {respuesta?.estado === 'mal' && <Mensaje tipo="error">{respuesta.mensaje}</Mensaje>}
         {respuesta?.estado === 'espera' && <Espera respuesta={respuesta} />}
         <div>

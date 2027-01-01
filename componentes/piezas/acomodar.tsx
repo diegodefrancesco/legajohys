@@ -15,11 +15,9 @@ export function Fila({ children }: Props) {
 
 /**
  * Los campos de un formulario o de un filtro. En el celular van de a uno, y en los otros tamaños,
- * de a dos. Con `hasta={4}`, en la computadora van de a cuatro si entran cómodos, y con
- * `hasta={1}`, siempre de a uno.
+ * de a dos. Con `hasta={4}`, en la computadora van de a cuatro si entran cómodos.
  */
-export function Campos({ hasta = 2, children }: Props & { hasta?: 1 | 2 | 4 }) {
-  if (hasta === 1) return <Pila>{children}</Pila>;
+export function Campos({ hasta = 2, children }: Props & { hasta?: 2 | 4 }) {
   return (
     <div className={estilos['lugar-de-los-campos']}>
       <div className={`${estilos.campos} ${hasta === 4 ? estilos['hasta-4'] : ''}`}>{children}</div>
