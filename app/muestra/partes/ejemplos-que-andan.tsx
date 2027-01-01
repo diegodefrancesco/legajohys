@@ -3,7 +3,7 @@
 import { Archive, ChevronDown, Pencil } from 'lucide-react';
 import { type SubmitEvent, useState } from 'react';
 import { ErrorAlCargar } from '@/componentes/estados/error';
-import { Fila, Pila } from '@/componentes/piezas/acomodar';
+import { Campos, Fila, Pila } from '@/componentes/piezas/acomodar';
 import { avisar } from '@/componentes/piezas/avisos';
 import { Boton } from '@/componentes/piezas/boton';
 import { Campo } from '@/componentes/piezas/campo';
@@ -44,7 +44,10 @@ export function EjemploDeVentana() {
     >
       <form onSubmit={guardar} noValidate>
         <Pila>
-          <Campo nombre="Nombre del sector" autoComplete="off" />
+          <Campos>
+            <Campo nombre="Nombre del sector" autoComplete="off" />
+            <Campo nombre="Detalle del sector" autoComplete="off" />
+          </Campos>
           <Fila>
             <Boton type="submit" tipo="principal">
               Guardar sector

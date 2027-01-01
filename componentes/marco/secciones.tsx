@@ -29,7 +29,7 @@ const SECCIONES: { cual: Seccion; nombre: string; Icono: LucideIcon }[] = [
 type Props = SeccionesDeLaBarra & {
   /** Con la barra contraída, el nombre aparece al pasar el mouse. */
   soloIconos?: boolean;
-  /** La que cierra el panel, en el celular. */
+  /** La que cierra el panel, en el celular y en la tableta. */
   cruz?: ReactNode;
   alElegir?: () => void;
 };

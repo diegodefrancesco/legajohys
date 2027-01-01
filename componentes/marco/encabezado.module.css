@@ -25,19 +25,6 @@
   padding: 0 var(--espacio-3) 0 var(--espacio-5);
 }
 
-/* Ocupa el ancho de la barra, y su línea sigue la de la barra hasta arriba. */
-.con-barra .marca {
-  justify-content: space-between;
-  width: var(--ancho-barra);
-  border-right: 1px solid var(--encabezado-linea);
-}
-
-[data-barra='contraida'] .con-barra .marca {
-  justify-content: center;
-  width: var(--ancho-barra-contraida);
-  padding: 0;
-}
-
 .logo {
   display: flex;
   align-items: center;
@@ -45,10 +32,6 @@
   min-height: var(--alto-toque);
   color: inherit;
   text-decoration: none;
-}
-
-[data-barra='contraida'] .con-barra .logo {
-  display: none;
 }
 
 .nombre {
@@ -149,24 +132,80 @@ button.lugar:hover {
   display: block;
 }
 
+/* Con la barra abierta queda sombreado, como al pasar el mouse. */
+.encabezado .abrir[aria-expanded='true'] {
+  background: var(--sombreado);
+}
+
+.encabezado .abrir svg + svg {
+  display: none;
+}
+
 /* La flecha es solo del celular. */
 .flecha {
   display: none;
 }
 
-/* El botón que abre el panel es solo del celular, y el que contrae la barra, de la computadora. */
-.encabezado .abrir {
-  display: none;
+/*
+ * Lo de arriba de la barra ocupa su ancho, y su línea sigue la de la barra hasta arriba. Con la
+ * barra contraída, como siempre en la tableta, queda solo el botón.
+ */
+@media (width >= 48em) {
+  .con-barra .marca {
+    justify-content: center;
+    width: var(--ancho-barra-contraida);
+    padding: 0;
+    border-right: 1px solid var(--encabezado-linea);
+  }
+
+  .con-barra .logo {
+    display: none;
+  }
+
+  .encabezado .abrir {
+    --icono: var(--icono-chico);
+  }
+
+  .encabezado .abrir svg:first-child {
+    display: none;
+  }
+
+  .encabezado .abrir svg + svg {
+    display: block;
+  }
+}
+
+@media (width >= 64em) {
+  [data-barra='expandida'] .con-barra .marca {
+    justify-content: space-between;
+    width: var(--ancho-barra);
+    padding: 0 var(--espacio-3) 0 var(--espacio-5);
+  }
+
+  [data-barra='expandida'] .con-barra .logo {
+    display: flex;
+  }
+
+  .encabezado .abrir {
+    display: none;
+  }
+}
+
+/* El que la contrae es solo de la computadora. */
+@media (width < 64em) {
+  .encabezado .contraer {
+    display: none;
+  }
 }
 
 /*
  * En el celular son dos líneas, y cada una pinta su fondo: la del lugar se esconde detrás de la
  * otra al bajar.
  */
-@media (width < 53.75em) {
+@media (width < 48em) {
   .encabezado {
     display: grid;
-    grid-template: minmax(var(--alto-encabezado), auto) / auto minmax(0, 1fr) auto;
+    grid-template: minmax(var(--alto-encabezado), auto) / minmax(0, 1fr) auto;
     align-items: center;
     background: none;
     box-shadow: none;
@@ -183,44 +222,22 @@ button.lugar:hover {
 
   .marca,
   .iconos,
-  .lugar,
-  .encabezado .abrir {
+  .lugar {
     pointer-events: auto;
   }
 
-  .marca,
-  .con-barra .marca,
-  [data-barra='contraida'] .con-barra .marca {
-    grid-area: 1 / 2;
-    justify-content: flex-start;
-    width: auto;
+  .marca {
+    grid-area: 1 / 1;
     max-width: none;
-    padding: 0 var(--espacio-3);
-    border: 0;
-  }
-
-  .encabezado:not(.con-barra) .marca {
     padding-left: var(--margen);
   }
 
-  [data-barra='contraida'] .con-barra .logo {
-    display: flex;
+  .con-barra .marca {
+    padding-left: var(--espacio-2);
   }
 
-  .encabezado .contraer,
   .encabezado .en-el-menu {
     display: none;
-  }
-
-  .encabezado .abrir {
-    display: grid;
-    grid-area: 1 / 1;
-    margin-left: var(--espacio-2);
-  }
-
-  /* Con la barra abierta queda sombreado, como al pasar el mouse. */
-  .encabezado .abrir[aria-expanded='true'] {
-    background: var(--sombreado);
   }
 
   /* Sus partes van sueltas: el lugar, en la segunda línea. */
@@ -229,7 +246,7 @@ button.lugar:hover {
   }
 
   .iconos {
-    grid-area: 1 / 3;
+    grid-area: 1 / 2;
     gap: var(--espacio-2);
     padding-right: var(--margen);
   }

@@ -118,7 +118,7 @@ test('la franja no tapa el encabezado ni lo que se está escribiendo', async ({ 
           banda.top -
           Math.min(
             caja(document.querySelector('header')!).bottom,
-            window.innerWidth < 860
+            window.innerWidth < 768
               ? caja(document.querySelector('[data-lugar]')!).bottom
               : Infinity,
           ),

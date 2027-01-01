@@ -1,9 +1,9 @@
-/* Avisa que hay pendientes. Solo en el celular: en la computadora se ven los números. */
+/* Avisa que hay pendientes. Solo en el celular: en los otros tamaños se ven los números. */
 .punto {
   display: none;
 }
 
-@media (width < 53.75em) {
+@media (width < 48em) {
   .boton {
     position: relative;
   }

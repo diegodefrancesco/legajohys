@@ -1,6 +1,6 @@
 import { type ColorDeEstado, Estado } from '@/componentes/piezas/estado';
 import { Paginador } from '@/componentes/piezas/paginador';
-import { Tabla } from '@/componentes/piezas/tabla';
+import { FilaDeTabla, Tabla } from '@/componentes/piezas/tabla';
 import { paginaPedida, POR_PAGINA } from '@/lib/paginas';
 import type { Opciones } from '../ejemplos';
 
@@ -31,13 +31,16 @@ export function ContenidoLargo({
           const i = antes + fila;
           const [color, palabra] = ESTADOS[i % ESTADOS.length]!;
           return (
-            <tr key={i}>
-              <td>Medición de ejemplo {i + 1}</td>
-              <td>{String((i % 28) + 1).padStart(2, '0')}/08/2027</td>
-              <td>
-                <Estado color={color}>{palabra}</Estado>
-              </td>
-            </tr>
+            <FilaDeTabla
+              key={i}
+              celdas={[
+                `Medición de ejemplo ${i + 1}`,
+                `${String((i % 28) + 1).padStart(2, '0')}/08/2027`,
+                <Estado key="estado" color={color}>
+                  {palabra}
+                </Estado>,
+              ]}
+            />
           );
         })}
       </Tabla>

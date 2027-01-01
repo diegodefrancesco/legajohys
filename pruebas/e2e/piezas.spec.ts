@@ -185,9 +185,10 @@ test('la muestra dice cuánto vale cada medida', async ({ page, isMobile }) => {
     page
       .getByRole('region', { name: 'Lista de medidas' })
       .getByRole('row')
-      .filter({ has: page.getByRole('cell', { name: medida, exact: true }) })
+      .filter({ has: page.getByRole('cell').getByText(medida, { exact: true }) })
       .getByRole('cell')
-      .nth(1);
+      .nth(1)
+      .locator('div');
   await expect(valor('Alto toque')).toHaveText(isMobile ? '44 píxeles' : '40 píxeles');
   await expect(valor('Espacio 1')).toHaveText(/^\d+ píxeles$/);
 });
@@ -270,9 +271,9 @@ test('toda ventana lleva sombra, y en oscuro, un borde más claro', async ({ pag
 });
 
 test('una tabla que no entra se desliza, y una sombra dice de qué lado sigue', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 700 });
-  await abrir(page, '/muestra/con-barra');
-  const tabla = page.getByRole('region', { name: 'Documentos de ejemplo' });
+  await page.setViewportSize({ width: 768, height: 700 });
+  await abrir(page, '/muestra/piezas');
+  const tabla = page.getByRole('region', { name: 'Mediciones de ejemplo' });
   const sombras = () =>
     tabla.evaluate((una) =>
       ['::before', '::after'].map((lado) => getComputedStyle(una.parentElement!, lado).opacity),
@@ -288,6 +289,6 @@ test('una tabla que no entra se desliza, y una sombra dice de qué lado sigue', 
   await seLeeSinMoverDeCostado(page);
 
   // Si entra completa, no hay ninguna.
-  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.setViewportSize({ width: 1920, height: 700 });
   await expect.poll(sombras).toEqual(['0', '0']);
 });

@@ -8,7 +8,7 @@ import estilos from './marco.module.css';
 type Barra = {
   estado: EstadoDeLaBarra;
   alternar: () => void;
-  /** En el celular, la barra es un panel que se abre y se cierra. */
+  /** En el celular y en la tableta, la barra se abre en un panel. No se recuerda abierto. */
   panelAbierto: boolean;
   abrirPanel: (abrir: boolean) => void;
 };

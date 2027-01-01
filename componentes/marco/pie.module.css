@@ -48,7 +48,7 @@ a.logo:hover {
   display: none;
 }
 
-@media (width < 53.75em) {
+@media (width < 48em) {
   .pie {
     flex-direction: column;
     text-align: center;
@@ -59,7 +59,7 @@ a.logo:hover {
   }
 }
 
-@media (width < 53.75em), (pointer: coarse) {
+@media (width < 48em), (pointer: coarse) {
   a.logo {
     min-width: var(--alto-toque);
     min-height: var(--alto-toque);

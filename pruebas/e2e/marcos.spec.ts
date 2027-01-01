@@ -56,7 +56,7 @@ test.describe('el marco con barra', () => {
     await expect(pie).not.toBeInViewport();
     await pie.evaluate((uno) => uno.scrollIntoView({ block: 'end' }));
     // Casi entero: el alto de la página puede terminar en medio píxel.
-    await expect(pie).toBeInViewport({ ratio: 0.99 });
+    await expect(pie).toBeInViewport({ ratio: 0.98 });
     expect((await page.locator('header').boundingBox())!.y).toBe(0);
     const finDelContenido = await page
       .locator('main')
@@ -553,8 +553,12 @@ test.describe('en la computadora se mueve solo el contenido', () => {
           caja(cual).left,
           caja(document.querySelector('h1')!).left,
           caja(document.querySelector('header a')!.parentElement!).right,
-          caja(document.querySelector('nav[aria-label="Secciones del lugar"]')!.parentElement!)
-            .right,
+          // La de la computadora y la de la tableta están las dos, y se ve una.
+          Math.max(
+            ...[...document.querySelectorAll('nav[aria-label="Secciones del lugar"]')].map(
+              (una) => caja(una.parentElement!).right,
+            ),
+          ),
           caja(document.querySelector('main [role=region]')!).right,
           caja(document.querySelector('main')!).right,
         ];

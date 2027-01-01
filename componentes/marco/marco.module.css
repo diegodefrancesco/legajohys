@@ -37,7 +37,7 @@
 
 /* La línea del lugar, al esconderse, deja su hueco para que el contenido no salte. Lo que va
    debajo sube con ella, y el hueco no frena lo que se toca. */
-@media (width < 53.75em) {
+@media (width < 48em) {
   .techo {
     pointer-events: none;
   }
@@ -52,8 +52,8 @@
   }
 }
 
-/* En la computadora se mueve solo el contenido. Al imprimir no, para que salga todo. */
-@media screen and (width >= 53.75em) {
+/* En la tableta y en la computadora se mueve solo el contenido. Al imprimir no, para que salga todo. */
+@media screen and (width >= 48em) {
   .con-encabezado {
     height: 100dvh;
   }

@@ -5,6 +5,39 @@
   gap: var(--espacio-5);
 }
 
+/* Lo que decide cuántos campos entran es el lugar que tienen, y no la pantalla. */
+.lugar-de-los-campos {
+  container-type: inline-size;
+}
+
+/* De a dos. En algo tan angosto como una ventana, de a uno. */
+.campos {
+  --de-a-dos: calc((100% - var(--espacio-4)) / 2);
+  --minimo: calc((var(--ancho-ventana) - var(--espacio-4)) / 2);
+
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(var(--de-a-dos), var(--minimo))), 1fr)
+  );
+  align-items: start;
+  gap: var(--espacio-4);
+}
+
+@media (width < 48em) {
+  .campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width >= 64em) {
+  @container (width >= 48rem) {
+    .hasta-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
 .fila {
   display: flex;
   flex-wrap: wrap;

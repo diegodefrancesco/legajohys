@@ -17,8 +17,8 @@ type Props = {
 export function Encabezado({ consultora, lugar, iconos = {}, conBarra = false }: Props) {
   return (
     <header className={`${estilos.encabezado} ${conBarra ? estilos['con-barra'] : ''}`}>
-      {conBarra && <BotonDelPanel className={`solo-icono ${estilos.abrir}`} />}
       <div className={estilos.marca}>
+        {conBarra && <BotonDelPanel className={`solo-icono ${estilos.abrir}`} />}
         <Tocable
           destino={{ href: '/' }}
           className={estilos.logo}

@@ -1,17 +1,21 @@
 'use client';
 
 import { type RefObject, useEffect, useRef, useState } from 'react';
+import { useEsCelular } from './es-celular';
 
 /** Lo que hay que moverse para que cuente: un dedo apoyado siempre tiembla un poco. */
 const MINIMO = 8;
 
 /**
- * En el celular, la línea del lugar se esconde al bajar y vuelve al subir. En la computadora la
- * página no se mueve, y por eso no pasa nada. Deja además anotado, para los estilos, cuánto mide
+ * En el celular, la línea del lugar se esconde al bajar y vuelve al subir. En los otros
+ * tamaños la página no se mueve, y por eso no pasa nada. Deja además anotado, para los estilos, cuánto mide
  * esa línea y dónde termina lo que se ve del encabezado.
  */
 export function useLugarEscondido(marco: RefObject<HTMLElement | null>, quieto: boolean): boolean {
+  const celular = useEsCelular();
   const [escondido, setEscondido] = useState(false);
+  // Al girar el aparato puede pasar a otro tamaño, también con la barra abierta.
+  if (escondido && !celular) setEscondido(false);
   const antes = useRef(0);
 
   useEffect(() => {

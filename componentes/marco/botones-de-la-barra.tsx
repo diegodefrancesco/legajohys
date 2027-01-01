@@ -23,7 +23,7 @@ export function BotonParaContraer({ className }: { className: string }) {
   );
 }
 
-/** En el celular: abre la barra, que ahí es un panel. */
+/** En el celular y en la tableta: abre la barra en un panel. Cada uno muestra su dibujo. */
 export function BotonDelPanel({ className }: { className: string }) {
   const { panelAbierto, abrirPanel } = useBarra();
   return (
@@ -36,6 +36,7 @@ export function BotonDelPanel({ className }: { className: string }) {
       onClick={() => abrirPanel(true)}
     >
       <Menu />
+      <PanelLeft />
     </button>
   );
 }

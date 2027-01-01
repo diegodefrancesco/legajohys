@@ -61,35 +61,117 @@
   background: var(--fila-pasar);
 }
 
+/* El nombre de la columna en cada celda es del celular: en los otros tamaños va arriba. */
+.columna {
+  display: none;
+}
+
+.dato {
+  max-width: var(--ancho-texto);
+}
+
 .que-abre {
   cursor: pointer;
 }
 
-.que-abre time {
-  white-space: nowrap;
-}
-
+/* Así, en una tarjeta, el nombre queda a la altura del primer renglón, y no del último. */
 .boton-de-fila {
+  display: flex;
+  align-items: center;
   width: 100%;
   min-height: var(--alto-toque);
   padding: 0;
   border: 0;
   border-radius: var(--redondeado);
   background: none;
-  color: var(--enlace);
+  color: inherit;
   text-align: left;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
 
-.que-abre:hover .boton-de-fila {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+/* En la última celda, y al medio de la fila. */
+.que-abre td:last-child {
+  position: relative;
+  padding-right: calc(var(--espacio-5) + var(--icono-comun) + var(--espacio-3));
 }
 
-/* En el celular, la tabla se desliza antes que apretar los textos en columnas muy finas. */
-@media (width < 53.75em) {
-  .que-abre td + td {
-    min-width: 55vw;
+.flecha {
+  position: absolute;
+  top: 50%;
+  right: var(--espacio-5);
+  color: var(--texto-secundario);
+  translate: 0 -50%;
+}
+
+@media (width >= 48em) {
+  .que-abre time {
+    white-space: nowrap;
+  }
+}
+
+/* En el celular, cada fila es una tarjeta. Un dato que no está no se dibuja. */
+@media (width < 48em) {
+  .marco {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .marco thead,
+  .marco td[data-vacia] > :not(.flecha) {
+    display: none;
+  }
+
+  .marco table,
+  .marco tbody,
+  .marco tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-4);
+  }
+
+  .marco tr {
+    gap: var(--espacio-3);
+    padding: var(--espacio-4) var(--espacio-5);
+    border: 1px solid var(--linea);
+    border-radius: var(--redondeado);
+    background: var(--tarjeta);
+  }
+
+  .marco td {
+    display: grid;
+    /* Un estado no se parte: con la letra muy grande, le saca lugar al nombre. */
+    grid-template-columns: minmax(0, 1fr) minmax(min-content, 2fr);
+    align-items: baseline;
+    gap: var(--espacio-4);
+    padding: 0;
+    border: 0;
+  }
+
+  /* Sin su lugar, pero con la flecha, si es la última. */
+  .marco td[data-vacia] {
+    display: contents;
+  }
+
+  /* La flecha va al medio de la tarjeta, y no de su último dato. */
+  .marco .que-abre {
+    position: relative;
+    padding-right: calc(var(--espacio-5) + var(--icono-comun) + var(--espacio-3));
+  }
+
+  .marco .que-abre td:last-child {
+    position: static;
+    padding-right: 0;
+  }
+
+  .columna {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: var(--letra-chica);
+  }
+
+  .dato {
+    overflow-wrap: anywhere;
   }
 }

@@ -43,22 +43,25 @@
   --ancho-barra-contraida: 3.75rem;
   --ancho-angosto: 40rem;
   --ancho-ventana: 28rem;
+  /* Lo máximo de un renglón de texto: unas 75 letras. En «em», porque depende de su letra. */
+  --ancho-texto: 34em;
   /* Lo que queda libre alrededor del contenido. */
   --margen: var(--espacio-6);
 }
 
 /*
- * La forma del celular empieza por debajo de los 860 píxeles. Va en «em» para que quien agranda
- * la letra pase antes a esa forma. El navegador no deja ponerle nombre: se repite donde se usa.
+ * Las pantallas tienen tres tamaños: celular, por debajo de los 768 píxeles; tableta, hasta los
+ * 1024, y computadora. Van en «em» (48 y 64) para que quien agranda la letra pase antes al de
+ * abajo. El navegador no deja ponerles nombre: se repiten donde se usan, y no hay otros.
  */
-@media (width < 53.75em) {
+@media (width < 48em) {
   :root {
     --margen: var(--espacio-5);
     --alto-encabezado: 3.5rem;
   }
 }
 
-@media (width < 53.75em), (pointer: coarse) {
+@media (width < 48em), (pointer: coarse) {
   :root {
     --alto-toque: 44px;
     --lado-boton-icono: 44px;

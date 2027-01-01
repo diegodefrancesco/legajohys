@@ -1,7 +1,7 @@
 'use client';
 
 import { type SubmitEvent, useRef, useState } from 'react';
-import { Fila, Tarjeta } from '@/componentes/piezas/acomodar';
+import { Campos, Fila, Tarjeta } from '@/componentes/piezas/acomodar';
 import { avisar } from '@/componentes/piezas/avisos';
 import { Boton } from '@/componentes/piezas/boton';
 import { Campo } from '@/componentes/piezas/campo';
@@ -25,19 +25,21 @@ export function FormularioDeEjemplo() {
   return (
     <form onSubmit={guardar} noValidate>
       <Tarjeta>
-        <Campo
-          ref={campo}
-          nombre="Nombre de la empresa"
-          obligatorio
-          value={empresa}
-          error={error}
-          autoComplete="off"
-          onChange={(evento) => {
-            setEmpresa(evento.target.value);
-            if (evento.target.value.trim()) setError(undefined);
-          }}
-        />
-        <Campo nombre="Observaciones" name="observaciones" autoComplete="off" />
+        <Campos>
+          <Campo
+            ref={campo}
+            nombre="Nombre de la empresa"
+            obligatorio
+            value={empresa}
+            error={error}
+            autoComplete="off"
+            onChange={(evento) => {
+              setEmpresa(evento.target.value);
+              if (evento.target.value.trim()) setError(undefined);
+            }}
+          />
+          <Campo nombre="Observaciones" name="observaciones" autoComplete="off" />
+        </Campos>
         <Fila>
           <Boton type="submit" tipo="principal">
             Guardar

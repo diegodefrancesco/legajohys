@@ -6,6 +6,10 @@
   border-radius: var(--redondeado);
 }
 
+.mensaje > div {
+  max-width: var(--ancho-texto);
+}
+
 .error {
   background: var(--vencido-fondo);
   color: var(--vencido-texto);
