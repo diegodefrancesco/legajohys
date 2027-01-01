@@ -1,6 +1,7 @@
 'use client';
 
 import { WifiOff } from 'lucide-react';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useOffline } from 'next/offline';
 import { useEffect, useRef } from 'react';
 import { cancelarCambioDePantalla, terminarCambioDePantalla } from '@/componentes/piezas/enlace';
@@ -19,10 +20,10 @@ export function DibujoDeLaFranja() {
 export function Franja() {
   const sinConexion = useOffline();
   const lugar = useRef<HTMLDivElement>(null);
+  const direccion = `${usePathname()}?${useSearchParams()}`;
 
-  // Si esta franja apareció, el cambio de pantalla ya terminó. Cuando el marco sigue siendo el
-  // mismo, lo avisa `Desplazable`.
-  useEffect(() => terminarCambioDePantalla(), []);
+  // Si cambió la dirección, el cambio de pantalla ya terminó. La franja está en todos los marcos.
+  useEffect(() => terminarCambioDePantalla(), [direccion]);
 
   useEffect(() => {
     if (!sinConexion) return;

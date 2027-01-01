@@ -49,24 +49,31 @@ for (const [caso, { cortar, volver, seNotaSolo }] of Object.entries(CORTES)) {
   });
 }
 
-test('un cambio que ya terminó no se cancela al cortarse la conexión', async ({ page }) => {
-  await abrir(page, '/muestra/con-barra');
-  const paginas = page.getByRole('navigation', { name: 'Páginas de los documentos' });
-  await paginas.getByRole('link', { name: /Siguiente/ }).click();
-  await expect(page).toHaveURL(/pagina=2/);
-  await page.waitForTimeout(500);
-  await page.evaluate(() => {
-    const original = history.replaceState.bind(history);
-    history.replaceState = (...todo) => {
-      document.title = 'Se canceló';
-      original(...todo);
-    };
+for (const [marco, enlace, llega] of [
+  ['con-barra', /^Siguiente/, /pagina=2/],
+  ['sin-barra', 'Con logo', /con=logo$/],
+  ['sin-encabezado', 'Con logo', /con=logo$/],
+] as const) {
+  test(`en ${marco}, un cambio que ya terminó no se cancela al cortarse la conexión`, async ({
+    page,
+  }) => {
+    await abrir(page, `/muestra/${marco}`);
+    await page.getByRole('link', { name: enlace, exact: true }).click();
+    await expect(page).toHaveURL(llega);
+    await page.waitForTimeout(500);
+    await page.evaluate(() => {
+      const original = history.replaceState.bind(history);
+      history.replaceState = (...todo) => {
+        document.title = 'Se canceló';
+        original(...todo);
+      };
+    });
+    await page.context().setOffline(true);
+    await expect(franja(page)).toBeVisible();
+    await page.waitForTimeout(300);
+    await expect(page).not.toHaveTitle('Se canceló');
   });
-  await page.context().setOffline(true);
-  await expect(franja(page)).toBeVisible();
-  await page.waitForTimeout(300);
-  await expect(page).not.toHaveTitle('Se canceló');
-});
+}
 
 test('con wifi pero sin internet, elegir en el menú del celular tampoco borra nada', async ({
   page,

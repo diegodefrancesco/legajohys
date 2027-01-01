@@ -2,7 +2,7 @@
 
 import { usePathname, useSearchParams } from 'next/navigation';
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
-import { seQuedaDondeEstaba, terminarCambioDePantalla } from '@/componentes/piezas/enlace';
+import { seQuedaDondeEstaba } from '@/componentes/piezas/enlace';
 import estilos from './marco.module.css';
 
 // Hasta dónde se había bajado en cada dirección. El navegador lo recuerda solo cuando se mueve la
@@ -28,8 +28,6 @@ export function Desplazable({ children }: { children: ReactNode }) {
   // Al volver, queda donde estaba. Al ir a otra pantalla, arranca arriba, salvo que el enlace
   // diga que no: pasar de página en una lista no es ir a otra pantalla.
   useLayoutEffect(() => {
-    // Entre dos pantallas con el mismo marco, la franja no se vuelve a crear y no lo avisa.
-    terminarCambioDePantalla();
     const seQueda = seQuedaDondeEstaba();
     if (volviendo) lugar.current!.scrollTop = alturas.get(direccion) ?? 0;
     else if (ultima !== undefined && ultima !== direccion && !seQueda) lugar.current!.scrollTop = 0;
