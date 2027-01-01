@@ -158,7 +158,7 @@ Si más adelante cambiás de proveedor de correo, los cambiás desde la misma pa
    - El **nombre de tu consultora** (si trabajás solo, poné tu propio nombre: es el que sale en el encabezado de los PDF).
 
    **Si estás instalando por primera vez y esa pantalla no aparece,** la base que conectaste ya tiene un propietario. Creá una base nueva (Paso 2), cambiá `DATABASE_URL` en tu hosting por la dirección nueva y volvé a publicar. No borres las tablas a mano: la aplicación no las vuelve a crear.
-3. **Hacé público el sitio.** En las cuentas nuevas de Netlify, el sitio nace visible solo para vos: tu equipo y tus clientes verían una página de Netlify, y la tarea diaria del Paso 7 no llegaría. En la página de tu proyecto en Netlify, tocá **Make public**. Si no ves el botón, entrá a **Manage → General → Visitor access → Project visibility → Edit visibility** (en el menú anterior, **Manage** se llama **Project configuration**): **Production visibility** tiene que decir **Public**. Tus datos siguen protegidos: sin un usuario no se puede entrar. Para comprobarlo, abrí la dirección desde el celular con sus datos: tiene que aparecer el ingreso de LegajoHYS. En el plan gratis, Netlify agrega a las páginas públicas un cartelito suyo, que se saca solo con un plan pago.
+3. **Hacé público el sitio.** En las cuentas nuevas de Netlify, el sitio nace visible solo para vos: tu equipo y tus clientes verían una página de Netlify, y la tarea diaria del Paso 7 no llegaría. En la página de tu proyecto en Netlify, tocá **Make public**. Si no ves el botón, entrá a **Manage → General → Visitor access → Project visibility → Edit visibility** (en el menú anterior, **Manage** se llama **Project configuration**): **Production visibility** tiene que decir **Public**. Tus datos siguen protegidos: sin un usuario no se puede entrar. Para comprobarlo, abrí la dirección desde el celular con sus datos: tiene que aparecer el ingreso de LegajoHYS.
 4. Una vez adentro, entrá a **Configuración** y tocá **«Probar conexión»**:
    - Verifica en orden: **(1) Base de datos**, **(2) Almacenamiento S3 desde el servidor** y **(3) Subida directa desde el navegador** (sube y borra un archivo diminuto de prueba).
    - Si los dos primeros dan bien y falla el tercero, te va a mostrar el aviso de CORS junto con el **bloque JSON ya armado con la dirección exacta de tu sitio**, listo para copiar y pegar en tu bucket.
@@ -204,12 +204,13 @@ Hasta que la tarea corra por primera vez, y cada vez que pasen más de 48 horas 
 
 ## Paso 8 — En el celular
 
-No hay que instalar nada: LegajoHYS se usa desde el navegador, con conexión a internet. Cada persona del equipo entra desde su propio celular, con su propio usuario.
+No hay que bajar nada de una tienda. LegajoHYS se usa desde el navegador o, si lo agregás a la pantalla de inicio, en su propia ventana, como una aplicación más. De las dos formas necesita conexión a internet. Cada persona del equipo entra desde su propio celular, con su propio usuario.
 
 1. Abrí en el celular la dirección de tu sitio e ingresá con tu correo y tu contraseña.
-2. Si querés tenerlo a mano, agregá el ícono a la pantalla de inicio. Al abrirlo desde ahí, puede volver a pedirte que ingreses.
-   - **iPhone:** en Safari, tocá **Compartir → Agregar a inicio**.
-   - **Android:** en Chrome, abrí el menú de los tres puntos y tocá **Agregar a la pantalla principal**.
+2. Si querés tenerlo a mano, agregalo a la pantalla de inicio. Desde ese ícono se abre sin la barra del navegador. Tocá tus iniciales, arriba a la derecha, y después **Instalar en el celular**. También podés hacerlo desde el navegador:
+   - **iPhone:** en Safari, tocá **Compartir → Agregar a inicio**. Si te ofrece abrirlo como aplicación web, dejalo activado. La primera vez que lo abras desde el ícono te va a pedir que ingreses de nuevo.
+   - **Android:** en Chrome, abrí el menú de los tres puntos y tocá **Agregar a la pantalla principal**. Si te da a elegir, tocá **Instalar**.
+   - **Los enlaces que te llegan por correo,** en el iPhone, se abren en el navegador y no en la aplicación: ahí también puede pedirte que ingreses.
 3. Ponele bloqueo de pantalla al celular: la sesión queda abierta.
 
 **Si vas a un lugar sin señal,** bajá antes los checklists y la constancia de visita en blanco, e imprimilos: ya traen los datos de la empresa y del lugar. Al volver, subilos completados en PDF, o cargalos en LegajoHYS con el día en que los hiciste.

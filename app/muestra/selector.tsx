@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { mirarLaRaiz } from '@/componentes/marco/modo';
 import { Tarjeta } from '@/componentes/piezas/acomodar';
 import { Enlace } from '@/componentes/piezas/enlace';
 import { Opciones } from '@/componentes/piezas/opciones';
@@ -9,18 +10,11 @@ import { MODO_INICIAL, MODOS, PALETA_INICIAL, PALETAS } from '@/lib/aspecto/pale
 const NOMBRES = {
   verde: 'Verde',
   azul: 'Azul',
-  bordo: 'Bordó',
   violeta: 'Violeta',
   grafito: 'Grafito',
   claro: 'Claro',
   oscuro: 'Oscuro',
 };
-
-function mirarLaRaiz(alCambiar: () => void): () => void {
-  const observador = new MutationObserver(alCambiar);
-  observador.observe(document.documentElement, { attributeFilter: ['data-paleta', 'data-modo'] });
-  return () => observador.disconnect();
-}
 
 /**
  * Los botones para cambiar de paleta y de modo. Van en la raíz de la página, para que valgan

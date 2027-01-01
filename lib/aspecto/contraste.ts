@@ -7,14 +7,19 @@ type Par = { que: keyof typeof MINIMOS; encima: Color; fondo: Color };
 
 /** Qué va encima de qué. Al usar una combinación nueva en una pantalla, se suma acá. */
 export const PARES: readonly Par[] = [
-  ...pares('texto', ['texto', 'enlace'], ['fondo', 'tarjeta', 'suave']),
-  ...pares('texto', ['texto-secundario', 'vencido-texto'], ['fondo', 'tarjeta']),
-  ...pares('texto', ['encabezado-texto'], ['encabezado']),
-  // El contador del encabezado, con los colores al revés.
+  ...pares('texto', ['texto', 'enlace'], ['fondo', 'tarjeta', 'suave', 'pasar', 'fila-pasar']),
+  ...pares(
+    'texto',
+    ['texto-secundario', 'vencido-texto'],
+    ['fondo', 'tarjeta', 'pasar', 'fila-pasar'],
+  ),
+  ...pares('texto', ['texto-secundario'], ['tabla-encabezado']),
+  ...pares('texto', ['encabezado-texto'], ['encabezado', 'encabezado-pasar', 'encabezado-tarjeta']),
+  // Las iniciales del usuario, con los colores al revés.
   ...pares('texto', ['encabezado'], ['encabezado-texto']),
   ...pares('texto', ['blanco'], ['boton', 'boton-pasar', 'rojo', 'rojo-pasar']),
   ...pares('texto', ['tinta'], ['ambar']),
-  ...pares('texto', ['vigente-texto'], ['vigente-fondo']),
+  ...pares('texto', ['vigente-texto'], ['vigente-fondo', 'vigente-pasar']),
   ...pares('texto', ['por-vencer-texto'], ['por-vencer-fondo']),
   ...pares('texto', ['vencido-texto'], ['vencido-fondo']),
   ...pares('texto', ['por-aprobar-texto'], ['por-aprobar-fondo']),
@@ -23,6 +28,9 @@ export const PARES: readonly Par[] = [
   // El recuadro que muestra en qué lugar está el teclado.
   ...pares('borde', ['enlace'], ['fondo', 'tarjeta', 'suave']),
   ...pares('borde', ['encabezado-texto'], ['encabezado']),
+  // El punto de los pendientes: el borde, sobre el encabezado; el fondo, sobre las iniciales.
+  ...pares('borde', ['vencido-texto'], ['encabezado']),
+  ...pares('borde', ['vencido-fondo'], ['encabezado-texto']),
 ];
 
 function pares(que: Par['que'], encimas: Color[], fondos: Color[]): Par[] {

@@ -2,6 +2,20 @@
 :root {
   --familia-titulo: Outfit, system-ui, 'Segoe UI', sans-serif;
   --familia: Inter, system-ui, 'Segoe UI', sans-serif;
+
+  /* En el celular los mide el marco, en «lugar-escondido.ts». Estos valen hasta entonces. */
+  --alto-del-lugar: var(--alto-toque);
+  --fin-del-encabezado: calc(var(--alto-encabezado) + var(--alto-del-lugar));
+
+  /* Lo que separa una ventana de lo que queda atrás. */
+  --borde-de-ventana: var(--linea);
+  --sombra-de-ventana: 0 var(--espacio-2) var(--espacio-6)
+    color-mix(in srgb, var(--tinta) 60%, transparent);
+}
+
+/* En oscuro la sombra casi no se ve: la separa el borde, más claro. */
+:root[data-modo='oscuro']:not(:has([data-siempre-claro])) {
+  --borde-de-ventana: var(--borde-campo);
 }
 
 *,
@@ -98,14 +112,15 @@ input {
   }
 }
 
-/* Lo que se toca y lleva solo un ícono: en el encabezado, y la cruz para cerrar. */
+/* Lo que se toca y lleva solo un ícono: en el encabezado, y la cruz para cerrar. Sobre otro color
+   que el de las tarjetas, quien lo contiene dice con cuál se sombrea. */
 .solo-icono {
   position: relative;
   display: grid;
   flex: none;
   place-items: center;
-  width: var(--alto-toque);
-  height: var(--alto-toque);
+  width: var(--lado-boton-icono);
+  height: var(--lado-boton-icono);
   padding: 0;
   border: 0;
   border-radius: var(--redondeado);
@@ -115,7 +130,7 @@ input {
 }
 
 .solo-icono:hover {
-  box-shadow: inset 0 0 0 1px currentColor;
+  background: var(--sombreado, var(--pasar));
 }
 
 .solo-icono:focus-visible {

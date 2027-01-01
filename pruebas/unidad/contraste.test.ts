@@ -9,7 +9,7 @@ describe('el contraste', () => {
     expect(contraste('#777777', '#FFFFFF')).toBeCloseTo(4.48, 2);
   });
 
-  it('todo se lee, en las cinco paletas y los dos modos', () => {
+  it('todo se lee, en todas las paletas y los dos modos', () => {
     expect(loQueNoSeLee()).toEqual([]);
   });
 

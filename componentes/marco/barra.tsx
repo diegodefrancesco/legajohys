@@ -25,20 +25,19 @@ export function Barra(props: SeccionesDeLaBarra) {
   return (
     <>
       <div className={`${estilos.barra} ${contraida ? estilos.contraida : ''}`}>
-        <div className={estilos.fija}>
-          <Secciones {...props} soloIconos={contraida} />
-        </div>
+        <Secciones {...props} soloIconos={contraida} />
       </div>
 
       <Dialog.Root open={panelAbierto} onOpenChange={(abierto) => abrirPanel(abierto)}>
         <Dialog.Portal>
-          <Velo />
+          <Velo sinElEncabezado />
           <Dialog.Popup className={estilos.panel}>
-            <div className={estilos.cabeza}>
-              <Dialog.Title>Secciones</Dialog.Title>
-              <CruzParaCerrar nombre="Cerrar la barra" />
-            </div>
-            <Secciones {...props} alElegir={() => abrirPanel(false)} />
+            <Dialog.Title className="solo-para-escuchar">Secciones</Dialog.Title>
+            <Secciones
+              {...props}
+              cruz={<CruzParaCerrar nombre="Cerrar la barra" />}
+              alElegir={() => abrirPanel(false)}
+            />
           </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>

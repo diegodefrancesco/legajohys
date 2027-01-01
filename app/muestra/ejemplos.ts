@@ -48,8 +48,18 @@ export function lugarDe(variante: Variante): Lugar {
     nombre: largo
       ? 'Planta Norte, nave principal, depósito de materias primas y oficinas'
       : 'Planta Norte',
+    datosDeLaEmpresa: [
+      { nombre: 'CUIT', valor: '30-00000000-0' },
+      { nombre: 'ART', valor: 'Aseguradora Ejemplo, contrato 000000' },
+      { nombre: 'Teléfono de la ART', valor: '0800 000 0000' },
+    ],
+    datosDelLugar: [
+      { nombre: 'Domicilio', valor: 'Calle Falsa 123, Ciudad Ejemplo (0000)' },
+      { nombre: 'Contacto', valor: 'Marta Ejemplo, 11 0000-0000' },
+    ],
+    editar: {},
+    verEmpresa: {},
     cambiar: {},
-    configurar: {},
   };
 }
 
@@ -58,5 +68,14 @@ export const ICONOS: IconosDelEncabezado = {
   buscar: {},
   agenda: { contador: 12 },
   avisos: { contador: 100 },
-  usuario: {},
+  usuario: {
+    nombre: 'Dana Ficticia',
+    correo: 'dana@ejemplo.com',
+    perfil: {},
+    usuarios: {},
+    configuracion: {},
+    registro: {},
+    modo: {},
+    salir: {},
+  },
 };

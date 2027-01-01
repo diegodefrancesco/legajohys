@@ -7,6 +7,7 @@ import {
   PALETAS,
   PARTES,
   problemasDeAccesibilidad,
+  seLeeSinMoverDeCostado,
 } from './ayudas';
 
 for (const parte of PARTES) {
@@ -82,9 +83,8 @@ test('al cambiar de paleta cambia lo suyo, y nunca los estados, los mensajes ni 
   }
 });
 
-test('con la bordó, el botón de borrar no se confunde con el principal', async ({ page }) => {
+test('el botón de borrar no se confunde con el principal', async ({ page }) => {
   await abrir(page, '/muestra/piezas');
-  await elegir(page, 'Bordó');
   for (const modo of MODOS) {
     await elegir(page, modo);
     const fondo = (nombre: string) =>
@@ -97,6 +97,24 @@ test('con la bordó, el botón de borrar no se confunde con el principal', async
     expect(await problemasDeAccesibilidad(page)).toEqual([]);
     await page.getByRole('button', { name: 'Cancelar' }).click();
   }
+});
+
+test('al escribir en un campo con error, su borde se va y el texto queda', async ({ page }) => {
+  await abrir(page, '/muestra/piezas');
+  const [bien, mal] = ['Nombre del lugar', /CUIT/].map((name) =>
+    page.getByRole('textbox', { name }),
+  );
+  const borde = (campo: typeof mal) =>
+    campo!.evaluate((uno) => {
+      const { borderColor, boxShadow, outlineColor } = getComputedStyle(uno);
+      return [borderColor, boxShadow, outlineColor];
+    });
+  await bien!.focus();
+  const elegido = await borde(bien);
+  expect(await borde(mal)).not.toEqual(elegido);
+  await mal!.focus();
+  expect(await borde(mal)).toEqual(elegido);
+  await expect(page.getByText('Falta el CUIT.')).toBeVisible();
 });
 
 test('mientras trabaja, un botón no se puede tocar dos veces', async ({ page }) => {
@@ -191,4 +209,83 @@ test('las letras son las propias, y ningún pedido sale a otro sitio', async ({ 
     return [...document.fonts].filter((una) => una.status === 'loaded').map((una) => una.family);
   });
   expect(new Set(cargadas)).toEqual(new Set(['Inter', 'Outfit']));
+});
+
+test('al abrir cualquier ventana, lo de atrás se oscurece y se desenfoca', async ({
+  page,
+  isMobile,
+}) => {
+  /** Desde qué altura, con cuánto desenfoque y si llega a verse entero. */
+  const fondo = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('[role=presentation]')]
+        .map((uno) => getComputedStyle(uno, '::before'))
+        .filter(({ content }) => content !== 'none')
+        .map(({ top, backdropFilter, backgroundColor, opacity }) => [
+          top,
+          backdropFilter,
+          /0\.6\)$/.test(backgroundColor),
+          opacity,
+        ]),
+    );
+  for (const [parte, boton, ventana, desde] of [
+    ['piezas', 'Sumar un sector', 'dialog', '0px'],
+    ['estados', 'Borrar un documento', 'alertdialog', '0px'],
+    ['con-barra', /Planta Norte/, 'dialog', '0px'],
+    ...(isMobile ? ([['con-barra', 'Abrir la barra', 'dialog', '100px']] as const) : []),
+  ] as const) {
+    await abrir(page, `/muestra/${parte}`);
+    expect(await fondo(), parte).toEqual([]);
+    await page.getByRole('button', { name: boton }).click();
+    await expect(page.getByRole(ventana)).toBeVisible();
+    await expect.poll(fondo, String(boton)).toEqual([[desde, 'blur(4px)', true, '1']]);
+  }
+});
+
+test('toda ventana lleva sombra, y en oscuro, un borde más claro', async ({ page, isMobile }) => {
+  for (const [parte, boton, ventana] of [
+    ['piezas', 'Sumar un sector', 'dialog'],
+    ['estados', 'Borrar un documento', 'alertdialog'],
+    ...(isMobile ? ([['con-barra', 'Abrir la barra', 'dialog']] as const) : []),
+  ] as const) {
+    await abrir(page, `/muestra/${parte}`);
+    for (const [modo, borde] of [
+      ['Claro', 'rgb(221, 221, 221)'],
+      ['Oscuro', 'rgb(124, 131, 134)'],
+    ] as const) {
+      await elegir(page, modo);
+      await page.getByRole('button', { name: boton }).click();
+      const [sombra, color] = await page.getByRole(ventana).evaluate((una) => {
+        const { boxShadow, borderRightColor } = getComputedStyle(una);
+        return [boxShadow, borderRightColor];
+      });
+      expect(sombra, `${parte}, ${modo}`).toContain('24px');
+      expect(color, `${parte}, ${modo}`).toBe(borde);
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole(ventana)).toBeHidden();
+    }
+  }
+});
+
+test('una tabla que no entra se desliza, y una sombra dice de qué lado sigue', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await abrir(page, '/muestra/con-barra');
+  const tabla = page.getByRole('region', { name: 'Documentos de ejemplo' });
+  const sombras = () =>
+    tabla.evaluate((una) =>
+      ['::before', '::after'].map((lado) => getComputedStyle(una.parentElement!, lado).opacity),
+    );
+  await expect.poll(sombras).toEqual(['0', '1']);
+  await tabla.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => tabla.evaluate((una) => una.scrollLeft)).toBeGreaterThan(0);
+  await tabla.evaluate((una) => una.scrollTo({ left: 20 }));
+  await expect.poll(sombras).toEqual(['1', '1']);
+  await tabla.evaluate((una) => una.scrollTo({ left: una.scrollWidth }));
+  await expect.poll(sombras).toEqual(['1', '0']);
+  await seLeeSinMoverDeCostado(page);
+
+  // Si entra completa, no hay ninguna.
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await expect.poll(sombras).toEqual(['0', '0']);
 });

@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Que Next.js no escriba archivos por su cuenta en la carpeta del proyecto.
   agentRules: false,
+  // Al programar, su botón flotante suma una segunda barra de desplazamiento. Los errores se ven igual.
+  devIndicators: false,
   experimental: {
     agentUpgrade: false,
     // Se entera de los cortes de conexión, sin consultar al servidor mientras todo anda.

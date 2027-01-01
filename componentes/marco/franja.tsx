@@ -20,7 +20,8 @@ export function Franja() {
   const sinConexion = useOffline();
   const lugar = useRef<HTMLDivElement>(null);
 
-  // Cada pantalla trae su franja: si esta apareció, el cambio de pantalla ya terminó.
+  // Si esta franja apareció, el cambio de pantalla ya terminó. Cuando el marco sigue siendo el
+  // mismo, lo avisa `Desplazable`.
   useEffect(() => terminarCambioDePantalla(), []);
 
   useEffect(() => {

@@ -1,6 +1,7 @@
 .barra {
   flex: none;
   width: var(--ancho-barra);
+  overflow-y: auto;
   border-right: 1px solid var(--linea);
   background: var(--tarjeta);
 }
@@ -9,32 +10,25 @@
   width: var(--ancho-barra-contraida);
 }
 
-/* Acompaña al bajar, siempre debajo del encabezado y de la franja. */
-.fija {
-  --arriba: var(--alto-encabezado);
-
-  position: sticky;
-  top: var(--arriba);
-  max-height: calc(100dvh - var(--arriba));
-  overflow-y: auto;
-}
-
-:global(:root:has([role='status'] > [data-franja])) .fija {
-  --arriba: calc(var(--alto-encabezado) + var(--alto-franja));
-}
-
 .lista {
   display: grid;
-  gap: var(--espacio-1);
+  gap: var(--espacio-3);
   margin: 0;
   padding: var(--espacio-3);
   list-style: none;
 }
 
 .vuelta {
-  margin-bottom: var(--espacio-2);
-  padding-bottom: var(--espacio-2);
+  padding-bottom: var(--espacio-3);
   border-bottom: 1px solid var(--linea);
+}
+
+/* La cruz queda a la derecha, también si no hay «Volver». */
+.con-cruz {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
 }
 
 .seccion {
@@ -61,7 +55,7 @@
 }
 
 .seccion:hover {
-  background: var(--fondo);
+  background: var(--pasar);
 }
 
 .seccion[aria-current] {
@@ -81,11 +75,15 @@
 
 .panel {
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: var(--fin-del-encabezado) auto 0 0;
   z-index: 20;
   width: min(var(--ancho-ventana), 100vw - var(--ancho-barra-contraida));
   overflow-y: auto;
+  border-right: 1px solid var(--borde-de-ventana);
   background: var(--tarjeta);
+  box-shadow: var(--sombra-de-ventana);
+  /* La sombra va solo hacia el costado, y no sobre el encabezado. */
+  clip-path: inset(0 calc(0% - var(--espacio-7)) 0 0);
   color: var(--texto);
   transition: translate 0.2s;
 }
@@ -93,17 +91,6 @@
 .panel[data-starting-style],
 .panel[data-ending-style] {
   translate: -100%;
-}
-
-.cabeza {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio-3);
-  min-height: var(--alto-encabezado);
-  padding: var(--espacio-2) var(--espacio-3) var(--espacio-2) var(--espacio-5);
-  background: var(--encabezado);
-  color: var(--encabezado-texto);
 }
 
 @media (width < 53.75em) {

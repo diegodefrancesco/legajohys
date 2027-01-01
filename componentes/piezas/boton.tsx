@@ -3,6 +3,7 @@
 import { LoaderCircle } from 'lucide-react';
 import type { ComponentProps, MouseEvent } from 'react';
 import estilos from './boton.module.css';
+import { Enlace } from './enlace';
 
 export type TipoDeBoton = 'principal' | 'comun' | 'borrar';
 
@@ -13,6 +14,7 @@ type Props = Omit<ComponentProps<'button'>, 'className' | 'style' | 'disabled'> 
   trabajando?: boolean;
 };
 
+/** Lleva su texto y, si hace falta, un ícono antes: `<Boton><Upload />Subir documento</Boton>`. */
 export function Boton({
   tipo = 'comun',
   trabajando = false,
@@ -44,4 +46,11 @@ export function Boton({
       {trabajando && <span className="solo-para-escuchar">, trabajando</span>}
     </button>
   );
+}
+
+type PropsDeEnlace = Omit<ComponentProps<typeof Enlace>, 'className'> & { tipo?: TipoDeBoton };
+
+/** Se ve como un botón, pero lleva a otra pantalla. */
+export function BotonEnlace({ tipo = 'comun', ...resto }: PropsDeEnlace) {
+  return <Enlace {...resto} className={`${estilos.boton} ${estilos[tipo]}`} />;
 }

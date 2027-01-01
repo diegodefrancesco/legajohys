@@ -1,7 +1,8 @@
 'use client';
 
-import { createContext, type ReactNode, useContext, useState } from 'react';
+import { createContext, type ReactNode, useContext, useRef, useState } from 'react';
 import { type EstadoDeLaBarra, recordarBarra } from '@/lib/aspecto/barra-recordada';
+import { useLugarEscondido } from './lugar-escondido';
 import estilos from './marco.module.css';
 
 type Barra = {
@@ -27,6 +28,8 @@ export function MarcoConEstado({
 }) {
   const [estado, setEstado] = useState(ultimo ?? alEntrar);
   const [panelAbierto, abrirPanel] = useState(false);
+  const marco = useRef<HTMLDivElement>(null);
+  const escondido = useLugarEscondido(marco, panelAbierto);
 
   function alternar() {
     ultimo = estado === 'contraida' ? 'expandida' : 'contraida';
@@ -36,7 +39,12 @@ export function MarcoConEstado({
 
   return (
     <Contexto value={{ estado, alternar, panelAbierto, abrirPanel }}>
-      <div className={estilos.marco} data-barra={estado}>
+      <div
+        ref={marco}
+        className={`${estilos.marco} ${estilos['con-encabezado']}`}
+        data-barra={estado}
+        data-lugar-escondido={escondido || undefined}
+      >
         {children}
       </div>
     </Contexto>

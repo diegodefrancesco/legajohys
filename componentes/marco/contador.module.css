@@ -17,9 +17,3 @@
   right: 0;
   line-height: var(--renglon-junto);
 }
-
-/* En el encabezado, con sus dos colores al revés. */
-header .contador {
-  background: var(--encabezado-texto);
-  color: var(--encabezado);
-}

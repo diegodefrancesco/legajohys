@@ -19,7 +19,16 @@
 }
 
 .caja[aria-invalid='true'] {
-  border: 2px solid var(--vencido-texto);
+  border-color: var(--vencido-texto);
+  box-shadow: inset 0 0 0 1px var(--vencido-texto);
+}
+
+/* En el que se escribe. También si tiene un error: el borde se va, y su texto sigue abajo. */
+.campo .caja:focus-within {
+  border-color: var(--enlace);
+  outline: 2px solid var(--enlace);
+  outline-offset: -1px;
+  box-shadow: none;
 }
 
 /* La flecha la ponemos nosotros: cada navegador dibuja otra. */

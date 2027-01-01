@@ -41,7 +41,10 @@ export function ConBarra({ opciones }: { opciones: Opciones }) {
         <ControlesDeUnaParte />
         <Variantes parte="con-barra" />
         <Campo nombre="Un campo para escribir" name="ejemplo" autoComplete="off" />
-        <ContenidoLargo />
+        <ContenidoLargo
+          opciones={opciones}
+          direccion={`/muestra/con-barra?con=${variante}&seccion=${elegida}`}
+        />
       </Pila>
     </MarcoConBarra>
   );

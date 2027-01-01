@@ -1,7 +1,67 @@
 .pie {
-  padding: var(--espacio-5) var(--margen);
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1) var(--espacio-5);
+  padding: var(--espacio-2) var(--margen);
   border-top: 1px solid var(--linea);
   color: var(--texto-secundario);
-  font-size: var(--letra-chica);
-  text-align: center;
+  font-size: var(--letra-minima);
+}
+
+.legajo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  margin-left: auto;
+}
+
+.logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: var(--espacio-1);
+  border-radius: var(--redondeado);
+}
+
+a.logo:hover {
+  background: var(--pasar);
+}
+
+.logo:focus-visible {
+  outline-offset: -1px;
+}
+
+.logo img {
+  width: var(--icono-comun);
+  height: var(--icono-comun);
+}
+
+.claro,
+:global(:root[data-modo='oscuro']:not(:has([data-siempre-claro]))) .oscuro {
+  display: block;
+}
+
+.oscuro,
+:global(:root[data-modo='oscuro']:not(:has([data-siempre-claro]))) .claro {
+  display: none;
+}
+
+@media (width < 53.75em) {
+  .pie {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .legajo {
+    margin: 0;
+  }
+}
+
+@media (width < 53.75em), (pointer: coarse) {
+  a.logo {
+    min-width: var(--alto-toque);
+    min-height: var(--alto-toque);
+  }
 }

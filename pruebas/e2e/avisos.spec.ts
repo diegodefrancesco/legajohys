@@ -16,7 +16,7 @@ test('un aviso sale arriba, al centro y debajo del encabezado, y se va solo', as
   await expect(avisos(page)).toHaveCount(1);
   await expect(avisos(page)).toHaveText('Se guardó');
   await expect(avisos(page).locator('svg').first()).toBeVisible();
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(600);
 
   const encabezado = await bordes(page, 'header');
   const aviso = (await avisos(page).boundingBox())!;
@@ -25,8 +25,12 @@ test('un aviso sale arriba, al centro y debajo del encabezado, y se va solo', as
   const centro = (encabezado.left + encabezado.right) / 2;
   expect(Math.abs(aviso.x + aviso.width / 2 - centro)).toBeLessThan(2);
 
+  // Con el mouse encima, espera.
+  await avisos(page).hover();
+  await page.waitForTimeout(4_000);
+  await expect(avisos(page)).toHaveCount(1);
   await page.mouse.move(0, 700);
-  await expect(avisos(page)).toHaveCount(0, { timeout: 8_000 });
+  await expect(avisos(page)).toHaveCount(0, { timeout: 4_500 });
 });
 
 test('un aviso se cierra a mano', async ({ page }) => {
@@ -44,7 +48,9 @@ test('varios avisos y la franja se ven a la vez, sin taparse ni tapar el encabez
   await page.context().setOffline(true);
   await expect(franja(page)).toBeVisible();
   await expect(avisos(page)).toHaveCount(3);
-  await page.waitForTimeout(400);
+  // Para que no se vayan mientras se mide.
+  await avisos(page).first().hover();
+  await page.waitForTimeout(600);
 
   const cajas = [
     await bordes(page, 'header'),

@@ -10,8 +10,8 @@ import {
 } from '@/lib/aspecto/paletas';
 
 describe('las paletas', () => {
-  it('son cinco, con dos modos', () => {
-    expect(PALETAS).toEqual(['verde', 'azul', 'bordo', 'violeta', 'grafito']);
+  it('son cuatro, con dos modos', () => {
+    expect(PALETAS).toEqual(['verde', 'azul', 'violeta', 'grafito']);
     expect(MODOS).toEqual(['claro', 'oscuro']);
   });
 
@@ -19,7 +19,7 @@ describe('las paletas', () => {
     expect([PALETA_INICIAL, MODO_INICIAL]).toEqual(['verde', 'claro']);
   });
 
-  it('las diez combinaciones tienen los mismos colores, y ninguno falta', () => {
+  it('las ocho combinaciones tienen los mismos colores, y ninguno falta', () => {
     const nombres = Object.keys(coloresDe('verde', 'claro')).sort();
     expect(nombres.length).toBeGreaterThan(20);
     for (const paleta of PALETAS) {
@@ -32,7 +32,17 @@ describe('las paletas', () => {
   });
 
   it('los estados y el rojo son los mismos en todas las paletas', () => {
-    const propios = ['encabezado', 'encabezado-texto', 'boton', 'boton-pasar', 'suave', 'enlace'];
+    const propios = [
+      'encabezado',
+      'encabezado-texto',
+      'encabezado-pasar',
+      'encabezado-linea',
+      'encabezado-tarjeta',
+      'boton',
+      'boton-pasar',
+      'suave',
+      'enlace',
+    ];
     for (const modo of MODOS) {
       const fijos = PALETAS.map((paleta) =>
         Object.entries(coloresDe(paleta, modo)).filter(([nombre]) => !propios.includes(nombre)),

@@ -1,0 +1,81 @@
+.paginador,
+.paginas,
+.numeros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.paginador {
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Alineado con el texto de la tabla, y no con su borde. */
+.paginador small {
+  padding: 0 var(--espacio-5);
+  /* Por el borde de la tabla. */
+  border: 1px solid transparent;
+}
+
+.numeros {
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  min-width: var(--alto-toque);
+  min-height: var(--alto-toque);
+  padding: 0 var(--espacio-3);
+  border-radius: var(--redondeado);
+  color: inherit;
+  text-decoration: none;
+}
+
+.numero:hover {
+  background: var(--pasar);
+}
+
+.numero[aria-current] {
+  background: var(--suave);
+  color: var(--enlace);
+  font-weight: 600;
+}
+
+.corto {
+  display: none;
+}
+
+/* En el celular no entran los números. */
+@media (width < 53.75em) {
+  .numeros {
+    display: none;
+  }
+
+  .corto {
+    display: block;
+  }
+
+  /* Los de ir para atrás en una punta, los de ir para adelante en la otra. */
+  .paginas {
+    width: 100%;
+  }
+
+  .paginas > a {
+    min-width: var(--alto-toque);
+    padding: var(--espacio-2) var(--espacio-3);
+  }
+
+  .paginas > a:not([aria-label]) svg {
+    display: none;
+  }
+
+  .numeros + a {
+    margin-left: auto;
+  }
+}

@@ -1,3 +1,4 @@
+import { Ban, Download, Upload } from 'lucide-react';
 import { MarcoSinBarra } from '@/componentes/marco/sin-barra';
 import { Fila, Pila, Tarjeta } from '@/componentes/piezas/acomodar';
 import { Boton } from '@/componentes/piezas/boton';
@@ -10,7 +11,12 @@ import { Pestanas } from '@/componentes/piezas/pestanas';
 import { Tabla } from '@/componentes/piezas/tabla';
 import { consultoraDe, ICONOS, type Opciones, varianteDe } from '../ejemplos';
 import { ControlesDeUnaParte } from '../selector';
-import { EjemploDeBorrar, EjemploDeTrabajando, EjemploDeVentana } from './ejemplos-que-andan';
+import {
+  EjemploDeBorrar,
+  EjemploDeMenu,
+  EjemploDeTrabajando,
+  EjemploDeVentana,
+} from './ejemplos-que-andan';
 import { Medidas } from './medidas';
 
 export function Piezas({ opciones }: { opciones: Opciones }) {
@@ -26,6 +32,21 @@ export function Piezas({ opciones }: { opciones: Opciones }) {
             <Boton tipo="principal">Subir documento</Boton>
             <Boton>Descargar lista</Boton>
             <Boton tipo="borrar">Anular checklist</Boton>
+          </Fila>
+          <h3>Con un ícono</h3>
+          <Fila>
+            <Boton tipo="principal">
+              <Upload />
+              Subir archivo
+            </Boton>
+            <Boton>
+              <Download />
+              Descargar Excel
+            </Boton>
+            <Boton tipo="borrar">
+              <Ban />
+              Anular visita
+            </Boton>
           </Fila>
           <Fila>
             <EjemploDeTrabajando />
@@ -74,10 +95,11 @@ export function Piezas({ opciones }: { opciones: Opciones }) {
         </Tarjeta>
 
         <Tarjeta>
-          <h2>Ventanas</h2>
+          <h2>Ventanas y menús</h2>
           <Fila>
             <EjemploDeVentana />
             <EjemploDeBorrar />
+            <EjemploDeMenu />
           </Fila>
         </Tarjeta>
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import estilos from './marco.module.css';
-import { PieDeLaConsultora } from './pie';
+import { Pie } from './pie';
 import { Techo } from './techo';
 import type { Consultora } from './tipos';
 
@@ -19,7 +19,7 @@ export function MarcoSinEncabezado({
     <div className={estilos.marco} data-siempre-claro>
       <Techo />
       <main className={`${estilos.contenido} ${estilos.angosto}`}>{children}</main>
-      <PieDeLaConsultora consultora={consultora} />
+      <Pie consultora={consultora} />
     </div>
   );
 }

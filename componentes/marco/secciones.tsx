@@ -10,6 +10,7 @@ import {
   ListTodo,
   type LucideIcon,
 } from 'lucide-react';
+import type { ReactNode } from 'react';
 import estilos from './barra.module.css';
 import { Contador } from './contador';
 import type { DestinoConContador, Seccion, SeccionesDeLaBarra } from './tipos';
@@ -28,16 +29,24 @@ const SECCIONES: { cual: Seccion; nombre: string; Icono: LucideIcon }[] = [
 type Props = SeccionesDeLaBarra & {
   /** Con la barra contraída, el nombre aparece al pasar el mouse. */
   soloIconos?: boolean;
+  /** La que cierra el panel, en el celular. */
+  cruz?: ReactNode;
   alElegir?: () => void;
 };
 
-export function Secciones({ volver, secciones = {}, elegida, soloIconos, alElegir }: Props) {
-  function dibujar(nombre: string, Icono: LucideIcon, destino: DestinoConContador, cual?: Seccion) {
+export function Secciones(props: Props) {
+  const { volver, secciones = {}, elegida, soloIconos, cruz, alElegir } = props;
+  function dibujar(
+    nombre: string,
+    Icono: LucideIcon,
+    destino: DestinoConContador,
+    { cual, aDonde }: { cual?: Seccion; aDonde?: string } = {},
+  ) {
     return (
       <Tocable
         destino={destino}
         className={estilos.seccion}
-        title={soloIconos ? nombre : undefined}
+        title={aDonde ?? (soloIconos ? nombre : undefined)}
         elegida={cual !== undefined && cual === elegida}
         alElegir={alElegir}
       >
@@ -51,12 +60,15 @@ export function Secciones({ volver, secciones = {}, elegida, soloIconos, alElegi
   return (
     <nav aria-label="Secciones del lugar">
       <ul className={estilos.lista}>
-        {volver && (
-          <li className={estilos.vuelta}>{dibujar('Volver a las empresas', ArrowLeft, volver)}</li>
+        {(cruz || volver) && (
+          <li className={`${estilos.vuelta} ${cruz ? estilos['con-cruz'] : ''}`}>
+            {volver && dibujar('Volver', ArrowLeft, volver, { aDonde: 'Volver a las empresas' })}
+            {cruz}
+          </li>
         )}
         {SECCIONES.map(({ cual, nombre, Icono }) => {
           const destino = secciones[cual];
-          return destino && <li key={cual}>{dibujar(nombre, Icono, destino, cual)}</li>;
+          return destino && <li key={cual}>{dibujar(nombre, Icono, destino, { cual })}</li>;
         })}
       </ul>
     </nav>

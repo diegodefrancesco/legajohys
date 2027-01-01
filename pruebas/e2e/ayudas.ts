@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 import { INSTALACIONES } from './instalaciones';
 
-export const PALETAS = ['Verde', 'Azul', 'Bordó', 'Violeta', 'Grafito'];
+export const PALETAS = ['Verde', 'Azul', 'Violeta', 'Grafito'];
 export const MODOS = ['Claro', 'Oscuro'];
 export const PARTES = ['piezas', 'con-barra', 'sin-barra', 'sin-encabezado', 'estados'];
 
@@ -35,9 +35,10 @@ export async function seLeeSinMoverDeCostado(page: Page): Promise<void> {
   expect(sobra, page.url()).toBeLessThanOrEqual(0);
 }
 
-/** Lo que encuentra axe, en una línea por problema. */
-export async function problemasDeAccesibilidad(page: Page): Promise<string[]> {
+/** Lo que encuentra axe en la página, o solo en una parte, en una línea por problema. */
+export async function problemasDeAccesibilidad(page: Page, parte = 'html'): Promise<string[]> {
   const { violations } = await new AxeBuilder({ page })
+    .include(parte)
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
     .analyze();
   return violations.flatMap(({ id, nodes }) =>

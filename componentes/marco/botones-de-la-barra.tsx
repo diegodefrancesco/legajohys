@@ -1,6 +1,6 @@
 'use client';
 
-import { Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Menu, PanelLeft, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useBarra } from './estado-de-la-barra';
 
 /** En la computadora: contrae y expande la barra. */
@@ -8,7 +8,7 @@ export function BotonParaContraer({ className }: { className: string }) {
   const { estado, alternar } = useBarra();
   const expandida = estado === 'expandida';
   const nombre = expandida ? 'Contraer la barra' : 'Expandir la barra';
-  const Icono = expandida ? PanelLeftClose : PanelLeftOpen;
+  const AlPasar = expandida ? PanelLeftClose : PanelLeftOpen;
   return (
     <button
       type="button"
@@ -17,7 +17,8 @@ export function BotonParaContraer({ className }: { className: string }) {
       title={nombre}
       onClick={alternar}
     >
-      <Icono />
+      <PanelLeft />
+      <AlPasar />
     </button>
   );
 }

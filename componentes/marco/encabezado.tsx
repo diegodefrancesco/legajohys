@@ -1,15 +1,10 @@
-import {
-  Bell,
-  CalendarDays,
-  CircleUserRound,
-  type LucideIcon,
-  Search,
-  Settings,
-} from 'lucide-react';
+import { Bell, CalendarDays, type LucideIcon, Search } from 'lucide-react';
 import { BotonDelPanel, BotonParaContraer } from './botones-de-la-barra';
 import { Contador, textoDelContador } from './contador';
 import estilos from './encabezado.module.css';
+import { MenuDelUsuario } from './menu-del-usuario';
 import type { Consultora, DestinoConContador, IconosDelEncabezado, Lugar } from './tipos';
+import { TarjetaDelLugar } from './tarjeta-del-lugar';
 import { Tocable } from './tocable';
 
 type Props = {
@@ -41,26 +36,20 @@ export function Encabezado({ consultora, lugar, iconos = {}, conBarra = false }:
         {conBarra && <BotonParaContraer className={`solo-icono ${estilos.contraer}`} />}
       </div>
 
-      {lugar && (
-        <div className={estilos.lugar}>
-          <Tocable
-            destino={lugar.cambiar}
-            className={estilos.cual}
-            title={`${lugar.empresa}, ${lugar.nombre}`}
-          >
-            <span className={estilos.empresa}>{lugar.empresa}</span>
-            <span className={estilos.obra}>{lugar.nombre}</span>
-            <span className="solo-para-escuchar">Cambiar de empresa o de lugar</span>
-          </Tocable>
-          <Icono de={Settings} nombre="Configuración del lugar" destino={lugar.configurar} />
+      <div className={estilos.resto}>
+        {lugar && <TarjetaDelLugar lugar={lugar} />}
+        <div className={estilos.iconos}>
+          <Icono de={Search} nombre="Buscar" destino={iconos.buscar} />
+          <Icono de={CalendarDays} nombre="Agenda general" destino={iconos.agenda} enElMenu />
+          <Icono de={Bell} nombre="Avisos" destino={iconos.avisos} enElMenu />
+          {iconos.usuario && (
+            <MenuDelUsuario
+              usuario={iconos.usuario}
+              agenda={iconos.agenda}
+              avisos={iconos.avisos}
+            />
+          )}
         </div>
-      )}
-
-      <div className={estilos.iconos}>
-        <Icono de={Search} nombre="Buscar" destino={iconos.buscar} />
-        <Icono de={CalendarDays} nombre="Agenda general" destino={iconos.agenda} />
-        <Icono de={Bell} nombre="Avisos" destino={iconos.avisos} />
-        <Icono de={CircleUserRound} nombre="Tu usuario" destino={iconos.usuario} />
       </div>
     </header>
   );
@@ -70,17 +59,20 @@ function Icono({
   de: Dibujo,
   nombre,
   destino,
+  enElMenu = false,
 }: {
   de: LucideIcon;
   nombre: string;
   destino?: DestinoConContador;
+  /** En el celular no va acá, sino en el menú del usuario. */
+  enElMenu?: boolean;
 }) {
   if (!destino) return null;
   const cuantos = textoDelContador(destino.contador);
   return (
     <Tocable
       destino={destino}
-      className="solo-icono"
+      className={`solo-icono ${enElMenu ? estilos['en-el-menu'] : ''}`}
       nombre={cuantos ? `${nombre}: ${cuantos}` : nombre}
       title={nombre}
     >

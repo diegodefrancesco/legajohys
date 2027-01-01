@@ -1,0 +1,54 @@
+.lugar {
+  z-index: 20;
+}
+
+.menu {
+  width: max-content;
+  min-width: var(--ancho-logo);
+  max-width: min(var(--ancho-barra), 100vw - var(--espacio-6));
+  padding: var(--espacio-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--redondeado);
+  background: var(--tarjeta);
+  box-shadow: 0 2px 3px var(--sombra);
+  color: var(--texto);
+}
+
+.menu:focus-visible {
+  outline: 0;
+}
+
+.linea {
+  height: 1px;
+  margin: var(--espacio-3) 0;
+  background: var(--linea);
+}
+
+.entrada {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+  min-height: var(--alto-toque);
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 0;
+  border-radius: var(--redondeado);
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.final {
+  margin-left: auto;
+}
+
+.entrada[data-highlighted],
+.entrada:hover {
+  background: var(--pasar);
+}
+
+.entrada:focus-visible {
+  outline-offset: -3px;
+}

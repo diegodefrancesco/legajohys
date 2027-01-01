@@ -18,7 +18,7 @@ export function avisar(texto: string): void {
 /** Guarda los avisos mientras se cambia de pantalla. Va una sola vez, alrededor de todo. */
 export function ProveedorDeAvisos({ children }: { children: ReactNode }) {
   return (
-    <Toast.Provider toastManager={avisos} timeout={5_000} limit={3}>
+    <Toast.Provider toastManager={avisos} timeout={3_000} limit={3}>
       {children}
     </Toast.Provider>
   );

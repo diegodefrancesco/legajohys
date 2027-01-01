@@ -1,5 +1,6 @@
 'use client';
 
+import { Archive, ChevronDown, Pencil } from 'lucide-react';
 import { type SubmitEvent, useState } from 'react';
 import { ErrorAlCargar } from '@/componentes/estados/error';
 import { Fila, Pila } from '@/componentes/piezas/acomodar';
@@ -7,6 +8,7 @@ import { avisar } from '@/componentes/piezas/avisos';
 import { Boton } from '@/componentes/piezas/boton';
 import { Campo } from '@/componentes/piezas/campo';
 import { Confirmar } from '@/componentes/piezas/confirmar';
+import { EntradaDeMenu, LineaDeMenu, Menu } from '@/componentes/piezas/menu';
 import { Ventana } from '@/componentes/piezas/ventana';
 
 export function EjemploDeAviso() {
@@ -51,6 +53,27 @@ export function EjemploDeVentana() {
         </Pila>
       </form>
     </Ventana>
+  );
+}
+
+export function EjemploDeMenu() {
+  return (
+    <Menu
+      boton={
+        <Boton>
+          <ChevronDown />
+          Más acciones
+        </Boton>
+      }
+    >
+      <EntradaDeMenu nombre="Cambiar el nombre" Icono={Pencil} destino={{}} />
+      <LineaDeMenu />
+      <EntradaDeMenu
+        nombre="Archivar"
+        Icono={Archive}
+        destino={{ alTocar: () => avisar('Se archivó') }}
+      />
+    </Menu>
   );
 }
 

@@ -8,6 +8,15 @@ import estilos from './enlace.module.css';
 // Si hay un cambio de pantalla en camino. Vale para toda la página, y no para cada enlace,
 // porque el que se tocó puede no estar más: el menú del celular se cierra al elegir.
 let enCamino = false;
+// Si el último enlace que se tocó deja la pantalla a la altura en la que estaba.
+let seQueda = false;
+
+/** Si el cambio que acaba de terminar no tiene que ir arriba. Vale una sola vez. */
+export function seQuedaDondeEstaba(): boolean {
+  const respuesta = seQueda;
+  seQueda = false;
+  return respuesta;
+}
 
 /** Un cambio de pantalla terminó: ya no hay nada que cancelar. */
 export function terminarCambioDePantalla(): void {
@@ -21,6 +30,7 @@ export function terminarCambioDePantalla(): void {
 export function cancelarCambioDePantalla(): void {
   if (!enCamino) return;
   enCamino = false;
+  seQueda = false;
   // Para Next.js, esto es ir a la dirección en la que ya se está: descarta lo pendiente, no
   // consulta al servidor y no toca lo que hay en la pantalla.
   window.history.replaceState(null, '', window.location.href);
@@ -28,6 +38,8 @@ export function cancelarCambioDePantalla(): void {
 
 type Props = Omit<ComponentProps<typeof Link>, 'style' | 'prefetch' | 'onNavigate'> & {
   href: string;
+  /** Con `false`, la pantalla queda a la altura en la que estaba. */
+  scroll?: boolean;
 };
 
 /**
@@ -44,7 +56,10 @@ export function Enlace({ className = estilos.enlace, ...resto }: Props) {
       prefetch={false}
       onNavigate={(evento) => {
         if (sinConexion) evento.preventDefault();
-        else enCamino = true;
+        else {
+          enCamino = true;
+          seQueda = resto.scroll === false;
+        }
       }}
     />
   );

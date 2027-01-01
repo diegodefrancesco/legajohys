@@ -3,10 +3,11 @@ import type { ReactNode } from 'react';
 import { COOKIE_DE_LA_BARRA, leerBarra } from '@/lib/aspecto/barra-recordada';
 import { VERSION } from '@/lib/version';
 import { Barra } from './barra';
+import { Desplazable } from './desplazable';
 import { Encabezado } from './encabezado';
 import { MarcoConEstado } from './estado-de-la-barra';
 import estilos from './marco.module.css';
-import { PieConVersion } from './pie';
+import { Pie } from './pie';
 import { Techo } from './techo';
 import type { Consultora, IconosDelEncabezado, Lugar, SeccionesDeLaBarra } from './tipos';
 
@@ -29,10 +30,10 @@ export async function MarcoConBarra({ consultora, lugar, iconos, barra, children
       </Techo>
       <div className={estilos.cuerpo}>
         <Barra {...barra} />
-        <div className={estilos.columna}>
+        <Desplazable>
           <main className={estilos.contenido}>{children}</main>
-          <PieConVersion version={VERSION} />
-        </div>
+          <Pie consultora={consultora} version={VERSION} />
+        </Desplazable>
       </div>
     </MarcoConEstado>
   );

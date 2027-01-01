@@ -1,14 +1,29 @@
+/* Lo de atrás se oscurece y se desenfoca. Lo pinta por dentro: así el velo cubre todo, y cierra al
+   tocarlo, aunque deje a la vista el encabezado. */
 .velo {
+  --desde-arriba: 0;
+
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: var(--tinta);
-  opacity: 0.6;
+}
+
+.sin-el-encabezado {
+  --desde-arriba: var(--fin-del-encabezado);
+}
+
+.velo::before {
+  content: '';
+  position: absolute;
+  inset: var(--desde-arriba) 0 0;
+  background: color-mix(in srgb, var(--tinta) 60%, transparent);
+  -webkit-backdrop-filter: blur(var(--espacio-2));
+  backdrop-filter: blur(var(--espacio-2));
   transition: opacity 0.2s;
 }
 
-.velo[data-starting-style],
-.velo[data-ending-style] {
+.velo[data-starting-style]::before,
+.velo[data-ending-style]::before {
   opacity: 0;
 }
 
@@ -29,9 +44,10 @@
   width: 100%;
   max-width: var(--ancho-ventana);
   padding: var(--espacio-6);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--borde-de-ventana);
   border-radius: var(--redondeado);
   background: var(--tarjeta);
+  box-shadow: var(--sombra-de-ventana);
   color: var(--texto);
 }
 

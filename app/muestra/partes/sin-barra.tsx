@@ -14,7 +14,10 @@ export function SinBarra({ opciones }: { opciones: Opciones }) {
         <ControlesDeUnaParte />
         <Variantes parte="sin-barra" />
         <Campo nombre="Un campo para escribir" name="ejemplo" autoComplete="off" />
-        <ContenidoLargo />
+        <ContenidoLargo
+          opciones={opciones}
+          direccion={`/muestra/sin-barra?con=${varianteDe(opciones)}`}
+        />
       </Pila>
     </MarcoSinBarra>
   );

@@ -2,6 +2,7 @@
 
 import { TriangleAlert } from 'lucide-react';
 import { Boton } from '@/componentes/piezas/boton';
+import { Enlace } from '@/componentes/piezas/enlace';
 import estilos from './estados.module.css';
 
 /** Algo falló. Nunca dice el motivo técnico: no le sirve a quien lo lee, y puede llevar datos. */
@@ -10,7 +11,10 @@ export function ErrorAlCargar({
   pantallaEntera = false,
 }: {
   alReintentar: () => void;
-  /** Si es lo único que hay en la pantalla, su texto es el título. */
+  /**
+   * Si es lo único que hay en la pantalla: su texto es el título, y lleva cómo salir. Sin la
+   * barra del navegador no habría otra forma.
+   */
   pantallaEntera?: boolean;
 }) {
   const Titulo = pantallaEntera ? 'h1' : 'h2';
@@ -22,6 +26,7 @@ export function ErrorAlCargar({
       <Boton tipo="principal" onClick={alReintentar}>
         Reintentar
       </Boton>
+      {pantallaEntera && <Enlace href="/">Volver al inicio</Enlace>}
     </section>
   );
 }

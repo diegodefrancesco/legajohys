@@ -29,14 +29,18 @@
   --icono-comun: 1.25rem;
   --icono-grande: 2rem;
 
-  --redondeado: 4px;
+  --redondeado: 8px;
   /* Lo mínimo que mide todo lo que se toca. */
   --alto-toque: 40px;
-  --alto-encabezado: 3.75rem;
+  /* Los botones que son solo un ícono, y el del usuario. */
+  --lado-boton-icono: 36px;
+  --alto-encabezado: 4rem;
   --alto-franja: 2.5rem;
-  --ancho-barra: 14.25rem;
+  /* Lo máximo del logo de la consultora: se achica hasta entrar en los dos. */
+  --alto-logo: 2.5rem;
+  --ancho-logo: 12.5rem;
+  --ancho-barra: 20rem;
   --ancho-barra-contraida: 3.75rem;
-  --ancho-contenido: 80rem;
   --ancho-angosto: 40rem;
   --ancho-ventana: 28rem;
   /* Lo que queda libre alrededor del contenido. */
@@ -50,11 +54,13 @@
 @media (width < 53.75em) {
   :root {
     --margen: var(--espacio-5);
+    --alto-encabezado: 3.5rem;
   }
 }
 
 @media (width < 53.75em), (pointer: coarse) {
   :root {
     --alto-toque: 44px;
+    --lado-boton-icono: 44px;
   }
 }

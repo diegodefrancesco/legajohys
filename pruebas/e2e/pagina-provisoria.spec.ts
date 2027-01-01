@@ -102,6 +102,20 @@ test('la pestaña y la pantalla de inicio tienen el ícono y el nombre', async (
   );
 });
 
+test('desde la pantalla de inicio se abre en su propia ventana', async ({ page, request }) => {
+  await abrir(page, 'alDia');
+  const { href } = await page
+    .locator('link[rel=manifest]')
+    .evaluate((enlace: HTMLLinkElement) => ({ href: enlace.href }));
+  expect(await (await request.get(href)).json()).toMatchObject({
+    display: 'standalone',
+    start_url: '/',
+    scope: '/',
+  });
+  // El celular deja libres sus bordes, porque la página no pide ocuparlos.
+  await expect(page.locator('meta[name=viewport]')).not.toHaveAttribute('content', /viewport-fit/);
+});
+
 test('no queda nada instalado para usar sin señal', async ({ page }) => {
   await abrir(page, 'alDia');
   const instalado = await page.evaluate(async () => [

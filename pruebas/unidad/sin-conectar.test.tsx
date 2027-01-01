@@ -4,7 +4,7 @@ import { Encabezado } from '@/componentes/marco/encabezado';
 import { Secciones } from '@/componentes/marco/secciones';
 
 const consultora = { nombre: 'Consultora Ejemplo' };
-const ICONOS = ['Buscar', 'Agenda general', 'Avisos', 'Tu usuario'];
+const ICONOS = ['Buscar', 'Agenda general', 'Avisos', 'Tu usuario, DF'];
 
 function nombres(html: string): string[] {
   return [...html.matchAll(/<(?:button|a)[^>]*aria-label="([^"]*)"/g)].map(([, uno = '']) => uno);
@@ -18,7 +18,7 @@ describe('lo que todavía no está conectado', () => {
 
   it('un ícono aparece solo cuando recibe a dónde va, y siempre en su orden', () => {
     const todos = {
-      usuario: {},
+      usuario: { nombre: 'Dana Ficticia', correo: 'dana@ejemplo.com' },
       avisos: { contador: 100 },
       buscar: {},
       agenda: { href: '/agenda' },
@@ -32,15 +32,16 @@ describe('lo que todavía no está conectado', () => {
     expect(nombres(uno).slice(1)).toEqual(['Agenda general']);
   });
 
-  it('el engranaje aparece solo si está conectado', () => {
-    const lugar = { empresa: 'Empresa Ejemplo SA', nombre: 'Planta Norte', cambiar: {} };
+  it('el lugar se puede tocar solo si tiene algo que mostrar', () => {
+    const lugar = { empresa: 'Empresa Ejemplo SA', nombre: 'Planta Norte' };
     const sin = renderToStaticMarkup(<Encabezado consultora={consultora} lugar={lugar} />);
     expect(sin).toContain('Planta Norte');
-    expect(sin).not.toContain('Configuración del lugar');
+    expect(nombres(sin)).toHaveLength(1);
     const con = renderToStaticMarkup(
-      <Encabezado consultora={consultora} lugar={{ ...lugar, configurar: {} }} />,
+      <Encabezado consultora={consultora} lugar={{ ...lugar, cambiar: {} }} />,
     );
-    expect(nombres(con)).toContain('Configuración del lugar');
+    expect(sin).not.toContain('<button');
+    expect(con).toContain('<button');
   });
 
   it('una sección aparece solo cuando recibe a dónde va', () => {

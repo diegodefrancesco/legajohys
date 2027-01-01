@@ -8,8 +8,10 @@ export function Techo({ children }: { children?: ReactNode }) {
   return (
     <div className={estilos.techo}>
       {children}
-      <Franja />
-      <LugarDeLosAvisos />
+      <div className={estilos.debajo}>
+        <Franja />
+        <LugarDeLosAvisos />
+      </div>
     </div>
   );
 }

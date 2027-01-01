@@ -49,6 +49,25 @@ for (const [caso, { cortar, volver, seNotaSolo }] of Object.entries(CORTES)) {
   });
 }
 
+test('un cambio que ya terminó no se cancela al cortarse la conexión', async ({ page }) => {
+  await abrir(page, '/muestra/con-barra');
+  const paginas = page.getByRole('navigation', { name: 'Páginas de los documentos' });
+  await paginas.getByRole('link', { name: /Siguiente/ }).click();
+  await expect(page).toHaveURL(/pagina=2/);
+  await page.waitForTimeout(500);
+  await page.evaluate(() => {
+    const original = history.replaceState.bind(history);
+    history.replaceState = (...todo) => {
+      document.title = 'Se canceló';
+      original(...todo);
+    };
+  });
+  await page.context().setOffline(true);
+  await expect(franja(page)).toBeVisible();
+  await page.waitForTimeout(300);
+  await expect(page).not.toHaveTitle('Se canceló');
+});
+
 test('con wifi pero sin internet, elegir en el menú del celular tampoco borra nada', async ({
   page,
   isMobile,
@@ -75,7 +94,10 @@ test('la franja no tapa el encabezado ni lo que se está escribiendo', async ({ 
   // El campo queda justo debajo del encabezado, donde va a aparecer la franja.
   await campo.evaluate((uno) => {
     const techo = document.querySelector('header')!.getBoundingClientRect().bottom;
-    window.scrollBy(0, uno.getBoundingClientRect().top - techo - 2);
+    const cuanto = uno.getBoundingClientRect().top - techo - 2;
+    // En el celular se mueve la página, y en la computadora, solo el contenido.
+    window.scrollBy(0, cuanto);
+    if (window.scrollY === 0) document.querySelector('main')!.parentElement!.scrollBy(0, cuanto);
   });
   await page.context().setOffline(true);
   await expect(franja(page)).toBeVisible();
@@ -84,12 +106,22 @@ test('la franja no tapa el encabezado ni lo que se está escribiendo', async ({ 
       const caja = (donde: Element) => donde.getBoundingClientRect();
       const banda = caja(document.querySelector('[role=status] > [data-franja]')!);
       return {
-        debajoDelEncabezado: banda.top - caja(document.querySelector('header')!).bottom,
+        // En el celular, la línea del lugar puede estar escondida: termina donde termina ella.
+        debajoDelEncabezado:
+          banda.top -
+          Math.min(
+            caja(document.querySelector('header')!).bottom,
+            window.innerWidth < 860
+              ? caja(document.querySelector('[data-lugar]')!).bottom
+              : Infinity,
+          ),
         lugarHastaElCampo: caja(document.activeElement!).top - banda.bottom,
       };
     });
   await expect.poll(async () => (await medidas()).lugarHastaElCampo).toBeGreaterThanOrEqual(0);
-  expect((await medidas()).debajoDelEncabezado).toBeGreaterThanOrEqual(-0.5);
+  await expect
+    .poll(async () => Math.abs((await medidas()).debajoDelEncabezado))
+    .toBeLessThanOrEqual(0.5);
 });
 
 test('mientras hay conexión, no se consulta nada al servidor', async ({ page }) => {

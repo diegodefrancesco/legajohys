@@ -22,7 +22,10 @@ test('en el teléfono, todo lo que se toca mide 44 píxeles como mínimo', async
           .filter(({ caja }) => caja.width < 43.9 || caja.height < 43.9)
           .map(({ uno, caja }) => `${uno.outerHTML.slice(0, 90)}: ${caja.width}x${caja.height}`),
       );
-  for (const ruta of RUTAS) {
+  const conLogoAngosto = ['con-barra', 'sin-barra'].map(
+    (marco) => `/muestra/${marco}?con=logo-alto`,
+  );
+  for (const ruta of [...conLogoAngosto, ...RUTAS]) {
     await abrir(page, ruta);
     expect(await chicos(), ruta).toEqual([]);
   }
@@ -69,7 +72,8 @@ test('con el teclado se llega a todo, y siempre se ve en qué lugar se está', a
         return {
           orden: uno.dataset.orden ?? uno.outerHTML.slice(0, 90),
           seVe: outlineStyle !== 'none' && Number.parseFloat(outlineWidth) >= 2,
-          tapado: !uno.closest('header, nav') && caja.bottom <= techo,
+          tapado:
+            !uno.closest('header, nav[aria-label="Secciones del lugar"]') && caja.bottom <= techo,
           afuera: caja.bottom <= 0 || caja.top >= window.innerHeight,
         };
       });
@@ -106,19 +110,21 @@ test('a 320 píxeles, y con la letra al doble, no hay que mover la pantalla de c
   }
 });
 
-async function losIconosSeVen(page: Page): Promise<void> {
-  for (const nombre of [/^Buscar/, /^Agenda general/, /^Avisos/, /^Tu usuario/]) {
+async function losIconosSeVen(page: Page, isMobile: boolean): Promise<void> {
+  // En el celular, los otros dos están en el menú del usuario.
+  const deLaComputadora = isMobile ? [] : [/^Agenda general/, /^Avisos/];
+  for (const nombre of [/^Buscar/, ...deLaComputadora, /^Tu usuario/]) {
     await expect(page.locator('header').getByRole('button', { name: nombre })).toBeInViewport({
       ratio: 1,
     });
   }
 }
 
-test('un nombre muy largo se corta, sin empujar lo demás', async ({ page }) => {
+test('un nombre muy largo se corta, sin empujar lo demás', async ({ page, isMobile }) => {
   await abrir(page, '/muestra/con-barra?con=nombres-largos');
-  await losIconosSeVen(page);
-  const engranaje = page.getByRole('button', { name: 'Configuración del lugar' });
-  await expect(engranaje).toBeInViewport({ ratio: 1 });
+  await losIconosSeVen(page, isMobile);
+  const tarjeta = page.locator('header').getByRole('button', { name: /Planta Norte/ });
+  await expect(tarjeta).toBeInViewport({ ratio: 1 });
   const cortado = await page
     .locator('header')
     .getByText(/^Consultora Ejemplo de/)
@@ -135,7 +141,7 @@ for (const [logo, proporcion] of [
   ['logo-ancho', 12],
   ['logo-alto', 1 / 6],
 ] as const) {
-  test(`el ${logo} entra completo y sin deformarse`, async ({ page }) => {
+  test(`el ${logo} entra completo y sin deformarse`, async ({ page, isMobile }) => {
     for (const marco of ['con-barra', 'sin-barra']) {
       await abrir(page, `/muestra/${marco}?con=${logo}`);
       const imagen = page.locator('header img');
@@ -144,7 +150,9 @@ for (const [logo, proporcion] of [
       expect(caja.width / caja.height / proporcion).toBeCloseTo(1, 1);
       const alto = (await page.locator('header').boundingBox())!.height;
       expect(caja.height).toBeLessThan(alto);
-      await losIconosSeVen(page);
+      expect(caja.height).toBeLessThanOrEqual(40);
+      expect(caja.width).toBeLessThanOrEqual(200);
+      await losIconosSeVen(page, isMobile);
     }
   });
 }

@@ -55,9 +55,16 @@ export function CuadroDeVentana({
   );
 }
 
-/** Lo que oscurece la pantalla que queda atrás. */
-export function Velo() {
-  return <Dialog.Backdrop className={estilos.velo} />;
+/**
+ * Oscurece y desenfoca la pantalla que queda atrás. Con `sinElEncabezado`, a ese no lo cambia,
+ * pero tocarlo cierra igual.
+ */
+export function Velo({ sinElEncabezado = false }: { sinElEncabezado?: boolean }) {
+  return (
+    <Dialog.Backdrop
+      className={`${estilos.velo} ${sinElEncabezado ? estilos['sin-el-encabezado'] : ''}`}
+    />
+  );
 }
 
 export function CruzParaCerrar({ nombre }: { nombre: string }) {

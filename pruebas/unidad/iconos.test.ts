@@ -18,12 +18,14 @@ describe('los íconos', () => {
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([lado, lado]);
   });
 
-  it('se llama LegajoHYS y se abre en el navegador de siempre', () => {
+  it('se llama LegajoHYS y se abre en su propia ventana, desde el inicio', () => {
     const datos = manifest();
     expect(datos).toMatchObject({
       name: 'LegajoHYS',
       short_name: 'LegajoHYS',
-      display: 'browser',
+      display: 'standalone',
+      start_url: '/',
+      scope: '/',
     });
     for (const { src } of datos.icons!) expect(leer(`public${src}`).length).toBeGreaterThan(0);
   });
