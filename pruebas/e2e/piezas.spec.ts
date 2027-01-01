@@ -149,7 +149,9 @@ test('las pestañas se cambian tocando y con las flechas', async ({ page }) => {
   await expect(fijos!).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('region', { name: 'Lugares fijos' })).toBeVisible();
   await puntuales!.click();
-  await expect(page.getByRole('tabpanel')).toHaveText('Todavía no hay lugares puntuales.');
+  await expect(page.getByRole('tabpanel', { name: 'Puntuales' })).toHaveText(
+    'Todavía no hay lugares puntuales.',
+  );
   await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('region', { name: 'Lugares fijos' })).toBeVisible();
