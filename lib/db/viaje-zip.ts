@@ -11,6 +11,40 @@ export type Viaje =
 export const viajeEnElZip: Record<string, Viaje> = {
   // Nombra a todos los clientes y lleva las IP: en el de una empresa no va.
   actividad: { viaja: 'general' },
+  configuracion: { viaja: 'general' },
+  usuarios: { viaja: 'general' },
+  claves: {
+    viaja: 'no-viaja',
+    motivo: 'Son las contraseñas: un secreto. En una instalación nueva, cada uno elige otra.',
+  },
+  sesiones: {
+    viaja: 'no-viaja',
+    motivo: 'Una sesión abierta no sirve en otra instalación.',
+  },
+  enlaces: {
+    viaja: 'no-viaja',
+    motivo: 'Sirven para cambiar una contraseña, y duran una hora.',
+  },
+  frenos: {
+    viaja: 'no-viaja',
+    motivo: 'Cuenta los errores de cada conexión, y dura una hora.',
+  },
+  intentos: {
+    viaja: 'no-viaja',
+    motivo: 'Cuenta los errores de la última hora.',
+  },
+  lineas_de_intentos: {
+    viaja: 'no-viaja',
+    motivo: 'Dice a qué línea del registro se suma cada intento, y dura un día.',
+  },
+  emergencias_usadas: {
+    viaja: 'no-viaja',
+    motivo: 'Son claves ya usadas de este hosting: un secreto.',
+  },
+  correos_de_prueba: {
+    viaja: 'no-viaja',
+    motivo: 'Se llena solo en una instalación de prueba.',
+  },
   'drizzle.__drizzle_migrations': {
     viaja: 'no-viaja',
     motivo: 'Dice qué cambios de la base ya se aplicaron, y cada instalación arma la suya.',

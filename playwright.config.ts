@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import { INSTALACIONES } from './pruebas/e2e/instalaciones';
+import { ADENTRO } from './pruebas/e2e/sesiones';
 
 export default defineConfig({
   testDir: './pruebas/e2e',
@@ -7,7 +8,8 @@ export default defineConfig({
   // De a tres archivos: de a uno, tardarían demasiado para el control de cada Pull Request.
   workers: 3,
   reporter: 'list',
-  use: { trace: 'retain-on-failure' },
+  // Todas empiezan con Marta adentro, que es propietaria. Las del ingreso lo sacan.
+  use: { trace: 'retain-on-failure', storageState: ADENTRO.marta },
   projects: [
     { name: 'telefono', use: { ...devices['Pixel 7'] } },
     { name: 'escritorio', use: { ...devices['Desktop Chrome'] } },

@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
     {
       source: '/(.*)',
       headers: [
+        // Que el navegador entre siempre por https, durante un año. Sin los subdominios: pueden ser
+        // de otra cosa, y quien instala no siempre los maneja.
+        { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
         // Que el navegador no adivine de qué tipo es un archivo.
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         // Que a otro sitio no se le diga de qué pantalla se viene.

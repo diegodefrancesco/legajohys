@@ -2,13 +2,25 @@ import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import type { Client } from 'pg';
-import { onTestFinished } from 'vitest';
+import { onTestFinished, vi } from 'vitest';
+import { ingresoFicticio } from '@/datos-ficticios/ingreso';
 import { DIRECCION_DE_LA_COMPUTADORA } from '@/lib/computadora';
 import { actualizarLaBase } from '@/lib/db/actualizar';
 import type { Base } from '@/lib/db/base';
 import { conectar, crearPool } from '@/lib/db/conexion';
+import { actividad } from '@/lib/db/tablas';
+import { nuevoId } from '@/lib/id';
 
 export const SERVIDOR = process.env.SERVIDOR_DE_PRUEBAS ?? DIRECCION_DE_LA_COMPUTADORA;
+
+/** Lo que necesita una instalación de prueba, además de su base. */
+export const ENTORNO_DE_PRUEBA = {
+  INSTALACION_DE_PRUEBA: 'si',
+  CLAVE_DE_LOS_FICTICIOS: 'faro tortuga mandarina',
+  BETTER_AUTH_SECRET: 'clave-de-las-pruebas-para-las-sesiones',
+  BETTER_AUTH_URL: 'https://legajo.ejemplo.com',
+  CRON_SECRET: 'clave-de-las-pruebas-para-la-tarea-diaria',
+};
 
 /** La carpeta de uno de los juegos de cambios que existen solo para las pruebas. */
 export function cambiosDeEjemplo(nombre: string): string {
@@ -52,4 +64,37 @@ export async function instalacionAlDia(): Promise<{
   const pool = crearPool(direccion);
   onTestFinished(() => pool.end());
   return { direccion, cliente, base: drizzle(pool) };
+}
+
+export const CONTRASENA = ENTORNO_DE_PRUEBA.CLAVE_DE_LOS_FICTICIOS;
+
+/** Una instalación con la consultora y los cuatro usuarios ficticios, y cómo usarla. */
+export async function instalacionConUsuarios() {
+  const instalacion = await instalacionAlDia();
+  const { base, direccion } = instalacion;
+  await ingresoFicticio.cargar(base, CONTRASENA);
+  const entorno = { ...ENTORNO_DE_PRUEBA, DATABASE_URL: direccion, ENCABEZADO_IP: 'x-ip' };
+  return {
+    ...instalacion,
+    entorno,
+    /** Un envío nuevo de una pantalla, desde una conexión. */
+    envio: (ip: string | null = '203.0.113.10') => ({
+      pedido: nuevoId(),
+      origen: { ip, navegador: 'Chrome', sistema: 'Android' },
+      base,
+      entorno,
+    }),
+    lineas: () => base.select().from(actividad).orderBy(actividad.cuando, actividad.id),
+  };
+}
+
+/** Lo que manda el navegador después de ingresar. */
+export function conLaCookie({ nombre, valor }: { nombre: string; valor: string }): Headers {
+  return new Headers({ cookie: `${nombre}=${encodeURIComponent(valor)}`, 'x-ip': '203.0.113.10' });
+}
+
+/** Adelanta o atrasa el reloj de la aplicación. El de la base sigue igual. */
+export function ponerElReloj(cuando: Date | string): void {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(cuando) });
+  onTestFinished(() => void vi.useRealTimers());
 }

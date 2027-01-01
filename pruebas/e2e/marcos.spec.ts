@@ -1,6 +1,7 @@
 import { devices, expect, type Page, test } from '@playwright/test';
 import paquete from '../../package.json' with { type: 'json' };
 import { abrir, elegir, franja, PARTES, problemasDeAccesibilidad } from './ayudas';
+import { sinLaSesion } from './sesiones';
 
 const VERSION = `LegajoHYS v${paquete.version.replace(/\.0$/, '')}`;
 const CONSULTORA = 'Consultora Ejemplo · 11 0000-0000 · contacto@ejemplo.com';
@@ -184,7 +185,8 @@ test.describe('el marco con barra', () => {
     await expect(barra(page).getByRole('link', { name: 'Visitas' })).toBeVisible();
 
     // Como si se cerrara el navegador y se volviera a entrar.
-    const recordado = await page.context().storageState();
+    const todo = await page.context().storageState();
+    const recordado = { ...todo, cookies: sinLaSesion(todo.cookies) };
     expect(recordado.cookies).toHaveLength(1);
     expect(recordado.cookies[0]).toMatchObject({ value: 'contraida', secure: true });
     expect(recordado.cookies[0]!.expires).toBeGreaterThan(Date.now() / 1000 + 360 * 86_400);
@@ -600,9 +602,7 @@ test('de cada parte se vuelve al inicio sin los botones del navegador', async ({
     await page.getByRole('link', { name: 'Volver al índice de la muestra' }).click();
     await expect(page).toHaveURL(/\/muestra$/);
     await page.getByRole('link', { name: /, ir al inicio$/ }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'LegajoHYS está en construcción.',
-    );
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Inicio');
   }
 });
 

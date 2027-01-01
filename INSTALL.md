@@ -236,7 +236,7 @@ Normalmente la contraseña se recupera por correo. Si además el correo dejó de
 1. Entrá a tu cuenta del hosting y abrí la lista de variables de entorno (la misma del Paso 5).
 2. Agregá la variable **`CLAVE_DE_EMERGENCIA`** y, como valor, una clave nueva de 20 caracteres o más. Si es más corta, LegajoHYS no la acepta. Cada clave sirve **una sola vez**.
 3. Volvé a publicar el sitio, para que LegajoHYS lea la variable nueva.
-4. En la pantalla de ingreso, poné tu correo y esa clave, y elegí una contraseña nueva.
+4. En la pantalla de ingreso, tocá **Entrar con la clave de emergencia**. Escribí tu correo y esa clave, y elegí una contraseña nueva.
 5. Ya adentro, arreglá los datos del correo en **Configuración** y volvé a dibujar tu firma en **Mi perfil**: por seguridad, al entrar con esta clave se borra la que tenías guardada.
 6. **Borrá la variable del hosting y volvé a publicar.** Mientras siga ahí, LegajoHYS te lo recuerda en pantalla.
 

@@ -50,9 +50,15 @@ const SIN_PERMISO = new Set(['28000', '28P01']);
 const NO_EXISTE_LA_BASE = '3D000';
 const NO_SE_ENCUENTRA = 'ENOTFOUND';
 
-/** Lo que no se arregla esperando: la dirección, el usuario o la clave están mal. */
-function estaMalCargada(codigo: string): boolean {
-  return SIN_PERMISO.has(codigo) || codigo === NO_EXISTE_LA_BASE || codigo === NO_SE_ENCUENTRA;
+/** Lo que no se arregla esperando: la dirección o la clave están mal, o a la base le falta algo. */
+function esperarNoSirve(codigo: string): boolean {
+  return (
+    SIN_PERMISO.has(codigo) ||
+    codigo === NO_EXISTE_LA_BASE ||
+    codigo === NO_SE_ENCUENTRA ||
+    // Falta una tabla o una columna.
+    codigo.startsWith('42')
+  );
 }
 
 /** Cuenta por qué no se pudo entrar a la base, sin repetir el mensaje original. */
@@ -93,10 +99,18 @@ export async function esperarLaBase<T>(
     try {
       return await intento();
     } catch (error) {
-      if (estaMalCargada(codigoDe(error)) || Date.now() + 500 >= limite) throw error;
+      if (esperarNoSirve(codigoDe(error)) || Date.now() + 500 >= limite) throw error;
       await esperar(500);
     }
   }
+}
+
+/**
+ * La primera consulta de una visita, que puede encontrar la base dormida. Solo para leer: si se
+ * corta por la mitad, se hace otra vez.
+ */
+export function alDespertar<T>(leer: () => Promise<T>): Promise<T> {
+  return esperarLaBase(leer, { esperaMaxima: 8_000 });
 }
 
 /** Abre una conexión para un comando. Quien la pide la tiene que cerrar. */

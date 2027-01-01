@@ -1,38 +1,32 @@
 import { connection } from 'next/server';
-import { MarcoSinEncabezado } from '@/componentes/marco/sin-encabezado';
-import { Pila } from '@/componentes/piezas/acomodar';
+import { Vacio } from '@/componentes/estados/vacio';
+import { MarcoSinBarra } from '@/componentes/marco/sin-barra';
+import { Fila, Pila } from '@/componentes/piezas/acomodar';
 import { Enlace } from '@/componentes/piezas/enlace';
-import { type EstadoDeLaBase, estadoDeLaBase } from '@/lib/db/estado';
+import { pedirUsuario } from '@/lib/ingreso/quien-es';
 import { esInstalacionDePrueba } from '@/lib/instalacion-de-prueba';
+import { datosDelMarco } from '@/lib/marco/datos';
 
-const TEXTOS: Record<EstadoDeLaBase, string> = {
-  'al-dia': 'La base responde y está al día.',
-  'faltan-cambios': 'La base responde, pero no está al día.',
-  'no-responde': 'La base no responde.',
-};
-
-/** Página provisoria, hasta que exista el ingreso. */
-export default async function PaginaProvisoria() {
-  // Se arma con cada visita: la marca y la base se miran en el momento.
+export default async function PaginaDeInicio() {
   await connection();
-  const esDePrueba = esInstalacionDePrueba();
+  const marco = await datosDelMarco(await pedirUsuario());
 
   return (
-    <MarcoSinEncabezado>
+    <MarcoSinBarra {...marco}>
       <Pila>
-        <h1>LegajoHYS está en construcción.</h1>
-        {esDePrueba && (
-          <>
-            <p>Instalación de prueba. {TEXTOS[await estadoDeLaBase()]}</p>
-            <p>
-              <Enlace href="/muestra">Ver la página de muestra</Enlace>
-            </p>
-            <p>
-              <Enlace href="/registro-de-actividad">Ver el registro de actividad</Enlace>
-            </p>
-          </>
+        <h1>Inicio</h1>
+        <Vacio
+          titulo="Todavía no hay empresas"
+          detalle="Acá van a estar las empresas a las que les llevás la documentación."
+        />
+        {esInstalacionDePrueba() && (
+          <Fila>
+            Instalación de prueba:
+            <Enlace href="/muestra">Página de muestra</Enlace>
+            <Enlace href="/correos-de-prueba">Correos de prueba</Enlace>
+          </Fila>
         )}
       </Pila>
-    </MarcoSinEncabezado>
+    </MarcoSinBarra>
   );
 }

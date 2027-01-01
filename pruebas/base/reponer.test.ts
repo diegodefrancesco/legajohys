@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { DatosFicticios } from '@/datos-ficticios';
 import { actualizarLaBase } from '@/lib/db/actualizar';
 import { reponerLosDatos } from '@/lib/db/reponer';
-import { baseDescartable, cambiosDeEjemplo } from './preparar';
+import { baseDescartable, cambiosDeEjemplo, ENTORNO_DE_PRUEBA } from './preparar';
 
 const cambios = [{ tag: '0000_crear_ejemplo', when: 1000 }];
 const confirmar = async () => true;
@@ -46,7 +46,7 @@ async function instalacionUsada() {
     cambios: (await cliente.query('select * from drizzle.__drizzle_migrations')).rows,
     proximo: (await cliente.query('select last_value, is_called from hija_id_seq')).rows,
   });
-  return { cliente, foto, entorno: { DATABASE_URL: direccion, INSTALACION_DE_PRUEBA: 'si' } };
+  return { cliente, foto, entorno: { ...ENTORNO_DE_PRUEBA, DATABASE_URL: direccion } };
 }
 
 describe('volver al estado inicial', () => {
@@ -127,7 +127,7 @@ describe('volver al estado inicial', () => {
   it('vacía también el registro de actividad, y después la base vuelve a negarse', async () => {
     const { direccion, cliente } = await baseDescartable();
     await actualizarLaBase({ direccion, carpeta: 'drizzle' });
-    const entorno = { DATABASE_URL: direccion, INSTALACION_DE_PRUEBA: 'si' };
+    const entorno = { ...ENTORNO_DE_PRUEBA, DATABASE_URL: direccion };
     const cuantas = async () =>
       (await cliente.query('select count(*)::integer as n from actividad')).rows[0].n;
     await cliente.query(

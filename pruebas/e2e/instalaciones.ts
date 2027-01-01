@@ -3,8 +3,12 @@ import { DIRECCION_DE_LA_COMPUTADORA } from '../../lib/computadora';
 export const SERVIDOR = process.env.SERVIDOR_DE_PRUEBAS ?? DIRECCION_DE_LA_COMPUTADORA;
 
 export const BASE_AL_DIA = 'e2e_al_dia';
-/** Publicada, y sin ningún dato. */
-export const BASE_SIN_DATOS = 'e2e_sin_datos';
+/** Con los usuarios y nada más. */
+export const BASE_SIN_ACTIVIDAD = 'e2e_sin_actividad';
+/** Recién publicada, sin ningún usuario. */
+export const BASE_NUEVA = 'e2e_nueva';
+/** Donde las pruebas ingresan de verdad, fallan y cambian contraseñas. */
+export const BASE_DEL_INGRESO = 'e2e_ingreso';
 export const BASE_SIN_PREPARAR = 'e2e_sin_preparar';
 
 export function direccionDe(base: string): string {
@@ -13,35 +17,46 @@ export function direccionDe(base: string): string {
   return url.href;
 }
 
-/** Donde la prueba se queda escuchando, para saber si alguien consulta la base. */
-export const PUERTO_ESPIA = 31999;
+// Ninguna es un secreto: abren solo lo que prenden estas pruebas, con datos ficticios.
+export const CONTRASENA = 'faro tortuga mandarina';
+export const CLAVE_DIARIA = 'clave-de-las-pruebas-para-la-tarea-diaria';
+export const CLAVE_DE_EMERGENCIA = 'emergencia-de-las-pruebas';
+export const SECRETO = 'solo-para-las-pruebas-del-navegador-de-legajohys';
+/** El encabezado en el que la instalación del ingreso recibe la IP. Cada prueba pone la suya. */
+export const ENCABEZADO_IP = 'x-ip-de-prueba';
 
-/** Una instalación por cada situación que puede mostrar la página. */
-export const INSTALACIONES = {
-  alDia: {
-    puerto: 31001,
-    entorno: { INSTALACION_DE_PRUEBA: 'si', DATABASE_URL: direccionDe(BASE_AL_DIA) },
-  },
-  sinDatos: {
-    puerto: 31005,
-    entorno: { INSTALACION_DE_PRUEBA: 'si', DATABASE_URL: direccionDe(BASE_SIN_DATOS) },
-  },
-  faltanCambios: {
-    puerto: 31002,
-    entorno: { INSTALACION_DE_PRUEBA: 'si', DATABASE_URL: direccionDe(BASE_SIN_PREPARAR) },
-  },
-  baseCaida: {
-    puerto: 31003,
+function instalacion(puerto: number, base: string, otras: Record<string, string> = {}) {
+  return {
+    puerto,
     entorno: {
       INSTALACION_DE_PRUEBA: 'si',
-      DATABASE_URL: 'postgresql://ana:clave-secreta@127.0.0.1:1/base-secreta',
+      DATABASE_URL: base,
+      BETTER_AUTH_SECRET: SECRETO,
+      BETTER_AUTH_URL: `http://localhost:${puerto}`,
+      CRON_SECRET: CLAVE_DIARIA,
+      CLAVE_DE_LOS_FICTICIOS: CONTRASENA,
+      CLAVE_DE_EMERGENCIA: '',
+      ENCABEZADO_IP: '',
+      ...otras,
     },
-  },
-  sinMarca: {
-    puerto: 31004,
-    entorno: {
-      INSTALACION_DE_PRUEBA: '',
-      DATABASE_URL: `postgresql://ana:clave-secreta@127.0.0.1:${PUERTO_ESPIA}/base-secreta`,
-    },
-  },
+  };
+}
+
+/** Una instalación por cada situación que puede mostrar la aplicación. */
+export const INSTALACIONES = {
+  alDia: instalacion(31001, direccionDe(BASE_AL_DIA)),
+  faltanCambios: instalacion(31002, direccionDe(BASE_SIN_PREPARAR)),
+  baseCaida: instalacion(31003, 'postgresql://ana:clave-secreta@127.0.0.1:1/base-secreta'),
+  sinMarca: instalacion(31004, direccionDe(BASE_AL_DIA), { INSTALACION_DE_PRUEBA: '' }),
+  sinActividad: instalacion(31005, direccionDe(BASE_SIN_ACTIVIDAD)),
+  nueva: instalacion(31006, direccionDe(BASE_NUEVA)),
+  ingreso: instalacion(31007, direccionDe(BASE_DEL_INGRESO), {
+    CLAVE_DE_EMERGENCIA,
+    ENCABEZADO_IP,
+  }),
+  malConfigurada: instalacion(31008, direccionDe(BASE_AL_DIA), {
+    BETTER_AUTH_SECRET: 'corta-y-secreta',
+    CRON_SECRET: '',
+    CLAVE_DE_EMERGENCIA: 'corta-y-secreta',
+  }),
 };

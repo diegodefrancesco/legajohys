@@ -1,6 +1,6 @@
 import { and, count, desc, eq, sql } from 'drizzle-orm';
 import { type Base, obtenerBase } from '../db/base';
-import { codigoDe, ErrorDeLaBase, esperarLaBase } from '../db/conexion';
+import { alDespertar, codigoDe, ErrorDeLaBase } from '../db/conexion';
 import { actividad, type FilaDeActividad } from '../db/tablas';
 import { ZONA_HORARIA } from '../fechas';
 import { paginaPedida, POR_PAGINA } from '../paginas';
@@ -27,9 +27,7 @@ export async function buscarActividad(
 ): Promise<Busqueda> {
   try {
     // La base de un plan gratis puede estar dormida: se espera a que despierte.
-    return await esperarLaBase(() => buscar(base ?? obtenerBase(), filtros, pagina), {
-      esperaMaxima: 8_000,
-    });
+    return await alDespertar(() => buscar(base ?? obtenerBase(), filtros, pagina));
   } catch (error) {
     // El original puede llevar la dirección de la base o lo que se buscaba.
     const codigo = codigoDe(error);

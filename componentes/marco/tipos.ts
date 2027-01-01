@@ -41,7 +41,8 @@ export type Usuario = {
   registro?: Destino;
   /** Para pasar de claro a oscuro. El cambio se ve en el momento, y `guardar` lo deja elegido. */
   modo?: { guardar?: (modo: Modo) => Promise<void> };
-  salir?: Destino;
+  /** Cierra la sesión. Después se ve el ingreso. */
+  salir?: { cerrar?: () => Promise<void> };
 };
 
 export type IconosDelEncabezado = {

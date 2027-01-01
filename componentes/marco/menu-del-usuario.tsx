@@ -20,6 +20,7 @@ import { useEsCelular } from './es-celular';
 import { instalar, PasosParaInstalar, useSePuedeInstalar } from './instalar';
 import estilos from './menu-del-usuario.module.css';
 import { useModo } from './modo';
+import { useSalir } from './salir';
 import type { DestinoConContador, Usuario } from './tipos';
 
 type Props = { usuario: Usuario; agenda?: DestinoConContador; avisos?: DestinoConContador };
@@ -33,6 +34,7 @@ export function MenuDelUsuario({ usuario, agenda, avisos }: Props) {
   const hayPendientes = Boolean(agenda?.contador || avisos?.contador);
   const { nombre, correo, perfil, usuarios, configuracion, registro, modo, salir } = usuario;
   const [modoActual, ponerModo] = useModo();
+  const alSalir = useSalir(salir?.cerrar);
   const sePuedeInstalar = useSePuedeInstalar();
   const [pasos, mostrarPasos] = useState(false);
   const otroModo = modoActual === 'claro' ? 'oscuro' : 'claro';
@@ -102,7 +104,11 @@ export function MenuDelUsuario({ usuario, agenda, avisos }: Props) {
           }
         />
         {salir && <LineaDeMenu />}
-        <EntradaDeMenu nombre="Cerrar sesión" Icono={SquareArrowRightExit} destino={salir} />
+        <EntradaDeMenu
+          nombre="Cerrar sesión"
+          Icono={SquareArrowRightExit}
+          destino={salir && { alTocar: alSalir }}
+        />
       </Menu>
       {pasos && <PasosParaInstalar alCerrar={() => mostrarPasos(false)} />}
     </>

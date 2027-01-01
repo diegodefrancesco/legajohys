@@ -9,16 +9,13 @@ import {
   pgTable,
   smallint,
   text,
-  timestamp,
   unique,
   uuid,
 } from 'drizzle-orm/pg-core';
 import type { CambioGuardado } from '@/lib/actividad/cambios';
 import type { Clase } from '@/lib/actividad/clases';
 import type { ClaseDeCosa } from '@/lib/actividad/cosas';
-
-/** Un momento, guardado en hora universal. */
-const momento = (nombre: string) => timestamp(nombre, { withTimezone: true });
+import { momento } from './momento';
 
 /**
  * El registro de actividad: una fila por cada cosa que pasó. Nombra a usuarios, empresas y

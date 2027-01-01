@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { Cargando } from '@/componentes/estados/cargando';
@@ -14,7 +13,8 @@ import { buscarActividad } from '@/lib/actividad/buscar';
 import { CLASES } from '@/lib/actividad/clases';
 import { errorDeFechas, type Filtros as Puestos, leerFiltros } from '@/lib/actividad/filtros';
 import { mostrarEntrada } from '@/lib/actividad/mostrar';
-import { esInstalacionDePrueba } from '@/lib/instalacion-de-prueba';
+import { pedirPropietario } from '@/lib/ingreso/quien-es';
+import { datosDelMarco } from '@/lib/marco/datos';
 import { POR_PAGINA } from '@/lib/paginas';
 import { Detalle } from './detalle';
 import { SiFalla } from './si-falla';
@@ -23,16 +23,16 @@ const DIRECCION = '/registro-de-actividad';
 
 type Direccion = PageProps<'/registro-de-actividad'>['searchParams'];
 
-/** Quién hizo qué y cuándo. Hasta que haya usuarios, existe solo en una instalación de prueba. */
+/** Quién hizo qué y cuándo. Lo abre solo un propietario. */
 export default async function PaginaDelRegistro({
   searchParams,
 }: PageProps<'/registro-de-actividad'>) {
   await connection();
-  // Antes de armar nada y de consultar la base: si se mirara más adelante, los datos viajarían igual.
-  if (!esInstalacionDePrueba()) notFound();
+  // Antes de armar nada: si se mirara más adelante, los datos viajarían igual.
+  const marco = await datosDelMarco(await pedirPropietario());
 
   return (
-    <MarcoSinBarra consultora={{ nombre: 'LegajoHYS' }}>
+    <MarcoSinBarra {...marco}>
       <Pila>
         <h1>Registro de actividad</h1>
         <SiFalla>

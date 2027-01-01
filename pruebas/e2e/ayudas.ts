@@ -6,6 +6,15 @@ export const PALETAS = ['Verde', 'Azul', 'Violeta', 'Grafito'];
 export const MODOS = ['Claro', 'Oscuro'];
 export const PARTES = ['piezas', 'con-barra', 'sin-barra', 'sin-encabezado', 'estados'];
 
+/** Las que se abren sin ingresar. Están todas en la instalación «ingreso». */
+export const SIN_USUARIO = [
+  '/ingresar',
+  '/olvide-mi-contrasena',
+  '/contrasena-nueva',
+  '/clave-de-emergencia',
+  '/correos-de-prueba',
+];
+
 export function direccion(ruta: string, instalacion: keyof typeof INSTALACIONES = 'alDia'): string {
   return `http://localhost:${INSTALACIONES[instalacion].puerto}${ruta}`;
 }

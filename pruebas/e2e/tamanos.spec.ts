@@ -1,5 +1,12 @@
 import { chromium, expect, type Page, test } from '@playwright/test';
-import { abrir, PARTES, problemasDeAccesibilidad, seLeeSinMoverDeCostado } from './ayudas';
+import {
+  abrir,
+  PARTES,
+  problemasDeAccesibilidad,
+  seLeeSinMoverDeCostado,
+  SIN_USUARIO,
+} from './ayudas';
+import { sinLaSesion } from './sesiones';
 
 // No dependen una de otra.
 test.describe.configure({ mode: 'parallel' });
@@ -57,9 +64,13 @@ function cortados(page: Page): Promise<string[]> {
   }, page.viewportSize()!.width);
 }
 
-for (const pantalla of PANTALLAS) {
-  test(`en ningún tamaño se corta nada en ${pantalla}`, async ({ page }) => {
-    await abrir(page, pantalla);
+for (const [pantalla, instalacion] of [
+  ...PANTALLAS.map((una) => [una, 'alDia'] as const),
+  ...SIN_USUARIO.map((una) => [una, 'ingreso'] as const),
+  ['/ingresar', 'malConfigurada'] as const,
+]) {
+  test(`en ningún tamaño se corta nada en ${pantalla}, en ${instalacion}`, async ({ page }) => {
+    await abrir(page, pantalla, instalacion);
     for (const ancho of ANCHOS) {
       await ponerAncho(page, ancho);
       await seLeeSinMoverDeCostado(page);
@@ -130,7 +141,7 @@ for (const ancho of [768, 1023]) {
     await abrirla();
     await page.reload({ waitUntil: 'networkidle' });
     await expect(panel(page)).toBeHidden();
-    expect(await page.context().cookies()).toEqual([]);
+    expect(sinLaSesion(await page.context().cookies())).toEqual([]);
   });
 }
 

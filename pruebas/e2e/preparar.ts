@@ -1,22 +1,37 @@
 import { execSync } from 'node:child_process';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { ingresoFicticio, MARTA, PEDRO } from '../../datos-ficticios/ingreso';
 import { prenderLaBaseLocal } from '../../lib/computadora';
 import { actualizarLaBase } from '../../lib/db/actualizar';
+import type { Base } from '../../lib/db/base';
 import { conectar } from '../../lib/db/conexion';
 import { reponerLosDatos } from '../../lib/db/reponer';
+import { sesiones } from '../../lib/db/tablas';
+import { nuevoId } from '../../lib/id';
 import {
   BASE_AL_DIA,
-  BASE_SIN_DATOS,
+  BASE_DEL_INGRESO,
+  BASE_NUEVA,
+  BASE_SIN_ACTIVIDAD,
   BASE_SIN_PREPARAR,
+  CONTRASENA,
   direccionDe,
   INSTALACIONES,
   SERVIDOR,
 } from './instalaciones';
+import { SESIONES } from './sesiones';
 
 /** Crea las bases de estas pruebas y publica en una, con el mismo comando que el hosting. */
 if (!process.env.SERVIDOR_DE_PRUEBAS) prenderLaBaseLocal();
 
 const servidor = await conectar(SERVIDOR, { esperaMaxima: 10_000 });
-for (const base of [BASE_AL_DIA, BASE_SIN_DATOS, BASE_SIN_PREPARAR]) {
+for (const base of [
+  BASE_AL_DIA,
+  BASE_SIN_ACTIVIDAD,
+  BASE_NUEVA,
+  BASE_DEL_INGRESO,
+  BASE_SIN_PREPARAR,
+]) {
   await servidor.query(`drop database if exists ${base} with (force)`);
   await servidor.query(`create database ${base}`);
 }
@@ -28,4 +43,40 @@ execSync('pnpm build', {
 });
 
 await reponerLosDatos({ entorno: INSTALACIONES.alDia.entorno, confirmar: async () => true });
-await actualizarLaBase({ direccion: direccionDe(BASE_SIN_DATOS), carpeta: 'drizzle' });
+for (const base of [BASE_SIN_ACTIVIDAD, BASE_NUEVA, BASE_DEL_INGRESO]) {
+  await actualizarLaBase({ direccion: direccionDe(base), carpeta: 'drizzle' });
+}
+await enLaBase(BASE_SIN_ACTIVIDAD, (base) => ingresoFicticio.cargar(base, CONTRASENA));
+await enLaBase(BASE_DEL_INGRESO, (base) => ingresoFicticio.cargar(base, CONTRASENA));
+
+// Sesiones ya abiertas, para las pruebas que no son del ingreso: ingresar suma líneas al registro.
+for (const base of [BASE_AL_DIA, BASE_SIN_ACTIVIDAD]) await enLaBase(base, abrirSesiones);
+
+async function abrirSesiones(base: Base): Promise<void> {
+  const ahora = new Date();
+  const vence = new Date(ahora.getTime() + 7 * 24 * 60 * 60_000);
+  await base.insert(sesiones).values(
+    (
+      [
+        [MARTA.id, SESIONES.marta],
+        [PEDRO.id, SESIONES.pedro],
+      ] as const
+    ).map(([usuarioId, token]) => ({
+      id: nuevoId(),
+      usuarioId,
+      token,
+      ingreso: ahora,
+      ultimoUso: ahora,
+      vence,
+    })),
+  );
+}
+
+async function enLaBase(cual: string, hacer: (base: Base) => Promise<void>): Promise<void> {
+  const conexion = await conectar(direccionDe(cual));
+  try {
+    await hacer(drizzle(conexion) as unknown as Base);
+  } finally {
+    await conexion.end();
+  }
+}

@@ -9,15 +9,23 @@ export const DIRECCION_DE_LA_COMPUTADORA =
   'postgresql://legajohys:legajohys@127.0.0.1:54329/legajohys';
 
 /**
+ * Las claves para trabajar en la computadora. Tampoco son secretos: abren solo la aplicación que se
+ * prende ahí, con datos inventados. En internet, cada instalación tiene las suyas.
+ */
+const DE_LA_COMPUTADORA = {
+  INSTALACION_DE_PRUEBA: 'si',
+  BETTER_AUTH_SECRET: 'solo-para-la-computadora-de-quien-programa',
+  BETTER_AUTH_URL: 'http://localhost:3000',
+  CRON_SECRET: 'clave-de-la-computadora-para-la-tarea-diaria',
+  CLAVE_DE_LOS_FICTICIOS: 'faro tortuga mandarina',
+};
+
+/**
  * Las variables para trabajar en la computadora, sin cargar nada a mano. La base es siempre
- * la local, aunque haya otra dirección cargada. La marca se puede sacar, para probar sin ella.
+ * la local, aunque haya otra dirección cargada. Las demás se pueden cambiar o vaciar, para probar.
  */
 export function entornoDeLaComputadora(entorno: Entorno = process.env): Entorno {
-  return {
-    ...entorno,
-    DATABASE_URL: DIRECCION_DE_LA_COMPUTADORA,
-    INSTALACION_DE_PRUEBA: entorno.INSTALACION_DE_PRUEBA ?? 'si',
-  };
+  return { ...DE_LA_COMPUTADORA, ...entorno, DATABASE_URL: DIRECCION_DE_LA_COMPUTADORA };
 }
 
 /** Un problema para el que ya se sabe qué tiene que hacer la persona. */

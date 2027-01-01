@@ -4,14 +4,14 @@ import { CLASES } from '@/lib/actividad/clases';
 import { COSAS_SIN_NOMBRE } from '@/lib/actividad/cosas';
 import { reponerLosDatos } from '@/lib/db/reponer';
 import { actividad } from '@/lib/db/tablas';
-import { instalacionAlDia } from './preparar';
+import { ENTORNO_DE_PRUEBA, instalacionAlDia } from './preparar';
 
 describe('las entradas de ejemplo', () => {
   it('están todas las clases y las acciones, y reponer dos veces deja lo mismo', async () => {
     const { direccion, base } = await instalacionAlDia();
     const reponer = () =>
       reponerLosDatos({
-        entorno: { DATABASE_URL: direccion, INSTALACION_DE_PRUEBA: 'si' },
+        entorno: { ...ENTORNO_DE_PRUEBA, DATABASE_URL: direccion },
         confirmar: async () => true,
       });
     await reponer();
