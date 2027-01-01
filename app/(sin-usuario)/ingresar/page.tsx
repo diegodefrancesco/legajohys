@@ -5,7 +5,7 @@ import { FaltaVariable } from '@/componentes/estados/falta-variable';
 import { Logo } from '@/componentes/marco/logo';
 import { MarcoSinEncabezado } from '@/componentes/marco/sin-encabezado';
 import { Pila } from '@/componentes/piezas/acomodar';
-import { Enlace } from '@/componentes/piezas/enlace';
+import { Enlace, EnlacesJuntos } from '@/componentes/piezas/enlace';
 import { Mensaje } from '@/componentes/piezas/mensaje';
 import { pedirInstalacionLista } from '@/lib/ingreso/quien-es';
 import { leerSesion } from '@/lib/ingreso/sesiones';
@@ -37,14 +37,12 @@ export default async function PaginaDeIngreso({ searchParams }: PageProps<'/ingr
           <Mensaje tipo="bien">Tu contraseña quedó cambiada. Ya podés entrar con la nueva.</Mensaje>
         )}
         <FormularioDeIngreso volver={destino} />
-        <p>
+        <EnlacesJuntos>
           <Enlace href="/olvide-mi-contrasena">Olvidé mi contraseña</Enlace>
-        </p>
-        {claveDeEmergencia() !== 'no-esta' && (
-          <p>
+          {claveDeEmergencia() !== 'no-esta' && (
             <Enlace href="/clave-de-emergencia">Entrar con la clave de emergencia</Enlace>
-          </p>
-        )}
+          )}
+        </EnlacesJuntos>
       </Pila>
     </MarcoSinEncabezado>
   );

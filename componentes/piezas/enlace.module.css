@@ -8,6 +8,21 @@
   text-underline-offset: 2px;
 }
 
+/* Uno debajo del otro, como dos renglones. Cada uno se toca igual de grande: lo que sobra queda
+   arriba del primero y abajo del último. */
+.juntos {
+  display: grid;
+  justify-items: start;
+}
+
+.juntos .enlace:first-child:not(:last-child) {
+  align-items: flex-end;
+}
+
+.juntos .enlace:last-child:not(:first-child) {
+  align-items: flex-start;
+}
+
 .enlace:hover {
   text-decoration-thickness: 2px;
 }

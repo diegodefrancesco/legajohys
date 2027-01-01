@@ -51,17 +51,23 @@ test('cerrar la sesión donde ya estaba cerrada lleva igual al ingreso', async (
   await expect(titulo(page)).toHaveText('Ingresar');
 });
 
-test('cerrar y abrir el navegador la conserva', async ({ page, browser }) => {
-  await desdeOtraConexion(page);
-  await abrir(page, '/', 'ingreso');
-  await ingresar(page);
-  await expect(titulo(page)).toHaveText('Inicio');
-  const guardado = await page.context().storageState();
-  // Lo que vence al cerrar el navegador no llega al otro.
-  const cookies = guardado.cookies.filter(({ expires }) => expires > 0);
-  const nuevo = await browser.newContext({ storageState: { cookies, origins: [] } });
-  const otra = await nuevo.newPage();
-  await abrir(otra, '/', 'ingreso');
-  await expect(titulo(otra)).toHaveText('Inicio');
-  await nuevo.close();
-});
+for (const queda of [true, false]) {
+  test(`al cerrar y abrir el navegador, ${queda ? 'con «No cerrar sesión» se sigue adentro' : 'sin marcar nada hay que ingresar'}`, async ({
+    page,
+    browser,
+  }) => {
+    await desdeOtraConexion(page);
+    await abrir(page, '/', 'ingreso');
+    if (queda) await page.getByLabel('No cerrar sesión').check();
+    await ingresar(page);
+    await expect(titulo(page)).toHaveText('Inicio');
+    const guardado = await page.context().storageState();
+    // Lo que vence al cerrar el navegador no llega al otro.
+    const cookies = guardado.cookies.filter(({ expires }) => expires > 0);
+    const nuevo = await browser.newContext({ storageState: { cookies, origins: [] } });
+    const otra = await nuevo.newPage();
+    await abrir(otra, '/', 'ingreso');
+    await expect(titulo(otra)).toHaveText(queda ? 'Inicio' : 'Ingresar');
+    await nuevo.close();
+  });
+}

@@ -35,6 +35,13 @@
   color: var(--enlace);
 }
 
+.opcion.suelta {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
 .opcion input {
   flex: none;
   width: var(--icono-chico);

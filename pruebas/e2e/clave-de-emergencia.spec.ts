@@ -24,7 +24,13 @@ test('si es muy corta, lo dice sin mostrarla, y se puede volver', async ({ page 
   expect(await respuesta!.text()).not.toContain('corta-y-secreta');
   await expect(page.locator('footer')).toContainText('Consultora Ejemplo');
   expect(await problemasDeAccesibilidad(page)).toEqual([]);
-  await page.getByRole('link', { name: 'Volver al ingreso' }).click();
+  const volver = page.getByRole('link', { name: 'Volver al ingreso' });
+  const medio = async (que: typeof volver) => {
+    const { x, width } = (await que.boundingBox())!;
+    return x + width / 2;
+  };
+  expect(Math.abs((await medio(volver)) - (await medio(page.locator('h1'))))).toBeLessThan(1);
+  await volver.click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ingresar');
 });
 

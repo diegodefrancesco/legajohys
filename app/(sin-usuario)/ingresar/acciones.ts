@@ -22,7 +22,7 @@ export async function entrar(datos: FormData): Promise<Respuesta<'correo' | 'con
     if (respuesta.estado !== 'bien') {
       return noEntro(respuesta, 'El correo o la contraseña no son correctos.');
     }
-    await recordarSesion(respuesta.resultado);
+    await recordarSesion(respuesta.resultado, { queda: texto(datos, 'queda') === 'si' });
     redirect(direccionParaVolver(texto(datos, 'volver')));
   });
 }

@@ -24,10 +24,8 @@ export default async function PaginaDeEmergencia() {
               problema: 'Es muy corta. Tiene que tener 20 caracteres o más.',
             },
           ]}
+          volver={{ href: '/ingresar', texto: 'Volver al ingreso' }}
         />
-        <p>
-          <Enlace href="/ingresar">Volver al ingreso</Enlace>
-        </p>
       </MarcoSinEncabezado>
     );
   }

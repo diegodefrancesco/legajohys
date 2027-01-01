@@ -102,6 +102,7 @@ export function Piezas({ opciones }: { opciones: Opciones }) {
           <Fila>
             <Casilla defaultChecked>Tiene vencimiento</Casilla>
             <Casilla>Mostrar los archivados</Casilla>
+            <Casilla suelta>Casilla suelta</Casilla>
           </Fila>
         </Tarjeta>
 

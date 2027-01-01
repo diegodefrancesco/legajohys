@@ -16,7 +16,7 @@ const DIA = 24 * HORA;
 
 /** Una sesión sin uso. */
 export const DURA_SIN_USO = 7 * DIA;
-/** Una sesión, aunque se use todos los días. También la cookie. */
+/** Una sesión, aunque se use todos los días. También la cookie, si se pidió no cerrarla. */
 export const DURA_COMO_MAXIMO = 30 * DIA;
 
 /** Guarda una clave de forma que se la puede reconocer, pero no leer. */
@@ -138,7 +138,7 @@ export function herramienta(
 export type CookieDeSesion = {
   nombre: string;
   valor: string;
-  opciones: ReturnType<typeof cookieDeSesion>['opciones'] & { maxAge: number };
+  opciones: ReturnType<typeof cookieDeSesion>['opciones'];
 };
 
 /**
@@ -159,12 +159,7 @@ export async function abrirSesion(
     });
     const puesta = parseSetCookieHeader(headers.get('set-cookie') ?? '').get(nombre);
     if (!puesta) throw new Error('La herramienta no abrió la sesión.');
-    return {
-      nombre,
-      valor: puesta.value,
-      // Cuándo vence lo decide la base. La de la herramienta duraría 7 días, aunque se use.
-      opciones: { ...opciones, maxAge: DURA_COMO_MAXIMO },
-    };
+    return { nombre, valor: puesta.value, opciones };
   } catch (error) {
     if (esRechazo(error)) return undefined;
     throw error;

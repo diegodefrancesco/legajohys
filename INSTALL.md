@@ -206,12 +206,12 @@ Hasta que la tarea corra por primera vez, y cada vez que pasen más de 48 horas 
 
 No hay que bajar nada de una tienda. LegajoHYS se usa desde el navegador o, si lo agregás a la pantalla de inicio, en su propia ventana, como una aplicación más. De las dos formas necesita conexión a internet. Cada persona del equipo entra desde su propio celular, con su propio usuario.
 
-1. Abrí en el celular la dirección de tu sitio e ingresá con tu correo y tu contraseña.
+1. Abrí en el celular la dirección de tu sitio e ingresá con tu correo y tu contraseña. Si el celular es tuyo, marcá **No cerrar sesión**: si no, te la pide cada vez que lo cerrás.
 2. Si querés tenerlo a mano, agregalo a la pantalla de inicio. Desde ese ícono se abre sin la barra del navegador. Tocá tus iniciales, arriba a la derecha, y después **Instalar en el celular**. También podés hacerlo desde el navegador:
    - **iPhone:** en Safari, tocá **Compartir → Agregar a inicio**. Si te ofrece abrirlo como aplicación web, dejalo activado. La primera vez que lo abras desde el ícono te va a pedir que ingreses de nuevo.
    - **Android:** en Chrome, abrí el menú de los tres puntos y tocá **Agregar a la pantalla principal**. Si te da a elegir, tocá **Instalar**.
    - **Los enlaces que te llegan por correo,** en el iPhone, se abren en el navegador y no en la aplicación: ahí también puede pedirte que ingreses.
-3. Ponele bloqueo de pantalla al celular: la sesión queda abierta.
+3. Ponele bloqueo de pantalla al celular: si marcaste **No cerrar sesión**, queda abierta.
 
 **Si vas a un lugar sin señal,** bajá antes los checklists y la constancia de visita en blanco, e imprimilos: ya traen los datos de la empresa y del lugar. Al volver, subilos completados en PDF, o cargalos en LegajoHYS con el día en que los hiciste.
 

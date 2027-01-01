@@ -29,6 +29,7 @@ test('se entra, y al cerrar la sesión «atrás» no muestra nada de adentro', a
 }) => {
   await abrir(page, '/', 'ingreso');
   await expect(page).toHaveURL(direccion('/ingresar', 'ingreso'));
+  await page.getByLabel('No cerrar sesión').check();
   await ingresar(page, ' Marta@Ejemplo.com ');
   await expect(titulo(page)).toHaveText('Inicio');
   await expect(page.getByRole('button', { name: 'Tu usuario, ME' })).toBeVisible();
@@ -106,6 +107,12 @@ test('la pantalla va en claro, con su pie, y un gestor la reconoce', async ({ pa
   const fondo = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   await page.emulateMedia({ colorScheme: 'light' });
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(fondo);
+  await expect(page.getByLabel('No cerrar sesión')).not.toBeChecked();
+  // Uno debajo del otro, en todos los tamaños.
+  const arriba = (await correo(page).boundingBox())!;
+  const abajo = (await contrasena(page).boundingBox())!;
+  expect(abajo.x).toBe(arriba.x);
+  expect(abajo.y).toBeGreaterThan(arriba.y + arriba.height);
   const logo = page.locator('main').getByRole('img', { name: 'LegajoHYS' });
   await expect(logo).toBeVisible();
   // Con menos de 140 píxeles, el nombre no se lee.

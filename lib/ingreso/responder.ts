@@ -7,7 +7,7 @@ import type { Respuesta } from '../formulario';
 import { nuevoId } from '../id';
 import { origenDelPedido } from '../pedido/origen';
 import { variablesQueFaltan } from '../variables';
-import type { CookieDeSesion } from './herramienta';
+import { type CookieDeSesion, DURA_COMO_MAXIMO } from './herramienta';
 import type { Contexto } from './ingresar';
 import type { ConLimite } from './limite';
 
@@ -62,7 +62,14 @@ export function noEntro(
   }
 }
 
-/** Le entrega al navegador la sesión recién abierta. */
-export async function recordarSesion({ nombre, valor, opciones }: CookieDeSesion): Promise<void> {
-  (await cookies()).set(nombre, valor, opciones);
+/**
+ * Le entrega al navegador la sesión recién abierta. Si no se pidió que quede, la olvida al
+ * cerrarse. Cuándo vence lo decide igual la base.
+ */
+export async function recordarSesion(
+  { nombre, valor, opciones }: CookieDeSesion,
+  { queda = false }: { queda?: boolean } = {},
+): Promise<void> {
+  const dura = queda ? { maxAge: DURA_COMO_MAXIMO } : {};
+  (await cookies()).set(nombre, valor, { ...opciones, ...dura });
 }

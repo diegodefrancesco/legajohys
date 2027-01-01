@@ -43,7 +43,6 @@ describe('ingresar', () => {
         secure: true,
         sameSite: 'lax',
         path: '/',
-        maxAge: 30 * 24 * 60 * 60,
       },
     });
 
