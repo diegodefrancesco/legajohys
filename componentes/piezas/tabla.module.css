@@ -84,15 +84,24 @@
   border: 0;
   border-radius: var(--redondeado);
   background: none;
-  color: var(--enlace);
+  color: inherit;
   text-align: left;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
 
-.que-abre:hover .boton-de-fila {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+/* En la última celda, y al medio de la fila. */
+.que-abre td:last-child {
+  position: relative;
+  padding-right: calc(var(--espacio-5) + var(--icono-comun) + var(--espacio-3));
+}
+
+.flecha {
+  position: absolute;
+  top: 50%;
+  right: var(--espacio-5);
+  color: var(--texto-secundario);
+  translate: 0 -50%;
 }
 
 @media (width >= 48em) {
@@ -110,7 +119,7 @@
   }
 
   .marco thead,
-  .marco td[data-vacia] {
+  .marco td[data-vacia] > :not(.flecha) {
     display: none;
   }
 
@@ -138,6 +147,22 @@
     gap: var(--espacio-4);
     padding: 0;
     border: 0;
+  }
+
+  /* Sin su lugar, pero con la flecha, si es la última. */
+  .marco td[data-vacia] {
+    display: contents;
+  }
+
+  /* La flecha va al medio de la tarjeta, y no de su último dato. */
+  .marco .que-abre {
+    position: relative;
+    padding-right: calc(var(--espacio-5) + var(--icono-comun) + var(--espacio-3));
+  }
+
+  .marco .que-abre td:last-child {
+    position: static;
+    padding-right: 0;
   }
 
   .columna {

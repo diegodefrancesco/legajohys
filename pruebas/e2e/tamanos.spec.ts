@@ -322,6 +322,43 @@ test('en el celular, una tarjeta del registro se abre tocando cualquier parte', 
   await expect(page.getByRole('dialog')).toBeVisible();
 });
 
+test('una fila que se abre lo avisa con una flecha, y su texto no parece un enlace', async ({
+  page,
+}) => {
+  await abrir(page, '/registro-de-actividad');
+  for (const ancho of [320, 360, 768, 1280]) {
+    await ponerAncho(page, ancho);
+    const filas = await page.locator('tbody tr').evaluateAll((todas) =>
+      todas.map((fila) => {
+        const [flecha, ...otra] = [...fila.querySelectorAll('.lucide-chevron-right')];
+        const caja = flecha!.getBoundingClientRect();
+        const entera = fila.getBoundingClientRect();
+        const textos = [...fila.querySelectorAll('td > div')]
+          .filter((uno) => uno.checkVisibility())
+          .map((uno) => uno.getBoundingClientRect().right);
+        const boton = getComputedStyle(fila.querySelector('button')!);
+        return {
+          unaSola: otra.length === 0 && caja.width > 0,
+          adentro: caja.right < entera.right && caja.right < window.innerWidth,
+          alMedio: Math.abs(caja.top + caja.height / 2 - entera.top - entera.height / 2) < 2,
+          sinTaparNada: Math.max(...textos) <= caja.left,
+          comoTexto: boton.color === getComputedStyle(fila).color,
+        };
+      }),
+    );
+    expect(filas).toHaveLength(25);
+    for (const fila of filas) {
+      expect(fila, `${ancho}`).toEqual({
+        unaSola: true,
+        adentro: true,
+        alMedio: true,
+        sinTaparNada: true,
+        comoTexto: true,
+      });
+    }
+  }
+});
+
 test('un texto largo no pasa de 75 letras por renglón', async ({ page }) => {
   await ponerAncho(page, 1920);
   await abrir(page, '/muestra/piezas');

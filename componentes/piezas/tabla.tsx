@@ -1,5 +1,6 @@
 'use client';
 
+import { ChevronRight } from 'lucide-react';
 import {
   type ComponentProps,
   createContext,
@@ -91,7 +92,10 @@ export function FilaDeTabla({ celdas }: PropsDeFila) {
   );
 }
 
-/** Una fila que abre algo al tocarla. En una celda va un `BotonDeFila`, que es el que lo abre. */
+/**
+ * Una fila que abre algo al tocarla: lo avisa una flecha a la derecha. En una celda va un
+ * `BotonDeFila`, que es el que lo abre.
+ */
 export function FilaQueAbre({ celdas }: PropsDeFila) {
   return (
     <tr
@@ -104,12 +108,12 @@ export function FilaQueAbre({ celdas }: PropsDeFila) {
         currentTarget.querySelector('button')?.click();
       }}
     >
-      <Celdas celdas={celdas} />
+      <Celdas celdas={celdas} alFinal={<ChevronRight className={estilos.flecha} />} />
     </tr>
   );
 }
 
-function Celdas({ celdas }: PropsDeFila) {
+function Celdas({ celdas, alFinal }: PropsDeFila & { alFinal?: ReactNode }) {
   const columnas = useContext(Columnas);
   return columnas.map((columna, i) => {
     const celda = celdas[i];
@@ -118,12 +122,13 @@ function Celdas({ celdas }: PropsDeFila) {
       <td key={columna} role="cell" data-vacia={vacia || undefined}>
         <span className={estilos.columna}>{columna}</span>
         <div className={estilos.dato}>{celda}</div>
+        {i === columnas.length - 1 && alFinal}
       </td>
     );
   });
 }
 
-/** Lo que se lee en la fila, y se puede tocar y recorrer con el teclado. */
+/** Lo que se lee en la fila. Se ve como texto, y es un botón para llegar con el teclado. */
 export function BotonDeFila(props: Omit<ComponentProps<'button'>, 'className' | 'style'>) {
   return <button type="button" {...props} className={estilos['boton-de-fila']} />;
 }
