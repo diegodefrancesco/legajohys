@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { anotarLaIp, IP_DEL_VISITANTE } from '@/lib/pedido/ip';
 import { origenDelPedido } from '@/lib/pedido/origen';
 
@@ -19,6 +19,8 @@ const ipDe = (valor: string, entorno?: Record<string, string | undefined>) =>
   alEntrar({ 'x-ip-del-hosting': valor, 'x-forwarded-for': '192.0.2.9' }, entorno);
 
 describe('la IP', () => {
+  afterEach(() => void vi.unstubAllGlobals());
+
   it('sale solo del encabezado que nombra la variable', () => {
     expect(ipDe('203.0.113.10')).toBe('203.0.113.10');
     expect(ipDe('2001:db8::7')).toBe('2001:db8::7');
@@ -36,6 +38,28 @@ describe('la IP', () => {
     const headers = new Headers({ 'x-ip-del-hosting': '203.0.113.10' });
     anotarLaIp(headers, ENTORNO);
     headers.set('x-ip-del-hosting', '192.0.2.9');
+    expect(origenDelPedido(headers, ENTORNO).ip).toBe('203.0.113.10');
+  });
+
+  it('en Netlify sale de su objeto, y nunca del encabezado, que ahí no llega', () => {
+    const enNetlify = { ...ENTORNO, ENCABEZADO_IP: 'X-NF-Client-Connection-IP' };
+    const inventada = { 'x-nf-client-connection-ip': '192.0.2.9', 'x-forwarded-for': '192.0.2.9' };
+    expect(alEntrar(inventada, enNetlify)).toBeNull();
+    for (const context of [undefined, null, {}]) {
+      vi.stubGlobal('Netlify', { context });
+      expect(alEntrar(inventada, enNetlify)).toBeNull();
+    }
+    vi.stubGlobal('Netlify', { context: { ip: '203.0.113.10' } });
+    expect(alEntrar(inventada, enNetlify)).toBe('203.0.113.10');
+    // Con otro servicio adelante, vale el encabezado que eligió quien instala.
+    expect(ipDe('203.0.113.20')).toBe('203.0.113.20');
+  });
+
+  it('si el envío pasa de una página a otra, sigue siendo la de quien entró', () => {
+    const headers = new Headers({ 'x-ip-del-hosting': '203.0.113.10' });
+    anotarLaIp(headers, ENTORNO);
+    headers.set('x-ip-del-hosting', '192.0.2.9');
+    anotarLaIp(headers, ENTORNO);
     expect(origenDelPedido(headers, ENTORNO).ip).toBe('203.0.113.10');
   });
 

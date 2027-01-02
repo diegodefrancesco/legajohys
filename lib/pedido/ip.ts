@@ -5,19 +5,31 @@ import { leerVariable } from '../variables';
 /** Dónde anota `proxy.ts` la IP de quien entra. */
 export const IP_DEL_VISITANTE = 'x-ip-del-visitante';
 
+/** Netlify lo saca del pedido antes de la entrada, y deja la IP en un objeto propio. */
+const EL_DE_NETLIFY = 'x-nf-client-connection-ip';
+type ConNetlify = { Netlify?: { context?: { ip?: string } | null } };
+
 /**
- * Anota la IP que informa el hosting, en el encabezado que nombra la variable. Se lee en la entrada
- * porque un hosting puede sumar pasos propios, y más adentro se ve la IP de esos pasos.
+ * Anota la IP que informa el hosting. Se lee en la entrada porque un hosting puede sumar pasos
+ * propios, y más adentro se ve la IP de esos pasos.
  *
  * Siempre se pisa: lo que haya mandado quien entra no vale. Y va firmada, para que tampoco valga la
- * de un pedido que llegue adentro sin pasar por la entrada.
+ * de un pedido que llegue adentro sin pasar por la entrada. La que ya trae la firma se deja: es un
+ * envío que Next.js pasa de una página a otra, y ahora viene del servidor.
  */
 export function anotarLaIp(headers: Headers, entorno: Entorno = process.env): void {
-  const nombre = leerVariable('ENCABEZADO_IP', entorno);
-  const ip = /^[\w-]+$/.test(nombre) ? headers.get(nombre)?.trim() : undefined;
+  if (ipAnotada(headers, entorno)) return;
+  const ip = ipDelHosting(headers, entorno)?.trim();
   const firma = ip && firmar(ip, entorno);
   headers.delete(IP_DEL_VISITANTE);
   if (firma) headers.set(IP_DEL_VISITANTE, `${firma} ${ip}`);
+}
+
+/** Sale del encabezado que nombra la variable, y en Netlify, de su objeto. */
+function ipDelHosting(headers: Headers, entorno: Entorno): string | null | undefined {
+  const nombre = leerVariable('ENCABEZADO_IP', entorno).toLowerCase();
+  if (nombre === EL_DE_NETLIFY) return (globalThis as ConNetlify).Netlify?.context?.ip;
+  return /^[\w-]+$/.test(nombre) ? headers.get(nombre) : undefined;
 }
 
 /** La IP que anotó la entrada, o nada si falta o no la firmó esta instalación. */
