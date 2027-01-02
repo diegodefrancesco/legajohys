@@ -7,7 +7,7 @@ import type { Respuesta } from '../formulario';
 import { nuevoId } from '../id';
 import { origenDelPedido } from '../pedido/origen';
 import { variablesQueFaltan } from '../variables';
-import { type CookieDeSesion, DURA_COMO_MAXIMO } from './herramienta';
+import type { CookieDeSesion } from './herramienta';
 import type { Contexto } from './ingresar';
 import type { ConLimite } from './limite';
 
@@ -30,8 +30,10 @@ export async function contextoDelEnvio(datos: FormData): Promise<Contexto> {
 
 /**
  * Hace lo que pide un formulario que se abre sin usuario. Con una variable que falta o está mal no
- * hace nada, aunque lo mande un programa sin abrir la pantalla: el ingreso dice cuál es. Si falla, lo dice arriba del botón: con otra pantalla se
- * perdería lo escrito. El motivo queda en el registro del servidor.
+ * hace nada, aunque lo mande un programa sin abrir la pantalla: el ingreso dice cuál es.
+ *
+ * Si falla, lo dice arriba del botón: con otra pantalla se perdería lo escrito. El motivo queda en
+ * el registro del servidor.
  */
 export async function responder<R>(
   hacer: () => Promise<R>,
@@ -62,14 +64,7 @@ export function noEntro(
   }
 }
 
-/**
- * Le entrega al navegador la sesión recién abierta. Si no se pidió que quede, la olvida al
- * cerrarse. Cuándo vence lo decide igual la base.
- */
-export async function recordarSesion(
-  { nombre, valor, opciones }: CookieDeSesion,
-  { queda = false }: { queda?: boolean } = {},
-): Promise<void> {
-  const dura = queda ? { maxAge: DURA_COMO_MAXIMO } : {};
-  (await cookies()).set(nombre, valor, { ...opciones, ...dura });
+/** Le entrega al navegador la sesión recién abierta. Cuándo vence lo decide igual la base. */
+export async function recordarSesion({ nombre, valor, opciones }: CookieDeSesion): Promise<void> {
+  (await cookies()).set(nombre, valor, opciones);
 }

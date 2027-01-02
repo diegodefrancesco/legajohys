@@ -26,13 +26,24 @@ vi.mock('better-auth/crypto', async (original) => {
 
 const MARTA = { correo: 'marta@ejemplo.com', contrasena: CONTRASENA };
 
-async function adentro(datos: typeof MARTA, contexto: Parameters<typeof ingresar>[1]) {
+async function adentro(
+  datos: Parameters<typeof ingresar>[0],
+  contexto: Parameters<typeof ingresar>[1],
+) {
   const respuesta = await ingresar(datos, contexto);
   if (respuesta.estado !== 'bien') throw new Error(`No entró: ${respuesta.estado}`);
   return respuesta.resultado;
 }
 
 describe('ingresar', () => {
+  it('el navegador la recuerda 30 días solo si se pidió que quede', async () => {
+    const { envio } = await instalacionConUsuarios();
+    const sin = await adentro(MARTA, envio());
+    expect(sin.opciones).not.toHaveProperty('maxAge');
+    const con = await adentro({ ...MARTA, queda: true }, envio());
+    expect(con.opciones).toMatchObject({ maxAge: 30 * 24 * 60 * 60 });
+  });
+
   it('entra con mayúsculas y espacios en el correo, y queda anotado', async () => {
     const { base, entorno, envio, lineas } = await instalacionConUsuarios();
     const cookie = await adentro({ ...MARTA, correo: '  Marta@EJEMPLO.com ' }, envio());

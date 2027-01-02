@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, index, inet, integer, pgTable, text, uuid } from 'drizzle-orm/pg-core';
+import { boolean, check, index, inet, integer, pgTable, text, uuid } from 'drizzle-orm/pg-core';
 import { momento } from './momento';
 
 export type Rol = 'propietario' | 'colaborador';
@@ -65,6 +65,8 @@ export const sesiones = pgTable(
     ingreso: momento('ingreso').notNull(),
     ultimoUso: momento('ultimo_uso').notNull(),
     vence: momento('vence').notNull(),
+    /** Si se marcó «No cerrar sesión». Si no, vence mucho antes. */
+    queda: boolean('queda').notNull().default(false),
   },
   (t) => [
     index('sesiones_por_usuario').on(t.usuarioId),

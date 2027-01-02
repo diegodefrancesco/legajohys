@@ -6,7 +6,7 @@ import { sesiones } from '../db/tablas';
 import type { Entorno } from '../instalacion-de-prueba';
 import { type Origen, origenDelPedido } from '../pedido/origen';
 import { sinContarDatos } from './falla';
-import { DURA_COMO_MAXIMO, DURA_SIN_USO, herramienta } from './herramienta';
+import { DURA_COMO_MAXIMO, duraSinUso, herramienta } from './herramienta';
 import { quienEs, type Usuario } from './usuarios';
 
 /** Cada cuánto se anota que una sesión se usó: así mirar pantallas no escribe en la base. */
@@ -40,7 +40,7 @@ export async function leerSesion(
         .update(sesiones)
         .set({
           ultimoUso: new Date(ahora),
-          vence: new Date(Math.min(ahora + DURA_SIN_USO * 1000, tope)),
+          vence: new Date(Math.min(ahora + duraSinUso(session.queda) * 1000, tope)),
         })
         // Entre varias pantallas a la vez, escribe una.
         .where(

@@ -9,10 +9,10 @@ const DIA = 24 * HORA;
 const INICIO = new Date('2027-01-01T12:00:00Z').getTime();
 const despuesDe = (tiempo: number) => ponerElReloj(new Date(INICIO + tiempo));
 
-async function adentro() {
+async function adentro({ queda = true } = {}) {
   despuesDe(0);
   const { base, entorno, envio } = await instalacionConUsuarios();
-  const datos = { correo: 'pedro@ejemplo.com', contrasena: CONTRASENA };
+  const datos = { correo: 'pedro@ejemplo.com', contrasena: CONTRASENA, queda };
   const respuesta = await ingresar(datos, envio());
   if (respuesta.estado !== 'bien') throw new Error('No entró.');
   const headers = conLaCookie(respuesta.resultado);
@@ -36,6 +36,21 @@ describe('cuánto dura una sesión', () => {
     // Y usarla le da otros 7.
     despuesDe(12 * DIA);
     expect(await otra.sigue()).toBe(true);
+  });
+
+  it('si no se pidió que quede, sin uso dura 12 horas', async () => {
+    const { sigue } = await adentro({ queda: false });
+    despuesDe(12 * HORA + 1);
+    expect(await sigue()).toBe(false);
+
+    const otra = await adentro({ queda: false });
+    despuesDe(11 * HORA);
+    expect(await otra.sigue()).toBe(true);
+    // Y usarla le da otras 12, y no 7 días.
+    despuesDe(22 * HORA);
+    expect(await otra.sigue()).toBe(true);
+    despuesDe(34 * HORA + 1);
+    expect(await otra.sigue()).toBe(false);
   });
 
   it('usada todos los días, a los 30 se termina', async () => {

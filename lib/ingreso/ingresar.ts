@@ -26,11 +26,11 @@ export type ErroresDe<Campo extends string> = {
 
 /** Ingresa con correo y contraseña. La cookie vale recién cuando esto termina bien. */
 export async function ingresar(
-  datos: { correo: string; contrasena: string },
+  datos: { correo: string; contrasena: string; queda?: boolean },
   { pedido, origen, base = obtenerBase(), entorno = process.env }: Contexto,
 ): Promise<ConLimite<CookieDeSesion> | ErroresDe<'correo' | 'contrasena'>> {
   const correo = emprolijarCorreo(datos.correo);
-  const { contrasena } = datos;
+  const { contrasena, queda } = datos;
   // Antes de calcular nada, y sin contarlo como un error: todavía no se probó ninguna contraseña.
   const errores = {
     ...(!esCorreo(correo) && {
@@ -47,7 +47,11 @@ export async function ingresar(
       { pedido, sobre: usuario?.id ?? huellaDelCorreo(correo, entorno), ip: origen.ip },
       {
         async comprobar(operacion) {
-          const cookie = await abrirSesion(operacion, { correo, contrasena }, { entorno, origen });
+          const cookie = await abrirSesion(
+            operacion,
+            { correo, contrasena },
+            { entorno, origen, queda },
+          );
           if (!cookie || !usuario) return { buena: false };
           await anotar(
             { quien: quienEs(usuario), origen, pedido },

@@ -14,8 +14,11 @@ const MINUTO = 60;
 const HORA = 60 * MINUTO;
 const DIA = 24 * HORA;
 
-/** Una sesión sin uso. */
-export const DURA_SIN_USO = 7 * DIA;
+/**
+ * Una sesión sin uso. Si no se pidió que quede, mucho menos: el navegador la tendría que olvidar al
+ * cerrarse, pero un celular puede seguir abierto por detrás.
+ */
+export const duraSinUso = (queda: boolean) => (queda ? 7 * DIA : 12 * HORA);
 /** Una sesión, aunque se use todos los días. También la cookie, si se pidió no cerrarla. */
 export const DURA_COMO_MAXIMO = 30 * DIA;
 
@@ -41,7 +44,11 @@ export function cookieDeSesion(entorno: Entorno) {
  */
 export function herramienta(
   base: Base,
-  { entorno = process.env, origen }: { entorno?: Entorno; origen?: Origen } = {},
+  {
+    entorno = process.env,
+    origen,
+    queda = false,
+  }: { entorno?: Entorno; origen?: Origen; queda?: boolean } = {},
 ) {
   const { nombre, opciones } = cookieDeSesion(entorno);
   return betterAuth({
@@ -80,7 +87,8 @@ export function herramienta(
         updatedAt: 'ultimoUso',
         expiresAt: 'vence',
       },
-      expiresIn: DURA_SIN_USO,
+      additionalFields: { queda: { type: 'boolean', required: true, input: false } },
+      expiresIn: duraSinUso(queda),
       // El uso lo anota LegajoHYS, que además cuida los 30 días.
       disableSessionRefresh: true,
     },
@@ -114,6 +122,7 @@ export function herramienta(
           before: async (sesion) => ({
             data: {
               ...sesion,
+              queda,
               ipAddress: origen?.ip ?? null,
               userAgent: [origen?.navegador, origen?.sistema].filter(Boolean).join(' en ') || null,
             },
@@ -138,19 +147,21 @@ export function herramienta(
 export type CookieDeSesion = {
   nombre: string;
   valor: string;
-  opciones: ReturnType<typeof cookieDeSesion>['opciones'];
+  opciones: ReturnType<typeof cookieDeSesion>['opciones'] & { maxAge?: number };
 };
 
 /**
  * Comprueba el correo y la contraseña, y abre una sesión. Si alguno no es, no devuelve nada, y
  * tarda lo mismo en los dos casos.
+ *
+ * Si no se pidió que `queda`, el navegador la olvida al cerrarse.
  */
 export async function abrirSesion(
   base: Base,
   { correo, contrasena }: { correo: string; contrasena: string },
-  contexto: { entorno?: Entorno; origen?: Origen },
+  contexto: { entorno?: Entorno; origen?: Origen; queda?: boolean },
 ): Promise<CookieDeSesion | undefined> {
-  const { entorno = process.env } = contexto;
+  const { entorno = process.env, queda } = contexto;
   const { nombre, opciones } = cookieDeSesion(entorno);
   try {
     const { headers } = await herramienta(base, contexto).api.signInEmail({
@@ -159,7 +170,8 @@ export async function abrirSesion(
     });
     const puesta = parseSetCookieHeader(headers.get('set-cookie') ?? '').get(nombre);
     if (!puesta) throw new Error('La herramienta no abrió la sesión.');
-    return { nombre, valor: puesta.value, opciones };
+    const dura = queda ? { maxAge: DURA_COMO_MAXIMO } : {};
+    return { nombre, valor: puesta.value, opciones: { ...opciones, ...dura } };
   } catch (error) {
     if (esRechazo(error)) return undefined;
     throw error;
