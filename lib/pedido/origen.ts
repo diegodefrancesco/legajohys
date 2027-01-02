@@ -1,6 +1,7 @@
 import { isIP } from 'node:net';
 import { userAgent } from 'next/server';
-import { IP_DEL_VISITANTE } from './ip';
+import type { Entorno } from '../instalacion-de-prueba';
+import { ipAnotada } from './ip';
 
 /** Desde dónde llegó un pedido. Lo que no se sabe va vacío. */
 export type Origen = { ip: string | null; navegador: string | null; sistema: string | null };
@@ -42,13 +43,13 @@ function deLaLista(lista: Readonly<Record<string, string>>, nombre = ''): string
 }
 
 /** La IP, el navegador y el sistema desde los que llegó un pedido. Nunca falla. */
-export function origenDelPedido(headers: Headers): Origen {
-  return { ip: ipDe(headers), ...aparatoDe(headers) };
+export function origenDelPedido(headers: Headers, entorno?: Entorno): Origen {
+  return { ip: ipDe(headers, entorno), ...aparatoDe(headers) };
 }
 
 /** Sale solo de lo que anotó la entrada: cualquier otro encabezado lo puede inventar quien entra. */
-function ipDe(headers: Headers): string | null {
-  const ip = headers.get(IP_DEL_VISITANTE)?.trim() ?? '';
+function ipDe(headers: Headers, entorno?: Entorno): string | null {
+  const ip = ipAnotada(headers, entorno) ?? '';
   // Una sola y bien escrita. Con el «%» de una red interna, la base no la acepta.
   return isIP(ip) !== 0 && !ip.includes('%') ? ip : null;
 }

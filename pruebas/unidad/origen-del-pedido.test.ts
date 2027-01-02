@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { anotarLaIp, IP_DEL_VISITANTE } from '@/lib/pedido/ip';
 import { origenDelPedido } from '@/lib/pedido/origen';
 
-const ENTORNO = { ENCABEZADO_IP: 'x-ip-del-hosting' };
+const ENTORNO = {
+  ENCABEZADO_IP: 'x-ip-del-hosting',
+  BETTER_AUTH_SECRET: 'clave-de-las-pruebas-para-firmar-la-ip',
+};
 /** Lo que manda el navegador pasa primero por la entrada, y después lo lee la aplicación. */
 const alEntrar = (
   mandado: Record<string, string>,
@@ -10,7 +13,7 @@ const alEntrar = (
 ) => {
   const headers = new Headers(mandado);
   anotarLaIp(headers, entorno);
-  return origenDelPedido(headers).ip;
+  return origenDelPedido(headers, entorno).ip;
 };
 const ipDe = (valor: string, entorno?: Record<string, string | undefined>) =>
   alEntrar({ 'x-ip-del-hosting': valor, 'x-forwarded-for': '192.0.2.9' }, entorno);
@@ -26,19 +29,50 @@ describe('la IP', () => {
     const inventada = { [IP_DEL_VISITANTE]: '192.0.2.9' };
     expect(alEntrar({ ...inventada, 'x-ip-del-hosting': '203.0.113.10' })).toBe('203.0.113.10');
     expect(alEntrar(inventada)).toBeNull();
-    expect(alEntrar(inventada, {})).toBeNull();
+    expect(alEntrar(inventada, { ...ENTORNO, ENCABEZADO_IP: '' })).toBeNull();
   });
 
   it('es la de la entrada, aunque un paso del hosting cambie después su encabezado', () => {
     const headers = new Headers({ 'x-ip-del-hosting': '203.0.113.10' });
     anotarLaIp(headers, ENTORNO);
     headers.set('x-ip-del-hosting', '192.0.2.9');
-    expect(origenDelPedido(headers).ip).toBe('203.0.113.10');
+    expect(origenDelPedido(headers, ENTORNO).ip).toBe('203.0.113.10');
+  });
+
+  it('no vale la de un pedido que llega sin pasar por la entrada', () => {
+    const headers = new Headers({ 'x-ip-del-hosting': '203.0.113.10' });
+    anotarLaIp(headers, ENTORNO);
+    const firma = headers.get(IP_DEL_VISITANTE)!.split(' ')[0]!;
+    for (const mandada of [
+      '192.0.2.9',
+      ' 192.0.2.9',
+      `${firma} 192.0.2.9`,
+      `${firma.slice(1)} 203.0.113.10`,
+      `${'ñ'.repeat(32)} 203.0.113.10`,
+      `${'0'.repeat(64)} 203.0.113.10`,
+      firma,
+      '',
+    ]) {
+      const directo = new Headers({ [IP_DEL_VISITANTE]: mandada });
+      expect(origenDelPedido(directo, ENTORNO).ip, mandada).toBeNull();
+    }
+  });
+
+  it('no vale la que firmó otra instalación, ni se firma sin la clave', () => {
+    const headers = new Headers({ 'x-ip-del-hosting': '203.0.113.10' });
+    anotarLaIp(headers, ENTORNO);
+    const otra = { ...ENTORNO, BETTER_AUTH_SECRET: 'otra-clave-de-las-pruebas-para-la-ip' };
+    expect(origenDelPedido(headers, otra).ip).toBeNull();
+    for (const BETTER_AUTH_SECRET of [undefined, '', ' ']) {
+      const sinClave = { ...ENTORNO, BETTER_AUTH_SECRET };
+      expect(ipDe('203.0.113.10', sinClave)).toBeNull();
+      expect(origenDelPedido(headers, sinClave).ip).toBeNull();
+    }
   });
 
   it('sin la variable, o con una que no sirve, queda vacía', () => {
     for (const mala of [undefined, '', ' ', 'con espacios', 'raro:', 'ñandú']) {
-      expect(ipDe('203.0.113.10', { ENCABEZADO_IP: mala }), mala).toBeNull();
+      expect(ipDe('203.0.113.10', { ...ENTORNO, ENCABEZADO_IP: mala }), mala).toBeNull();
     }
   });
 

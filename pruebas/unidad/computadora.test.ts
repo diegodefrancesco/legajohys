@@ -10,7 +10,7 @@ describe('las variables para trabajar en la computadora', () => {
     expect(variablesQueFaltan(entorno)).toEqual([]);
     const headers = new Headers({ 'x-forwarded-for': '::1' });
     anotarLaIp(headers, entorno);
-    expect(origenDelPedido(headers).ip).toBe('::1');
+    expect(origenDelPedido(headers, entorno).ip).toBe('::1');
   });
 
   it('se pueden cambiar o vaciar, menos la base', () => {

@@ -5,7 +5,7 @@ import type { Client } from 'pg';
 import { onTestFinished, vi } from 'vitest';
 import { ingresoFicticio } from '@/datos-ficticios/ingreso';
 import { DIRECCION_DE_LA_COMPUTADORA } from '@/lib/computadora';
-import { IP_DEL_VISITANTE } from '@/lib/pedido/ip';
+import { anotarLaIp } from '@/lib/pedido/ip';
 import { actualizarLaBase } from '@/lib/db/actualizar';
 import type { Base } from '@/lib/db/base';
 import { conectar, crearPool } from '@/lib/db/conexion';
@@ -91,10 +91,12 @@ export async function instalacionConUsuarios() {
 
 /** Lo que manda el navegador después de ingresar. */
 export function conLaCookie({ nombre, valor }: { nombre: string; valor: string }): Headers {
-  return new Headers({
+  const headers = new Headers({
     cookie: `${nombre}=${encodeURIComponent(valor)}`,
-    [IP_DEL_VISITANTE]: '203.0.113.10',
+    'x-ip-del-hosting': '203.0.113.10',
   });
+  anotarLaIp(headers, { ...ENTORNO_DE_PRUEBA, ENCABEZADO_IP: 'x-ip-del-hosting' });
+  return headers;
 }
 
 /** Adelanta o atrasa el reloj de la aplicación. El de la base sigue igual. */

@@ -58,7 +58,7 @@ export async function leerSesion(
       usuario,
       sesion: session.id,
       quien: quienEs(usuario),
-      origen: origenDelPedido(headers),
+      origen: origenDelPedido(headers, entorno),
     };
   });
 }
