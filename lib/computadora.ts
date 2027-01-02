@@ -18,6 +18,8 @@ const DE_LA_COMPUTADORA = {
   BETTER_AUTH_URL: 'http://localhost:3000',
   CRON_SECRET: 'clave-de-la-computadora-para-la-tarea-diaria',
   CLAVE_DE_LOS_FICTICIOS: 'faro tortuga mandarina',
+  // Lo completa Next con la conexión que recibe. Sin esto no se frena a quien prueba contraseñas.
+  ENCABEZADO_IP: 'x-forwarded-for',
 };
 
 /**
