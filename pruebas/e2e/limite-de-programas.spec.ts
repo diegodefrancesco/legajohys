@@ -2,7 +2,8 @@ import { expect, type Page, test } from '@playwright/test';
 import { abrir, direccion, PARTES } from './ayudas';
 
 const PAGINAS = {
-  'la provisoria': '/',
+  'la de inicio': '/',
+  'la del ingreso': '/ingresar?volver=/muestra',
   'la de muestra': '/muestra/con-barra',
   'la del registro': '/registro-de-actividad',
   'la que no existe': '/cualquier-cosa',
@@ -98,7 +99,7 @@ test('otro sitio no puede mostrar LegajoHYS adentro de una página suya', async 
       body: `<iframe src="${direccion('/')}"></iframe>`,
     }),
   );
-  const adentro = page.frameLocator('iframe').getByText('en construcción');
+  const adentro = page.frameLocator('iframe').getByText('Todavía no hay empresas');
   await page.goto(otroSitio, { waitUntil: 'networkidle' });
   await expect(adentro).toHaveCount(0);
 

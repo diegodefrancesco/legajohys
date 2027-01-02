@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { abrir, direccion, franja } from './ayudas';
 
 const NO_EXISTE = 'Esto no existe, o no tenés acceso';
-const EN_CONSTRUCCION = 'LegajoHYS está en construcción.';
+const INICIO = 'Inicio';
 const DE_LA_MUESTRA =
   /Página de muestra|Piezas sueltas|Marco con|Consultora Ejemplo|Planta Norte|Volver al índice/;
 
@@ -49,7 +49,7 @@ test('lo que no existe y la muestra sin la marca dan exactamente lo mismo', asyn
   await apareceLaFranja(page);
 
   await page.getByRole('link', { name: 'Volver al inicio' }).click();
-  await expect(page.getByRole('heading', { name: EN_CONSTRUCCION })).toBeVisible();
+  await expect(page.getByRole('heading', { name: INICIO })).toBeVisible();
 });
 
 test('sin la marca, tampoco llega nada de la muestra desde un enlace', async ({ page }) => {
@@ -81,14 +81,14 @@ test('una falla del servidor dice que no se pudo cargar, sin ningún detalle', a
 
   // Sigue fallando: igual se puede salir, sin los botones del navegador.
   await page.getByRole('link', { name: 'Volver al inicio' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(EN_CONSTRUCCION);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(INICIO);
 });
 
 test('de una falla en la pantalla también se sale al inicio', async ({ page }) => {
   await abrir(page, '/muestra/estados');
   await page.getByRole('button', { name: 'Provocar una falla en la pantalla' }).click();
   await page.getByRole('link', { name: 'Volver al inicio' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(EN_CONSTRUCCION);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(INICIO);
 });
 
 test('una falla en la pantalla también, y al reintentar anda', async ({ page }) => {

@@ -3,7 +3,9 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import { escapeIdentifier } from 'pg';
 import { type DatosFicticios, datosFicticios } from '@/datos-ficticios';
 import indice from '@/drizzle/meta/_journal.json';
+import { revisarContrasena } from '../ingreso/contrasena';
 import { type Entorno, esInstalacionDePrueba } from '../instalacion-de-prueba';
+import { leerVariable } from '../variables';
 import { type Cambio, cambiosAplicados, cambiosPendientes } from './cambios';
 import { conCandado } from './candado';
 import { conectar, ErrorDeLaBase, leerDireccion } from './conexion';
@@ -30,6 +32,15 @@ export async function reponerLosDatos({
       'Esta instalación no está marcada como de prueba, y este comando borra todo. No se tocó nada.',
     );
   }
+  const contrasena = leerVariable('CLAVE_DE_LOS_FICTICIOS', entorno);
+  const problema = contrasena
+    ? revisarContrasena(contrasena)
+    : 'Falta, y es la contraseña de los usuarios ficticios.';
+  if (problema) {
+    throw new ErrorDeLaBase(
+      `Revisá la variable CLAVE_DE_LOS_FICTICIOS. ${problema} No se tocó nada.`,
+    );
+  }
   const direccion = leerDireccion(entorno);
   if (!(await confirmar(direccion))) return false;
 
@@ -52,7 +63,7 @@ export async function reponerLosDatos({
           await base.execute(sql`select set_config('legajohys.vaciar_actividad', 'si', true)`);
           await base.execute(`truncate table ${tablas.join(', ')} restart identity`);
         }
-        for (const grupo of datos) await grupo.cargar(base);
+        for (const grupo of datos) await grupo.cargar(base, contrasena);
       });
     });
     return true;

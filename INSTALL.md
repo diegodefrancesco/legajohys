@@ -206,12 +206,12 @@ Hasta que la tarea corra por primera vez, y cada vez que pasen más de 48 horas 
 
 No hay que bajar nada de una tienda. LegajoHYS se usa desde el navegador o, si lo agregás a la pantalla de inicio, en su propia ventana, como una aplicación más. De las dos formas necesita conexión a internet. Cada persona del equipo entra desde su propio celular, con su propio usuario.
 
-1. Abrí en el celular la dirección de tu sitio e ingresá con tu correo y tu contraseña.
+1. Abrí en el celular la dirección de tu sitio e ingresá con tu correo y tu contraseña. Si el celular es tuyo, marcá **No cerrar sesión**: si no, te la vuelve a pedir al cerrarlo o a las 12 horas sin uso.
 2. Si querés tenerlo a mano, agregalo a la pantalla de inicio. Desde ese ícono se abre sin la barra del navegador. Tocá tus iniciales, arriba a la derecha, y después **Instalar en el celular**. También podés hacerlo desde el navegador:
    - **iPhone:** en Safari, tocá **Compartir → Agregar a inicio**. Si te ofrece abrirlo como aplicación web, dejalo activado. La primera vez que lo abras desde el ícono te va a pedir que ingreses de nuevo.
    - **Android:** en Chrome, abrí el menú de los tres puntos y tocá **Agregar a la pantalla principal**. Si te da a elegir, tocá **Instalar**.
    - **Los enlaces que te llegan por correo,** en el iPhone, se abren en el navegador y no en la aplicación: ahí también puede pedirte que ingreses.
-3. Ponele bloqueo de pantalla al celular: la sesión queda abierta.
+3. Ponele bloqueo de pantalla al celular: si marcaste **No cerrar sesión**, queda abierta.
 
 **Si vas a un lugar sin señal,** bajá antes los checklists y la constancia de visita en blanco, e imprimilos: ya traen los datos de la empresa y del lugar. Al volver, subilos completados en PDF, o cargalos en LegajoHYS con el día en que los hiciste.
 
@@ -236,7 +236,7 @@ Normalmente la contraseña se recupera por correo. Si además el correo dejó de
 1. Entrá a tu cuenta del hosting y abrí la lista de variables de entorno (la misma del Paso 5).
 2. Agregá la variable **`CLAVE_DE_EMERGENCIA`** y, como valor, una clave nueva de 20 caracteres o más. Si es más corta, LegajoHYS no la acepta. Cada clave sirve **una sola vez**.
 3. Volvé a publicar el sitio, para que LegajoHYS lea la variable nueva.
-4. En la pantalla de ingreso, poné tu correo y esa clave, y elegí una contraseña nueva.
+4. En la pantalla de ingreso, tocá **Entrar con la clave de emergencia**. Escribí tu correo y esa clave, y elegí una contraseña nueva.
 5. Ya adentro, arreglá los datos del correo en **Configuración** y volvé a dibujar tu firma en **Mi perfil**: por seguridad, al entrar con esta clave se borra la que tenías guardada.
 6. **Borrá la variable del hosting y volvé a publicar.** Mientras siga ahí, LegajoHYS te lo recuerda en pantalla.
 

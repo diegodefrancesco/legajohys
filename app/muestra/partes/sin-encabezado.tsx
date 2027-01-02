@@ -8,7 +8,7 @@ import { Variantes } from './variantes';
 
 export function SinEncabezado({ opciones }: { opciones: Opciones }) {
   return (
-    <MarcoSinEncabezado consultora={consultoraDe(varianteDe(opciones))}>
+    <MarcoSinEncabezado ancho consultora={consultoraDe(varianteDe(opciones))}>
       <Pila>
         <h1>Marco sin encabezado</h1>
         <ControlesDeUnaParte />

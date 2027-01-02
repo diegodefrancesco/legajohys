@@ -39,12 +39,14 @@ export function Opciones<Valor extends string>({
 
 type PropsDeCasilla = Omit<ComponentProps<'input'>, 'className' | 'style' | 'type'> & {
   children: ReactNode;
+  /** Sin el recuadro, para una sola debajo de los campos de un formulario. */
+  suelta?: boolean;
 };
 
 /** Se marca o no se marca. */
-export function Casilla({ children, ...resto }: PropsDeCasilla) {
+export function Casilla({ children, suelta = false, ...resto }: PropsDeCasilla) {
   return (
-    <label className={estilos.opcion}>
+    <label className={`${estilos.opcion} ${suelta ? estilos.suelta : ''}`}>
       <input {...resto} type="checkbox" />
       {children}
     </label>

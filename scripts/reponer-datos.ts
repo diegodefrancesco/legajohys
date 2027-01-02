@@ -5,6 +5,7 @@ import { entornoDeLaComputadora, ErrorConocido, prenderLaBaseLocal } from '../li
 import { confirmarLaBase } from '../lib/confirmar-base';
 import { reponerLosDatos } from '../lib/db/reponer';
 import { type Entorno, esInstalacionDePrueba } from '../lib/instalacion-de-prueba';
+import { leerVariable } from '../lib/variables';
 import { correr } from './correr';
 
 const ARCHIVO = '.env.prueba';
@@ -32,11 +33,17 @@ function elegirLaInstalacion(cual: string | undefined): Entorno {
   if (cual === '--internet') {
     if (!existsSync(ARCHIVO)) {
       throw new ErrorConocido(
-        `Falta el archivo ${ARCHIVO}, con DATABASE_URL e INSTALACION_DE_PRUEBA de la instalación de prueba.`,
+        `Falta el archivo ${ARCHIVO}, con DATABASE_URL, INSTALACION_DE_PRUEBA y CLAVE_DE_LOS_FICTICIOS de la instalación de prueba.`,
       );
     }
     // Vale solo lo que dice el archivo, aunque haya otra dirección cargada.
-    return parseEnv(readFileSync(ARCHIVO, 'utf8'));
+    const entorno = parseEnv(readFileSync(ARCHIVO, 'utf8'));
+    if (!leerVariable('CLAVE_DE_LOS_FICTICIOS', entorno)) {
+      throw new ErrorConocido(
+        `Falta una línea en ${ARCHIVO}: CLAVE_DE_LOS_FICTICIOS=, con la contraseña que elijas para los usuarios ficticios. No se tocó nada.`,
+      );
+    }
+    return entorno;
   }
   throw new ErrorConocido('Usá pnpm datos:reponer o pnpm datos:reponer:internet.');
 }

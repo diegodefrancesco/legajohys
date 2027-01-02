@@ -10,7 +10,7 @@ type Accion = {
   datos?: Readonly<Record<string, DatoPropio>>;
   /** Las firmas conservan para siempre desde dónde se hicieron. */
   firma?: true;
-  /** La línea de un bloqueo, que va sumando intentos. Se anota solo con `sumarIntento`. */
+  /** La línea que va sumando intentos. Se anota solo con `sumarIntento`. */
   bloqueo?: true;
 };
 
@@ -26,6 +26,22 @@ export const ACCIONES = {
     frase: 'intentos de ingresar durante un bloqueo',
     bloqueo: true,
   },
+  // Las tres que siguen no dicen que fue ese usuario: no se sabe quién probaba.
+  'ingreso-fallido-de-un-usuario': {
+    clase: 'acceso',
+    frase: 'intentó ingresar como {cosa}, y no pudo',
+  },
+  'ingresos-fallidos-de-un-usuario': {
+    clase: 'acceso',
+    frase: 'intentos de ingresar como {cosa}',
+    bloqueo: true,
+  },
+  'ingresos-fallidos-de-nadie': {
+    clase: 'acceso',
+    frase: 'intentos de ingresar con datos que no son de ningún usuario',
+    bloqueo: true,
+  },
+  'entrar-con-emergencia': { clase: 'acceso', frase: 'entró con la clave de emergencia' },
   'acceso-negado': { clase: 'acceso', frase: 'intentó abrir {cosa}, y no tiene acceso' },
   'entrar-a-la-consulta': { clase: 'acceso', frase: 'entró a la página de consulta' },
 
@@ -37,6 +53,14 @@ export const ACCIONES = {
   },
   'descargar-copia': { clase: 'descarga', frase: 'descargó la copia de seguridad de {cosa}' },
 
+  'crear-instalacion': {
+    clase: 'cambio',
+    frase: 'creó la instalación, como primer propietario',
+  },
+  'cambiar-contrasena-por-correo': {
+    clase: 'cambio',
+    frase: 'cambió su contraseña, con un enlace por correo',
+  },
   crear: { clase: 'cambio', frase: 'creó {cosa}' },
   'subir-documento': { clase: 'cambio', frase: 'subió {cosa}' },
   modificar: { clase: 'cambio', frase: 'modificó {cosa}' },

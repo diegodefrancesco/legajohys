@@ -3,6 +3,7 @@ import { MarcoSinBarra } from '@/componentes/marco/sin-barra';
 import { Campos, Fila, Pila, Tarjeta } from '@/componentes/piezas/acomodar';
 import { Boton } from '@/componentes/piezas/boton';
 import { Campo, Desplegable } from '@/componentes/piezas/campo';
+import { CampoDeContrasena } from '@/componentes/piezas/campo-de-contrasena';
 import { Enlace } from '@/componentes/piezas/enlace';
 import { Estado } from '@/componentes/piezas/estado';
 import { Mensaje } from '@/componentes/piezas/mensaje';
@@ -96,10 +97,12 @@ export function Piezas({ opciones }: { opciones: Opciones }) {
               <option value="">Elegir…</option>
               <option value="deposito">Depósito</option>
             </Desplegable>
+            <CampoDeContrasena para="elegir" nombre="Contraseña" />
           </Campos>
           <Fila>
             <Casilla defaultChecked>Tiene vencimiento</Casilla>
             <Casilla>Mostrar los archivados</Casilla>
+            <Casilla suelta>Casilla suelta</Casilla>
           </Fila>
         </Tarjeta>
 

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useOffline } from 'next/offline';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import estilos from './enlace.module.css';
 
 // Si hay un cambio de pantalla en camino. Vale para toda la página, y no para cada enlace,
@@ -79,4 +79,9 @@ export function Enlace({ className = estilos.enlace, ...resto }: Props) {
       }}
     />
   );
+}
+
+/** Dos enlaces sueltos, uno debajo del otro, tan juntos como dos renglones. */
+export function EnlacesJuntos({ children }: { children: ReactNode }) {
+  return <div className={estilos.juntos}>{children}</div>;
 }

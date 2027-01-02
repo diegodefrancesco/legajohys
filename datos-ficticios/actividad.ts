@@ -3,15 +3,9 @@ import { fecha, numero, opcion, siNo, texto } from '@/lib/actividad/cambios';
 import { actividad, type FilaNueva } from '@/lib/db/tablas';
 import type { Origen } from '@/lib/pedido/origen';
 import type { DatosFicticios } from '.';
+import { ANA, CARLA, id, MARTA, PEDRO } from './ingreso';
 
 // Personas, empresas, lugares y direcciones inventados. Las IP son de las reservadas para ejemplos.
-
-const id = (numero: number) => `01900000-0000-7000-8000-${String(numero).padStart(12, '0')}`;
-
-const MARTA = { id: id(1), nombre: 'Marta Ejemplo' };
-const ANA = { id: id(2), nombre: 'Ana Ejemplo' };
-const PEDRO = { id: id(3), nombre: 'Pedro Ejemplo' };
-const CARLA = { id: id(4), nombre: 'Carla Ejemplo' };
 
 const EMPRESA = { id: id(11), nombre: 'Empresa Ejemplo SA' };
 const CONSTRUCTORA = { id: id(12), nombre: 'Constructora Ejemplo SRL' };
@@ -50,6 +44,7 @@ type Ejemplo = [
 
 const EJEMPLOS: Ejemplo[] = [
   // Lo de hace más de un año. La limpieza ya pasó por casi todas.
+  ['2025-11-03 18:00', MARTA, OFICINA, { accion: 'crear-instalacion' }],
   ['2025-11-05 09:40', MARTA, OFICINA, { accion: 'crear', cosa: { clase: 'empresa', ...EMPRESA } }],
   [
     '2025-11-05 10:15',
@@ -125,6 +120,7 @@ const EJEMPLOS: Ejemplo[] = [
     IPHONE,
     { accion: 'modificar', cosa: TRABAJADOR, cambios: [texto('DNI')], ...SUR },
   ],
+  ['2026-08-26 07:55', PEDRO, CELULAR, { accion: 'cambiar-contrasena-por-correo' }],
   [
     '2026-09-09 14:25',
     ANA,
@@ -133,6 +129,7 @@ const EJEMPLOS: Ejemplo[] = [
   ],
   ['2026-10-06 09:00', MARTA, OFICINA, { accion: 'archivar', cosa: PLANTILLA }],
   ['2026-10-07 09:30', MARTA, OFICINA, { accion: 'reactivar', cosa: PLANTILLA }],
+  ['2026-10-27 20:10', ANA, OFICINA, { accion: 'entrar-con-emergencia' }],
 
   // Las últimas semanas.
   ['2026-11-24 08:50', 'nadie', AFUERA, { accion: 'entrar-a-la-consulta', ...NORTE }],
@@ -141,6 +138,12 @@ const EJEMPLOS: Ejemplo[] = [
     'nadie',
     { ip: '192.0.2.77', navegador: 'Navegador desconocido', sistema: null },
     { accion: 'ingreso-fallido' },
+  ],
+  [
+    '2026-11-27 02:58',
+    'nadie',
+    AFUERA,
+    { accion: 'ingreso-fallido-de-un-usuario', cosa: { clase: 'usuario', ...PEDRO } },
   ],
   // Una en la que el hosting no informó la IP.
   [
@@ -295,8 +298,12 @@ const DE_RUTINA = MESES.flatMap((mes): Ejemplo[] => [
 const SIN_LIMPIAR = '2025-12-03 08:55';
 const LIMPIAS_HASTA = momento('2025-12-28 00:00');
 
-/** Las 2 de la mañana del bloqueo, y la hora de su último intento. */
-const BLOQUEO = [momento('2026-12-19 02:00'), momento('2026-12-19 04:00')] as const;
+/** Las que juntan intentos: cuándo fue el primero y el último, cuántos y de qué. */
+const JUNTOS = [
+  ['2026-12-19 02:00', '2026-12-19 04:00', 340, 'bloqueo-de-ingreso'],
+  ['2026-11-27 02:59', '2026-11-27 03:40', 295, 'ingresos-fallidos-de-un-usuario'],
+  ['2026-11-30 01:15', '2026-11-30 05:20', 300, 'ingresos-fallidos-de-nadie'],
+] as const;
 
 function momento(enArgentina: string): Date {
   return new Date(`${enArgentina.replace(' ', 'T')}:00-03:00`);
@@ -324,20 +331,21 @@ export function entradasDeEjemplo(): FilaNueva[] {
       return { ...fila, ip: null, navegador: null, sistema: null, limpiadaEl };
     },
   );
-  const bloqueo: FilaNueva = {
-    ...comienzoDeLaFila(
-      'bloqueo-de-ingreso',
-      { quien: { autor: 'sin-usuario' }, origen: AFUERA },
-      {},
-    ),
-    id: id(2_000),
-    cuando: BLOQUEO[0],
-    intentos: 340,
-    ultimoIntento: BLOQUEO[1],
-    pedido: id(2_001),
+  const juntos = JUNTOS.map(([primero, ultimo, intentos, accion], i): FilaNueva => ({
+    ...comienzoDeLaFila(accion, { quien: { autor: 'sin-usuario' }, origen: AFUERA }, {}),
+    ...(accion === 'ingresos-fallidos-de-un-usuario' && {
+      cosa: 'usuario',
+      cosaId: PEDRO.id,
+      cosaNombre: PEDRO.nombre,
+    }),
+    id: id(2_000 + i),
+    cuando: momento(primero),
+    intentos,
+    ultimoIntento: momento(ultimo),
+    pedido: id(2_100 + i),
     orden: 0,
-  };
-  return [...comunes, bloqueo];
+  }));
+  return [...comunes, ...juntos];
 }
 
 export const actividadFicticia: DatosFicticios = {

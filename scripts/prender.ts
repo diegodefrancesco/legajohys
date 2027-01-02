@@ -45,6 +45,7 @@ async function comprobarQueElPuertoEsteLibre(): Promise<void> {
         ),
       ),
     );
-    servidor.listen(PUERTO, () => servidor.close(() => libre()));
+    // En la misma dirección que la aplicación: en otra, Windows no avisa que está ocupado.
+    servidor.listen(PUERTO, 'localhost', () => servidor.close(() => libre()));
   });
 }

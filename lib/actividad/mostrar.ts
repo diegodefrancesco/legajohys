@@ -47,13 +47,16 @@ function fraseDe(fila: FilaDeActividad): string {
 
 function loQueHizo({ accion, cosa, cosaNombre, cuando, intentos, ultimoIntento }: FilaDeActividad) {
   // Puede faltar si la anotó una versión más nueva.
-  const frase = accionDe(accion)?.frase ?? 'hizo algo que esta versión de LegajoHYS no conoce';
+  const declarada = accionDe(accion)?.frase ?? 'hizo algo que esta versión de LegajoHYS no conoce';
+  const frase = cosa
+    ? declarada.replace('{cosa}', () => textoDeLaCosa(cosa, cosaNombre))
+    : declarada;
   if (intentos !== null && ultimoIntento !== null) {
     const entre = entreQueHoras(cuando, ultimoIntento);
     if (intentos === 1) return `1 ${frase.replace('intentos', 'intento')}, ${entre}`;
     return `${intentos} ${frase}, ${entre}`;
   }
-  return cosa ? frase.replace('{cosa}', () => textoDeLaCosa(cosa, cosaNombre)) : frase;
+  return frase;
 }
 
 function entreQueHoras(primero: Date, ultimo: Date): string {

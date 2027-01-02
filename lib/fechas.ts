@@ -50,3 +50,11 @@ export function esFecha(texto: string): boolean {
 export function mostrarFecha(fecha: string): string {
   return fecha.split('-').reverse().join('/');
 }
+
+/** Cuándo termina el día de un momento, en la hora de la instalación. */
+export function finDelDia(momento: Date): Date {
+  const [horas = 0, minutos = 0] = mostrarHora(momento).split(':').map(Number);
+  const MINUTO = 60_000;
+  const desdeElMinuto = Math.floor(momento.getTime() / MINUTO);
+  return new Date((desdeElMinuto + 24 * 60 - (horas * 60 + minutos)) * MINUTO);
+}

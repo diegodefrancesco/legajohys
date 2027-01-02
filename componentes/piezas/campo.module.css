@@ -62,3 +62,23 @@
 .error svg {
   --icono: var(--icono-chico);
 }
+
+/* El de contraseña, con el botón para verla adentro. */
+.con-boton {
+  position: relative;
+}
+
+.con-boton input {
+  padding-right: calc(var(--lado-boton-icono) + var(--espacio-3));
+}
+
+.con-boton button {
+  position: absolute;
+  inset: 0 var(--espacio-1) 0 auto;
+  margin-block: auto;
+}
+
+/* Edge dibuja el suyo. */
+.con-boton input::-ms-reveal {
+  display: none;
+}

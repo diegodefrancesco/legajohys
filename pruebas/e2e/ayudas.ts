@@ -1,10 +1,23 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
-import { INSTALACIONES } from './instalaciones';
+import { ENLACE_SIN_USAR, INSTALACIONES } from './instalaciones';
 
 export const PALETAS = ['Verde', 'Azul', 'Violeta', 'Grafito'];
 export const MODOS = ['Claro', 'Oscuro'];
 export const PARTES = ['piezas', 'con-barra', 'sin-barra', 'sin-encabezado', 'estados'];
+
+/** Las que se abren sin ingresar, y en qué instalación se ve cada una. */
+export const SIN_USUARIO: [ruta: string, instalacion: keyof typeof INSTALACIONES][] = [
+  ['/ingresar', 'ingreso'],
+  ['/ingresar', 'malConfigurada'],
+  ['/primer-acceso', 'sinEstrenar'],
+  ['/olvide-mi-contrasena', 'ingreso'],
+  ['/contrasena-nueva', 'ingreso'],
+  [`/contrasena-nueva?clave=${ENLACE_SIN_USAR}`, 'sinActividad'],
+  ['/clave-de-emergencia', 'ingreso'],
+  ['/clave-de-emergencia', 'sinActividad'],
+  ['/correos-de-prueba', 'ingreso'],
+];
 
 export function direccion(ruta: string, instalacion: keyof typeof INSTALACIONES = 'alDia'): string {
   return `http://localhost:${INSTALACIONES[instalacion].puerto}${ruta}`;

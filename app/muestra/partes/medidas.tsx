@@ -32,7 +32,7 @@ const MEDIDAS: Record<string, string> = {
   'Ancho logo': 'Lo máximo de ancho del logo de la consultora',
   'Ancho barra': 'La barra lateral',
   'Ancho barra contraída': 'La barra lateral, contraída',
-  'Ancho angosto': 'Lo máximo, en las pantallas sin encabezado',
+  'Ancho angosto': 'Lo máximo de un recuadro con un formulario largo, sin encabezado',
   'Ancho ventana': 'Lo máximo, en una ventana o un aviso',
   'Ancho texto': 'Lo máximo de un renglón de texto: cuántas veces su letra',
   Margen: 'Lo que queda libre alrededor del contenido',
