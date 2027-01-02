@@ -1,18 +1,39 @@
 import { describe, expect, it } from 'vitest';
+import { anotarLaIp, IP_DEL_VISITANTE } from '@/lib/pedido/ip';
 import { origenDelPedido } from '@/lib/pedido/origen';
 
-const ENTORNO = { ENCABEZADO_IP: 'x-ip-del-visitante' };
-const ipDe = (valor: string, entorno: Record<string, string | undefined> = ENTORNO) =>
-  origenDelPedido(
-    new Headers({ 'x-ip-del-visitante': valor, 'x-forwarded-for': '192.0.2.9' }),
-    entorno,
-  ).ip;
+const ENTORNO = { ENCABEZADO_IP: 'x-ip-del-hosting' };
+/** Lo que manda el navegador pasa primero por la entrada, y después lo lee la aplicación. */
+const alEntrar = (
+  mandado: Record<string, string>,
+  entorno: Record<string, string | undefined> = ENTORNO,
+) => {
+  const headers = new Headers(mandado);
+  anotarLaIp(headers, entorno);
+  return origenDelPedido(headers).ip;
+};
+const ipDe = (valor: string, entorno?: Record<string, string | undefined>) =>
+  alEntrar({ 'x-ip-del-hosting': valor, 'x-forwarded-for': '192.0.2.9' }, entorno);
 
 describe('la IP', () => {
   it('sale solo del encabezado que nombra la variable', () => {
     expect(ipDe('203.0.113.10')).toBe('203.0.113.10');
     expect(ipDe('2001:db8::7')).toBe('2001:db8::7');
-    expect(origenDelPedido(new Headers({ 'x-forwarded-for': '192.0.2.9' }), ENTORNO).ip).toBeNull();
+    expect(alEntrar({ 'x-forwarded-for': '192.0.2.9' })).toBeNull();
+  });
+
+  it('no vale la que mande quien entra', () => {
+    const inventada = { [IP_DEL_VISITANTE]: '192.0.2.9' };
+    expect(alEntrar({ ...inventada, 'x-ip-del-hosting': '203.0.113.10' })).toBe('203.0.113.10');
+    expect(alEntrar(inventada)).toBeNull();
+    expect(alEntrar(inventada, {})).toBeNull();
+  });
+
+  it('es la de la entrada, aunque un paso del hosting cambie después su encabezado', () => {
+    const headers = new Headers({ 'x-ip-del-hosting': '203.0.113.10' });
+    anotarLaIp(headers, ENTORNO);
+    headers.set('x-ip-del-hosting', '192.0.2.9');
+    expect(origenDelPedido(headers).ip).toBe('203.0.113.10');
   });
 
   it('sin la variable, o con una que no sirve, queda vacía', () => {
@@ -35,7 +56,7 @@ const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.1
 
 describe('el navegador y el sistema', () => {
   const aparatoDe = (texto: string) => {
-    const { navegador, sistema } = origenDelPedido(new Headers({ 'user-agent': texto }), {});
+    const { navegador, sistema } = origenDelPedido(new Headers({ 'user-agent': texto }));
     return [navegador, sistema];
   };
 
@@ -66,7 +87,7 @@ describe('el navegador y el sistema', () => {
   });
 
   it('si el aparato no dice nada, quedan vacíos', () => {
-    expect(origenDelPedido(new Headers(), {})).toEqual({
+    expect(origenDelPedido(new Headers())).toEqual({
       ip: null,
       navegador: null,
       sistema: null,

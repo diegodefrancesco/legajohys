@@ -17,7 +17,7 @@ const VACIOS = { nombre: '', apellido: ' ', correo: '', contrasena: '', consulto
 
 async function instalacionNueva() {
   const { base } = await instalacionAlDia();
-  const entorno = { ...ENTORNO_DE_PRUEBA, ENCABEZADO_IP: 'x-ip' };
+  const entorno = ENTORNO_DE_PRUEBA;
   const crear = (cambio: Partial<DatosDelPrimero> = {}, ip = '203.0.113.10') =>
     crearLaInstalacion(
       { ...DATOS, ...cambio },
